@@ -49,16 +49,16 @@ The project demonstrates object-oriented programming, three-layer architecture, 
 
 ## 🛠️ Technologies
 
-| Technology | Purpose |
-|:---|:---|
-| C# | Main programming language |
+| Technology         | Purpose |
+|:---                |:---|
+| C#                 | Main programming language |
 | .NET Framework 4.8 | Application framework |
-| Windows Forms | Desktop user interface |
-| SQL Server | Relational database |
-| ADO.NET | Database connectivity |
-| xUnit | Unit testing framework |
-| Moq | Mocking dependencies |
-| Visual Studio | Development environment |
+| Windows Forms      | Desktop user interface |
+| SQL Server         | Relational database |
+| ADO.NET            | Database connectivity |
+| xUnit              | Unit testing framework |
+| Moq                | Mocking dependencies |
+| Visual Studio      | Development environment |
 
 ---
 
@@ -98,12 +98,12 @@ Banking Management System
 
 ### Layer Responsibilities
 
-| Layer | Responsibility |
+| Layer                | Responsibility |
 |:---|:---|
-| Presentation Layer | Handles user interaction and displays information |
+| Presentation Layer   | Handles user interaction and displays information |
 | Business Logic Layer | Handles business rules, validation, and permissions |
-| Data Access Layer | Communicates with SQL Server |
-| Testing Layer | Tests business logic independently |
+| Data Access Layer    | Communicates with SQL Server |
+| Testing Layer        | Tests business logic independently |
 
 ### Design Principles
 
@@ -127,16 +127,16 @@ It uses:
 
 ### Tested Components
 
-| Test Category | Description |
+| Test Category          | Description |
 |:---|:---|
-| CurrentUserTests | User session management |
-| CustomerTests | Customer business operations |
-| UserTests | User management operations |
-| PermissionTests | Permission validation |
+| CurrentUserTests       | User session management |
+| CustomerTests          | Customer business operations |
+| UserTests              | User management operations |
+| PermissionTests        | Permission validation |
 | RequirePermissionTests | Access control enforcement |
-| TransactionTests | Banking transaction operations |
-| TransactionTypeTests | Deposit, withdrawal, and transfer logic |
-| DashboardTests | Dashboard data operations |
+| TransactionTests       | Banking transaction operations |
+| TransactionTypeTests   | Deposit, withdrawal, and transfer logic |
+| DashboardTests         | Dashboard data operations |
 
 ### Testing Approach
 
@@ -231,28 +231,6 @@ In Visual Studio:
 ### 5. Run the Application
 
 Set `BANK_WITH_C_` as the startup project and press **F5**.
-
----
-
-## 📸 Screenshots
-
-Add screenshots of your actual application to showcase its interface.
-
-### Dashboard
-
-![Dashboard Screenshot](Screenshots/dashboard.png)
-
-### Client Management
-
-![Client Management Screenshot](Screenshots/clients.png)
-
-### Banking Transactions
-
-![Transactions Screenshot](Screenshots/transactions.png)
-
-### Login
-
-![Login Screenshot](Screenshots/login.png)
 
 ---
 
