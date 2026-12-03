@@ -1,4 +1,5 @@
 ﻿using Banking_DataAccess;
+using BankingBusiness;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -14,11 +15,17 @@ namespace BANK_WITH_C_
 {
     public partial class FrmDeposit : Form
     {
-
+        private readonly clsBankTransaction _bankTransactionService =
+    new clsBankTransaction(new BankTransactionDataAdapter());
+        private readonly clsTransactionType _transactionService =
+    new clsTransactionType(new TransactionDataAdapter());
+        private readonly clsCustomer _customerService =
+        new clsCustomer(new CustomerDataAdapter());
         private string _accountNumber;
         private decimal _currentBalance;
-
-
+        private bool _isAccountLoaded = false;
+        private bool _isLoadingClients = false;
+        private bool _isUpdatingComboBox = false;
         public FrmDeposit()
         {
             InitializeComponent();
@@ -34,155 +41,344 @@ namespace BANK_WITH_C_
         {
             this.Close();
         }
-
-      
-        
-            private void frmDeposit_Load(object sender, EventArgs e)
+        private void SetDepositStatus(string title, string message)
+        {
+            lblDepositStatusTitle.Text = title;
+            lblDepositStatusMessage.Text = message;
+        }
+        private void LoadClients()
+        {
+            try
             {
-               
+                _isLoadingClients = true;
 
-                // If account number was provided, auto-search
-                if (!string.IsNullOrEmpty(_accountNumber))
+                DataTable clients = _customerService.GetAllCustomers();
+
+                if (clients == null || clients.Rows.Count == 0)
                 {
-                    txtAccountNumber.Text = _accountNumber;
-                    btnSearch.PerformClick();
-                }
-            }
-
-            private void btnSearch_Click(object sender, EventArgs e)
-            {
-                try
-                {
-                    string accountNumber = txtAccountNumber.Text.Trim();
-
-                
-
-                    // Search for customer account
-                    DataTable accountData = clsCustomerData.FindCustomer(accountNumber, "AccountNumber");
-
-                    if (accountData.Rows.Count > 0)
-                    {
-                        DataRow account = accountData.Rows[0];
-
-                        // Display account information
-                        txtClientName.Text = $"{account["FirstName"]} {account["LastName"]}";
-                        _currentBalance = Convert.ToDecimal(account["AccountBalance"]);
-                        txtCurrentBalance.Text = _currentBalance.ToString("C2");
-
-                        lblStatus.Text = "Account found. Enter deposit amount";
-                        btnDeposit.Enabled = true;
-                    }
-                    else
-                    {
-                        MessageBox.Show("Account not found", "Search",
-                                      MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        ClearAccountInfo();
-                        btnDeposit.Enabled = false;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Error searching account: " + ex.Message, "Error");
-                }
-            }
-
-            private void ClearAccountInfo()
-            {
-                txtClientName.Text = "Not found";
-                txtCurrentBalance.Text = "$0.00";
-                _currentBalance = 0;
-            }
-
-            private bool ValidateDeposit()
-            {
-                // Validate amount
-                if (!decimal.TryParse(txtAmount.Text, out decimal amount) || amount <= 0)
-                {
-                    MessageBox.Show("Please enter a valid amount greater than zero", "Validation",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtAmount.Focus();
-                    return false;
-                }
-
-                // Validate account is selected
-                if (string.IsNullOrEmpty(txtAccountNumber.Text) || txtClientName.Text == "Not found")
-                {
-                    MessageBox.Show("Please search and select a valid account", "Validation",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtAccountNumber.Focus();
-                    return false;
-                }
-
-                return true;
-            }
-
-            private void btnDeposit_Click(object sender, EventArgs e)
-            {
-                if (!ValidateDeposit())
+                    cmbClient.DataSource = null;
                     return;
-
-                try
-                {
-                    decimal amount = decimal.Parse(txtAmount.Text);
-                    string description = txtDescription.Text.Trim();
-                    string accountNumber = txtAccountNumber.Text;
-
-                    // Get current user ID (you'll need to implement this based on your auth system)
-                    int currentUserID = GetCurrentUserID();
-
-                    bool success = clsTransactionData.ProcessDeposit(
-                        accountNumber: accountNumber,
-                        amount: amount,
-                        description: description,
-                        userID: currentUserID
-                    );
-
-                    if (success)
-                    {
-                        MessageBox.Show("Deposit completed successfully!", "Success",
-                                      MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                        // Update balance display
-                        _currentBalance += amount;
-                        txtCurrentBalance.Text = _currentBalance.ToString("C2");
-
-                        // Clear amount for new deposit
-                        txtAmount.Text = "";
-                        txtDescription.Text = "";
-
-                        lblStatus.Text = "Deposit successful. Ready for next transaction";
-                    }
-                    else
-                    {
-                        MessageBox.Show("Deposit failed. Please try again.", "Error",
-                                      MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    }
                 }
-                catch (Exception ex)
+
+                // Create a column containing the client's full name.
+                if (!clients.Columns.Contains("FullName"))
+                    clients.Columns.Add("FullName", typeof(string));
+
+                foreach (DataRow row in clients.Rows)
                 {
-                    MessageBox.Show("Error during deposit: " + ex.Message, "Error",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    row["FullName"] =
+                        $"{row["FirstName"]} {row["LastName"]}";
                 }
+
+                cmbClient.DataSource = clients;
+                cmbClient.DisplayMember = "FullName";
+                cmbClient.ValueMember = "AccountNumber";
+
+                // Start without a selected client.
+                cmbClient.SelectedIndex = -1;
             }
-
-            private int GetCurrentUserID()
+            catch (Exception ex)
             {
-                try
-                {
-                    // TODO: Replace with your actual user authentication logic
-                    // For now, return a default user ID
-                    return 1;
-                }
-                catch
-                {
-                    MessageBox.Show("Could not get current user ID. Using default ID 1.", "Warning");
-                    return 1;
-                }
+                MessageBox.Show(
+                    "Unable to load clients: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+            finally
+            {
+                _isLoadingClients = false;
+            }
+        }
+
+        private void frmDeposit_Load(object sender, EventArgs e)
+        {
+            LoadClients();
+
+            ClearAccountInfo();
+            ResetAccountActivitySummary();
+
+            SetDepositStatus(
+                "Ready",
+                "Search for a client account to start a deposit.");
+
+
+            if (!string.IsNullOrWhiteSpace(_accountNumber))
+            {
+                txtAccountNumber.Text = _accountNumber;
+                btnSearch.PerformClick();
+            }
+        }
+        private void LoadAccountActivitySummary(string accountNumber)
+        {
+            DataTable transactions =
+                _bankTransactionService.GetTransactionsByAccount(accountNumber);
+
+            var deposits = transactions.AsEnumerable()
+                .Where(row =>
+                    Convert.ToInt32(row["TransactionTypeID"]) ==
+                    (int)clsTransactionType.TransactionType.Deposit
+                    &&
+                    !row.IsNull("ToAccount")
+                    &&
+                    row.Field<string>("ToAccount") == accountNumber)
+                .ToList();
+
+            // Calculate total deposits.
+            decimal totalDeposits = deposits.Sum(
+                row => Convert.ToDecimal(row["Amount"]));
+
+            // Calculate number of deposits.
+            int depositCount = deposits.Count;
+
+            // Get the latest deposit date.
+            DateTime? lastDepositDate = depositCount > 0
+                ? deposits.Max(
+                    row => Convert.ToDateTime(row["TransactionDate"]))
+                : (DateTime?)null;
+
+            // Display results.
+            lblLastDepositDateValue.Text =
+                lastDepositDate.HasValue
+                    ? lastDepositDate.Value.ToString("dd/MM/yyyy HH:mm")
+                    : "No deposits yet";
+
+            lblTotalDepositsValue.Text =
+                totalDeposits.ToString("N2") + "$";
+
+            lblDepositCountValue.Text =
+                depositCount.ToString();
+        }
+        private void ResetAccountActivitySummary()
+        {
+            lblLastDepositDateValue.Text = "—";
+            lblTotalDepositsValue.Text = "0.00 $";
+            lblDepositCountValue.Text = "0";
+        }
+        private void UpdateDepositButtonState()
+        {
+            bool isValidAmount =
+                decimal.TryParse(txtAmount.Text, out decimal amount)
+                && amount > 0;
+
+            btnDeposit.Enabled =
+                _isAccountLoaded && isValidAmount;
+        }
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            ClearAccountInfo();
+            ResetAccountActivitySummary();
+
+            string accountNumber = txtAccountNumber.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(accountNumber))
+            {
+                SetDepositStatus("Validation", "Please enter an account number.");
+
+                MessageBox.Show(
+                    "Please enter an account number.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtAccountNumber.Focus();
+                return;
             }
 
-           
+            try
+            {
+                DataTable accountData =
+                    _customerService.FindCustomer(accountNumber, "AccountNumber");
 
-            private void txtAmount_KeyPress(object sender, KeyPressEventArgs e)
+                if (accountData == null || accountData.Rows.Count == 0)
+                {
+                    SetDepositStatus("Not Found", "Account number was not found.");
+
+                    MessageBox.Show(
+                        "Account not found.",
+                        "Search",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
+                    return;
+                }
+
+                DataRow account = accountData.Rows[0];
+
+                // Display client information.
+                txtClientName.Text =
+                    $"{account["FirstName"]} {account["LastName"]}";
+
+                _currentBalance =
+                    Convert.ToDecimal(account["AccountBalance"]);
+
+                txtCurrentBalance.Text = _currentBalance.ToString("N2");
+
+                // Synchronize ComboBox selection.
+                cmbClient.SelectedValue = accountNumber;
+
+                _isAccountLoaded = true;
+
+                // Load account activity.
+                LoadAccountActivitySummary(accountNumber);
+
+                SetDepositStatus(
+                    "Account Found",
+                    "Enter a deposit amount to continue.");
+
+                UpdateDepositButtonState();
+            }
+            catch (Exception ex)
+            {
+                ClearAccountInfo();
+                ResetAccountActivitySummary();
+
+                SetDepositStatus("Error", "Unable to retrieve account information.");
+
+                MessageBox.Show(
+                    "Error searching account: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void ClearAccountInfo()
+         {
+            _isAccountLoaded = false;
+            _currentBalance = 0;
+
+            txtClientName.Clear();
+            txtCurrentBalance.Clear();
+
+            btnDeposit.Enabled = false;
+        }
+
+        private bool ValidateDeposit()
+        {
+            if (!_isAccountLoaded)
+            {
+                MessageBox.Show(
+                    "Please search for a valid account first.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtAccountNumber.Focus();
+                return false;
+            }
+
+            if (!decimal.TryParse(txtAmount.Text, out decimal amount) || amount <= 0)
+            {
+                MessageBox.Show(
+                    "Enter a valid deposit amount greater than zero.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtAmount.Focus();
+                return false;
+            }
+
+            return true;
+        }
+        private void RefreshAccountInformation(string accountNumber)
+        {
+            DataTable accountData =
+                _customerService.FindCustomer(accountNumber, "AccountNumber");
+
+            if (accountData == null || accountData.Rows.Count == 0)
+                throw new InvalidOperationException(
+                    "Unable to refresh account information.");
+
+            DataRow account = accountData.Rows[0];
+
+            _currentBalance =
+                Convert.ToDecimal(account["AccountBalance"]);
+
+            txtCurrentBalance.Text = _currentBalance.ToString("N2");
+
+            LoadAccountActivitySummary(accountNumber);
+        }
+        private void btnDeposit_Click(object sender, EventArgs e)
+        {
+            if (!ValidateDeposit())
+                return;
+
+            decimal amount = decimal.Parse(txtAmount.Text);
+            string description = txtDescription.Text.Trim();
+            string accountNumber = txtAccountNumber.Text.Trim();
+
+            int currentUserID = GetCurrentUserID();
+
+            DialogResult confirmation = MessageBox.Show(
+                $"Confirm deposit of {amount:N2} $ to account {accountNumber}?",
+                "Confirm Deposit",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirmation != DialogResult.Yes)
+                return;
+
+            try
+            {
+                bool success = _transactionService.ProcessDeposit(
+                    accountNumber,
+                    amount,
+                    description,
+                    currentUserID);
+
+                if (!success)
+                {
+                    SetDepositStatus("Failed", "The deposit could not be completed.");
+
+                    MessageBox.Show(
+                        "Deposit failed. Please try again.",
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+
+                    return;
+                }
+
+                RefreshAccountInformation(accountNumber);
+
+                txtAmount.Clear();
+                txtDescription.Clear();
+
+                SetDepositStatus(
+                    "Success",
+                    $"Deposit of {amount:N2} $ completed successfully.");
+
+                MessageBox.Show(
+                    "Deposit completed successfully!",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                SetDepositStatus("Error", "An error occurred during the deposit.");
+
+                MessageBox.Show(
+                    "Error during deposit: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private int GetCurrentUserID()
+        {
+            if (!clsCurrentUser.IsLoggedIn)
+                throw new InvalidOperationException(
+                    "No user is currently logged in.");
+
+            return clsCurrentUser.User.UserID;
+        }
+
+
+        private void txtAmount_KeyPress(object sender, KeyPressEventArgs e)
             {
                 // Allow only numbers and decimal point
                 if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '.')
@@ -197,14 +393,10 @@ namespace BANK_WITH_C_
                 }
             }
 
-            private void txtAmount_TextChanged(object sender, EventArgs e)
-            {
-                // Enable deposit button only when amount is valid
-                btnDeposit.Enabled = !string.IsNullOrEmpty(txtAmount.Text) &&
-                                   decimal.TryParse(txtAmount.Text, out decimal amount) &&
-                                   amount > 0 &&
-                                   txtClientName.Text != "Not found";
-            }
+        private void txtAmount_TextChanged(object sender, EventArgs e)
+        {
+            UpdateDepositButtonState();
+        }
         private readonly Color InputBackground = Color.FromArgb(8, 25, 46);
         private readonly Color Cyan = Color.FromArgb(0, 195, 255);
         private readonly Color WhiteText = Color.FromArgb(235, 245, 255);
@@ -303,6 +495,38 @@ namespace BANK_WITH_C_
             {
                 btnSearch.FlatAppearance.BorderSize = 1;
             };
+        }
+
+        private void btnReset_Click(object sender, EventArgs e)
+        {
+            txtAccountNumber.Clear();
+            txtAmount.Clear();
+            txtDescription.Clear();
+
+            ClearAccountInfo();
+            ResetAccountActivitySummary();
+
+            SetDepositStatus(
+                "Ready",
+                "Search for a client account to start a deposit.");
+
+            txtAccountNumber.Focus();
+        }
+
+        private void cmbClient_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isLoadingClients || _isUpdatingComboBox)
+                return;
+
+            if (cmbClient.SelectedIndex < 0 ||
+                cmbClient.SelectedValue == null)
+                return;
+
+            string accountNumber = cmbClient.SelectedValue.ToString();
+
+            txtAccountNumber.Text = accountNumber;
+
+            btnSearch.PerformClick();
         }
     }
 }

@@ -16,14 +16,19 @@ namespace BANK_WITH_C_
     {
 
         private int _userID;
-
+        private readonly clsUser _userService =
+    new clsUser(new UserDataAdapter());
         public frmUpdateUsers(int userID)
         {
             InitializeComponent();
             _userID = userID;
             ApplyAddUserDesign();
 
+            txtUsername.MaxLength = 20;
+            txtEmail.MaxLength = 254;
+            txtPassword.MaxLength = 50;
 
+            txtPassword.UseSystemPasswordChar = true;
         }
 
         private void frmUpdateUsers_Load(object sender, EventArgs e)
@@ -33,12 +38,11 @@ namespace BANK_WITH_C_
         }
         private void LoadUserData(int userID)
         {
-            clsUser user = clsUser.GetUserByID(userID);
+            clsUser user = _userService.GetUserByID(userID);
             if (user != null)
             {
                 txtUsername.Text = user.Username;
-                // Don't display the actual password - it's hashed anyway
-                // If you want to allow password changes, use an empty textbox
+                txtEmail.Text = user.Email;
                 txtPassword.Text = "";
                
 
@@ -145,7 +149,7 @@ namespace BANK_WITH_C_
             }
 
             // Check if username already exists (excluding current user)
-            if (clsUserData.IsUsernameExists(txtUsername.Text, _userID))
+            if (_userService.IsUsernameExists(txtUsername.Text.Trim(), _userID))
             {
                 MessageBox.Show("Username already exists. Please choose a different username.",
                                "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -160,6 +164,41 @@ namespace BANK_WITH_C_
                 MessageBox.Show("Please select at least one permission for the user",
                                "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 chkShowClient.Focus();
+                return false;
+            }
+            string email = txtEmail.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                MessageBox.Show("Please enter an email address.",
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                txtEmail.Focus();
+                return false;
+            }
+
+            try
+            {
+                var address = new System.Net.Mail.MailAddress(email);
+
+                if (address.Address != email)
+                    throw new FormatException();
+            }
+            catch
+            {
+                MessageBox.Show("Please enter a valid email address.",
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                txtEmail.Focus();
+                return false;
+            }
+
+            if (_userService.IsEmailExists(email, _userID))
+            {
+                MessageBox.Show("Email already exists. Please use another email.",
+                    "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                txtEmail.Focus();
                 return false;
             }
 
@@ -186,14 +225,14 @@ namespace BANK_WITH_C_
 
         private void btneUpdate_Click(object sender, EventArgs e)
         {
+
             if (!ValidateUserInput())
                 return;
 
-            // Update user in database
-            bool success = clsUserData.UpdateUser(
+            bool success = _userService.UpdateUser(
                 _userID,
                 txtUsername.Text.Trim(),
-                txtPassword.Text,
+                txtEmail.Text.Trim(),
                 chkAddClient.Checked,
                 chkManageUser.Checked,
                 chkShowClient.Checked,
@@ -205,9 +244,15 @@ namespace BANK_WITH_C_
             if (success)
             {
                 MessageBox.Show("User updated successfully!", "Success",
-                              MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
                 this.DialogResult = DialogResult.OK;
                 this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Failed to update user. Please try again.",
+                    "Update Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private readonly Color bgColor = Color.FromArgb(5, 15, 32);
@@ -228,7 +273,7 @@ namespace BANK_WITH_C_
             // Textboxes
             StyleTextBox(txtUsername);
             StyleTextBox(txtPassword);
-
+            StyleTextBox(txtEmail);
             // Permission checkboxes
             StyleCheckBox(chkAddClient);
             StyleCheckBox(chkManageUser);
@@ -252,7 +297,6 @@ namespace BANK_WITH_C_
             txt.BorderStyle = BorderStyle.FixedSingle;
             txt.Font = new Font("Segoe UI", 12F);
             txt.Height = 40;
-            txtPassword.UseSystemPasswordChar = true;
 
             txt.Enter += (s, e) =>
             {
@@ -340,7 +384,10 @@ namespace BANK_WITH_C_
             btn.UseVisualStyleBackColor = false;
         }
 
-
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            ClearForm();
+        }
     }
 }
 

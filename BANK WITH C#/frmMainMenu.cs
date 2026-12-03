@@ -18,7 +18,9 @@ namespace BANK_WITH_C_
 {
     public partial class frmMainMenu : Form
     {
-         public frmMainMenu()
+        private readonly clsDashboard _dashboardService =
+    new clsDashboard(new DashboardDataAdapter());
+        public frmMainMenu()
          {
                 InitializeComponent();
             // Allow the dashboard to resize.
@@ -27,7 +29,7 @@ namespace BANK_WITH_C_
             this.MinimumSize = new Size(1100, 700);
 
             StyleAllMenuButtons();
-            SetupMenuBasedOnPermissions();
+            ApplyUserPermissions();
             StyleDashboardPanels();
             SetupTransactionSummary();
             LoadTransactionSummary();
@@ -41,27 +43,51 @@ namespace BANK_WITH_C_
             this.Shown += (s, e) => ApplyResponsiveDashboardLayout();
 
         }
-        private void SetupMenuBasedOnPermissions()
+        private void ApplyUserPermissions()
         {
-            // Enable/disable buttons based on user permissions
-            btneAddClient.Enabled = clsCurrentUser.HasPermission("CanAddClient");
-            btneUpdateClient.Enabled = clsCurrentUser.HasPermission("CanUpdateClient");
-            btneShowClient.Enabled = clsCurrentUser.HasPermission("CanShowClient");
-            btneFindCient.Enabled = clsCurrentUser.HasPermission("CanFindDeleteClient");
+            if (!clsCurrentUser.HasPermission("CanShowClient"))
+            {
+                panelSidebar.Controls.Remove(btneShowClient);
+                panelSidebar.Controls.Remove(pictureBox33); 
+                panelSidebar.Controls.Remove(btnDashboard);
+                panelSidebar.Controls.Remove(pictureBox32); 
+            }
 
-            btneManageClient.Enabled = clsCurrentUser.HasPermission("CanManageUser");
-
-            // Update button text to show status if needed
-            if (!btneAddClient.Enabled) btnAdd.Text += " (No Permission)";
-            if (!btneUpdateClient.Enabled) btnUpdate.Text += " (No Permission)";
-            if (!btneShowClient.Enabled) btnShowClient.Text += " (No Permission)";
-            if (!btneFindCient.Enabled) btnFind.Text += " (No Permission)";
-
-            if (!btneManageClient.Enabled) btnManage.Text += " (No Permission)";
-
-            // Display current user info
-            lblUser.Text = $"{clsCurrentUser.User.Username}";
+            if (!clsCurrentUser.HasPermission("CanAddClient"))
+            {
+                panelSidebar.Controls.Remove(btneAddClient);
+                panelSidebar.Controls.Remove(pictureBox35);
+            }
+            if (!clsCurrentUser.HasPermission("CanUpdateClient"))
+            {
+                panelSidebar.Controls.Remove(btneUpdateClient);
+                panelSidebar.Controls.Remove(pictureBox36);
+            }
+            if (!clsCurrentUser.HasPermission("CanFindDeleteClient"))
+            {
+                panelSidebar.Controls.Remove(btneFindCient);
+                panelSidebar.Controls.Remove(pictureBox34);
+            }
+            if (!clsCurrentUser.HasPermission("CanManageUser"))
+            {
+                panelSidebar.Controls.Remove(btneManageUsers);
+                panelSidebar.Controls.Remove(pictureBox37);
+            }
+            if (!clsCurrentUser.HasPermission("CanTransaction"))
+            {
+                panelSidebar.Controls.Remove(btnTransactionCenter);
+                panelSidebar.Controls.Remove(pictureBox38);
+            }
+            if (!clsCurrentUser.HasPermission("CanShowClient"))
+            {
+                panelSidebar.Controls.Remove(btnHistoryTransaction);
+                panelSidebar.Controls.Remove(pictureBox42);
+            }
+            // Current user
+            if (clsCurrentUser.User != null)
+                lblUser.Text = clsCurrentUser.User.Username;
         }
+      
 
         private void LoadDashboardData()
         {
@@ -69,16 +95,16 @@ namespace BANK_WITH_C_
             {
                 // KPI cards
                 lblTotalUsers.Text =
-                    clsDashboard.GetTotalUsers().ToString("N0");
+                    _dashboardService.GetTotalUsers().ToString("N0");
 
                 lblTotalClients.Text =
-                    clsDashboard.GetTotalClients().ToString("N0");
+                    _dashboardService.GetTotalClients().ToString("N0");
 
                 lblTransactions.Text =
-                    clsDashboard.GetTotalTransactions().ToString("N0");
+                    _dashboardService.GetTotalTransactions().ToString("N0");
 
                 lblTotalBalance.Text =
-                    clsDashboard.GetTotalBalance().ToString("N2") + "$";
+                    _dashboardService.GetTotalBalance().ToString("N2") + "$";
 
                 // Recent transactions
                 DataGridView dgv =
@@ -93,7 +119,7 @@ namespace BANK_WITH_C_
 
                     // Generate columns from the database DataTable.
                     dgv.AutoGenerateColumns = true;
-                    dgv.DataSource = clsDashboard.GetRecentTransactions();
+                    dgv.DataSource = _dashboardService.GetRecentTransactions();
 
                     // Format the Amount column.
                     if (dgv.Columns.Contains("Amount"))
@@ -109,7 +135,7 @@ namespace BANK_WITH_C_
                 }
 
                 // Transaction summary counts
-                DataTable summary = clsDashboard.GetTransactionSummary();
+                DataTable summary = _dashboardService.GetTransactionSummary();
 
                 int deposits = 0;
                 int withdrawals = 0;
@@ -215,15 +241,6 @@ namespace BANK_WITH_C_
             }
 
         }
-
-        private void btneTransactionHistory_Click(object sender, EventArgs e)
-        {
-            
-                frmHistoryTransaction frmManageUsers = new frmHistoryTransaction();
-                frmManageUsers.ShowDialog();
-            
-        }
-
         private void StyleDashboardPanels()
         {
             Color background = Color.FromArgb(11, 26, 48);
@@ -395,7 +412,7 @@ namespace BANK_WITH_C_
         private int _transferCount;
         private void LoadTransactionSummary()
         {
-            DataTable summary = clsDashboard.GetTransactionSummary();
+            DataTable summary = _dashboardService.GetTransactionSummary();
 
             _depositCount = 0;
             _withdrawalCount = 0;
@@ -619,11 +636,9 @@ namespace BANK_WITH_C_
             StyleMenuButton(btneFindCient);
             StyleMenuButton(btneUpdateClient);
             StyleMenuButton(btneAddClient);
-            StyleMenuButton(btneManageClient);
+            StyleMenuButton(btneManageUsers);
             StyleMenuButton(btnTransactionCenter);
-            
-            StyleMenuButton(btneTransactionHistory);
-
+            StyleMenuButton(btnHistoryTransaction);
             StyleMenuButton(btneLogOut, true);
         }
 
@@ -719,9 +734,20 @@ namespace BANK_WITH_C_
 
         private void btneLogOut_Click(object sender, EventArgs e)
         {
+            // Clear the current user's session.
+            clsCurrentUser.Logout();
+
+            // Hide the main menu.
+            this.Hide();
+
+            // Open the login form.
+            using (frmLogin loginForm = new frmLogin())
+            {
+                loginForm.ShowDialog();
+            }
+
+            // Close the main menu after login form closes.
             this.Close();
-            frmLogin frmLogin = new frmLogin();
-            frmLogin.ShowDialog();
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
@@ -734,7 +760,7 @@ namespace BANK_WITH_C_
             frmMainMenu newDashboard = new frmMainMenu();
             newDashboard.Show();
 
-            this.Close();
+           
         }
 
 
@@ -767,85 +793,108 @@ namespace BANK_WITH_C_
                 135
             );
 
-            // Menu buttons and their matching icons.
-            Button[] menuButtons =
-            {
-        btnDashboard,
-        btneShowClient,
-        btneFindCient,
-        btneAddClient,
-        btneUpdateClient,
-        btneManageClient,
-        btnTransactionCenter,
-        btneTransactionHistory
-    };
+            
 
-            PictureBox[] menuIcons =
-            {
-        pictureBox32,
-        pictureBox33,
-        pictureBox34,
-        pictureBox35,
-        pictureBox36,
-        pictureBox37,
-        pictureBox38,
-        pictureBox42
-    };
+            // ==========================================
+            // MENU ITEMS - DYNAMIC RESPONSIVE LAYOUT
+            // ==========================================
 
+            // Store only menu items that still exist in the sidebar.
+            List<Tuple<Button, PictureBox>> menuItems =
+                new List<Tuple<Button, PictureBox>>();
+
+            void AddMenuItem(Button button, PictureBox icon)
+            {
+                if (panelSidebar.Controls.Contains(button) &&
+                    panelSidebar.Controls.Contains(icon))
+                {
+                    menuItems.Add(Tuple.Create(button, icon));
+                }
+            }
+
+            // Add items in the desired display order.
+            AddMenuItem(btnDashboard, pictureBox32);
+            AddMenuItem(btneShowClient, pictureBox33);
+            AddMenuItem(btneFindCient, pictureBox34);
+            AddMenuItem(btneAddClient, pictureBox35);
+            AddMenuItem(btneUpdateClient, pictureBox36);
+            AddMenuItem(btneManageUsers, pictureBox37);
+            AddMenuItem(btnTransactionCenter, pictureBox38);
+            AddMenuItem(btnHistoryTransaction, pictureBox42);
+
+            // Menu positioning.
             int menuTop = 165;
             int menuBottom = formHeight - 85;
 
             int buttonHeight = 48;
             int menuGap = 9;
-
-            int availableMenuHeight = menuBottom - menuTop;
-
-            if (availableMenuHeight < 8 * buttonHeight)
-            {
-                buttonHeight = Math.Max(
-                    38,
-                    (availableMenuHeight - 7 * menuGap) / 8
-                );
-            }
-
             int buttonWidth = sidebarWidth - 48;
 
-            for (int i = 0; i < menuButtons.Length; i++)
+            int itemCount = menuItems.Count;
+
+            if (itemCount > 0)
             {
-                int y = menuTop + i * (buttonHeight + menuGap);
+                int availableMenuHeight = menuBottom - menuTop;
 
-                menuButtons[i].SetBounds(
-                    24,
-                    y,
-                    buttonWidth,
-                    buttonHeight
+                // Calculate spacing based on remaining menu items.
+                int totalGaps = (itemCount - 1) * menuGap;
+
+                // Adjust button height if necessary.
+                buttonHeight = Math.Min(
+                    buttonHeight,
+                    (availableMenuHeight - totalGaps) / itemCount
                 );
 
-                menuIcons[i].SetBounds(
-                    40,
-                    y + (buttonHeight - 36) / 2,
-                    36,
-                    36
-                );
+                buttonHeight = Math.Max(38, buttonHeight);
+
+                // Position only the remaining menu items.
+                for (int i = 0; i < itemCount; i++)
+                {
+                    int y = menuTop + i * (buttonHeight + menuGap);
+
+                    Button button = menuItems[i].Item1;
+                    PictureBox icon = menuItems[i].Item2;
+
+                    button.SetBounds(
+                        24,
+                        y,
+                        buttonWidth,
+                        buttonHeight
+                    );
+
+                    icon.SetBounds(
+                        40,
+                        y + (buttonHeight - 36) / 2,
+                        36,
+                        36
+                    );
+                }
             }
 
-            // Logout stays at the bottom.
-            int logoutY = formHeight - 68;
+            // ==========================================
+            // LOGOUT - ALWAYS AT THE BOTTOM
+            // ==========================================
+
+            int logoutHeight = 52;
+            int logoutBottomMargin = 20;
+
+            int logoutY = panelSidebar.ClientSize.Height
+                          - logoutHeight
+                          - logoutBottomMargin;
 
             btneLogOut.SetBounds(
                 24,
                 logoutY,
                 buttonWidth,
-                52
+                logoutHeight
             );
 
             pictureBox43.SetBounds(
                 40,
-                logoutY + 8,
+                logoutY + (logoutHeight - 36) / 2,
                 36,
                 36
             );
-
             // ==========================================
             // 2. MAIN CONTENT AREA
             // ==========================================
@@ -1164,15 +1213,28 @@ namespace BANK_WITH_C_
         }
         private void frmMainMenu_Load(object sender, EventArgs e)
         {
+            if (!clsCurrentUser.IsLoggedIn)
+            {
+                MessageBox.Show(
+                    "Please log in first.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                Close();
+                return;
+            }
+
+            ApplyUserPermissions();
         }
 
-        private void FrmMainMenu_Resize(object sender, EventArgs e)
-        {
 
+        private void btnHistoryTransaction_Click(object sender, EventArgs e)
+        {
+            frmHistoryTransaction frmHistoryTransaction = new frmHistoryTransaction();
+            frmHistoryTransaction.ShowDialog();
         }
     }
-
-
 
 }
 

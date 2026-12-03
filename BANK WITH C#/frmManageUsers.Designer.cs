@@ -39,21 +39,18 @@
             this.label18 = new System.Windows.Forms.Label();
             this.pictureBox7 = new System.Windows.Forms.PictureBox();
             this.neonPanel6 = new BANK_WITH_C_.NeonPanel();
+            this.flpPagination = new System.Windows.Forms.FlowLayoutPanel();
             this.pictureBox8 = new System.Windows.Forms.PictureBox();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.cmbRowsPerPage = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.lblshowusers = new System.Windows.Forms.Label();
-            this.pnlPagination = new System.Windows.Forms.Panel();
-            this.btnLastPage = new System.Windows.Forms.Button();
-            this.btnPreviousPage = new System.Windows.Forms.Button();
-            this.btnFirstPage = new System.Windows.Forms.Button();
-            this.btnPage1 = new System.Windows.Forms.Button();
-            this.btnNextPage = new System.Windows.Forms.Button();
+            this.lblShowingUsers = new System.Windows.Forms.Label();
             this.neonPanel5 = new BANK_WITH_C_.NeonPanel();
+            this.pictureBox9 = new System.Windows.Forms.PictureBox();
+            this.label5 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.txtSearch = new System.Windows.Forms.TextBox();
-            this.btnRefresh = new System.Windows.Forms.Button();
-            this.cmbUserFilter = new System.Windows.Forms.ComboBox();
+            this.txtSearchUsername = new System.Windows.Forms.TextBox();
+            this.btnRefreshUsers = new System.Windows.Forms.Button();
+            this.cmbAccountStatus = new System.Windows.Forms.ComboBox();
             this.neonPanel4 = new BANK_WITH_C_.NeonPanel();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.lblAdminUsers = new System.Windows.Forms.Label();
@@ -63,7 +60,7 @@
             this.lblActiveUsers = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.neonPanel2 = new BANK_WITH_C_.NeonPanel();
-            this.lblTotalUsers = new System.Windows.Forms.Label();
+            this.lblTotalUsersCount = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
@@ -71,8 +68,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox7)).BeginInit();
             this.neonPanel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).BeginInit();
-            this.pnlPagination.SuspendLayout();
             this.neonPanel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).BeginInit();
             this.neonPanel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
             this.neonPanel3.SuspendLayout();
@@ -88,7 +85,7 @@
             this.dgvUser.BackgroundColor = System.Drawing.Color.White;
             this.dgvUser.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvUser.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
-            this.dgvUser.Location = new System.Drawing.Point(33, 322);
+            this.dgvUser.Location = new System.Drawing.Point(34, 322);
             this.dgvUser.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.dgvUser.MultiSelect = false;
             this.dgvUser.Name = "dgvUser";
@@ -102,7 +99,7 @@
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvUser.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvUser.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvUser.Size = new System.Drawing.Size(1316, 444);
+            this.dgvUser.Size = new System.Drawing.Size(1316, 467);
             this.dgvUser.TabIndex = 2;
             this.dgvUser.TabStop = false;
             // 
@@ -125,7 +122,7 @@
             this.btnAdd.Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAdd.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.btnAdd.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAdd.Location = new System.Drawing.Point(1204, 45);
+            this.btnAdd.Location = new System.Drawing.Point(33, 43);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(145, 48);
             this.btnAdd.TabIndex = 4;
@@ -140,7 +137,7 @@
             this.btnExit.Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExit.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.btnExit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnExit.Location = new System.Drawing.Point(33, 45);
+            this.btnExit.Location = new System.Drawing.Point(1216, 43);
             this.btnExit.Name = "btnExit";
             this.btnExit.Size = new System.Drawing.Size(133, 48);
             this.btnExit.TabIndex = 5;
@@ -162,7 +159,9 @@
             // neonPanel1
             // 
             this.neonPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel1.BorderRadius = 10;
+            this.neonPanel1.BorderSize = 2;
             this.neonPanel1.BorderThickness = 2;
             this.neonPanel1.Controls.Add(this.label18);
             this.neonPanel1.Controls.Add(this.pictureBox7);
@@ -175,13 +174,14 @@
             this.neonPanel1.Controls.Add(this.btnExit);
             this.neonPanel1.Controls.Add(this.dgvUser);
             this.neonPanel1.Controls.Add(this.btnAdd);
+            this.neonPanel1.ForeColor = System.Drawing.Color.White;
             this.neonPanel1.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel1.GlowSize = 8;
             this.neonPanel1.Location = new System.Drawing.Point(-2, 1);
             this.neonPanel1.Name = "neonPanel1";
             this.neonPanel1.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel1.Padding = new System.Windows.Forms.Padding(4);
-            this.neonPanel1.Size = new System.Drawing.Size(1370, 899);
+            this.neonPanel1.Size = new System.Drawing.Size(1370, 914);
             this.neonPanel1.TabIndex = 7;
             // 
             // label18
@@ -211,41 +211,52 @@
             // neonPanel6
             // 
             this.neonPanel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel6.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel6.BorderRadius = 10;
+            this.neonPanel6.BorderSize = 2;
             this.neonPanel6.BorderThickness = 2;
+            this.neonPanel6.Controls.Add(this.flpPagination);
             this.neonPanel6.Controls.Add(this.pictureBox8);
-            this.neonPanel6.Controls.Add(this.comboBox2);
+            this.neonPanel6.Controls.Add(this.cmbRowsPerPage);
             this.neonPanel6.Controls.Add(this.label6);
-            this.neonPanel6.Controls.Add(this.lblshowusers);
-            this.neonPanel6.Controls.Add(this.pnlPagination);
+            this.neonPanel6.Controls.Add(this.lblShowingUsers);
+            this.neonPanel6.ForeColor = System.Drawing.Color.White;
             this.neonPanel6.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel6.GlowSize = 8;
-            this.neonPanel6.Location = new System.Drawing.Point(33, 774);
+            this.neonPanel6.Location = new System.Drawing.Point(33, 797);
             this.neonPanel6.Name = "neonPanel6";
             this.neonPanel6.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel6.Padding = new System.Windows.Forms.Padding(4);
-            this.neonPanel6.Size = new System.Drawing.Size(1316, 100);
+            this.neonPanel6.Size = new System.Drawing.Size(1316, 99);
             this.neonPanel6.TabIndex = 9;
+            // 
+            // flpPagination
+            // 
+            this.flpPagination.Location = new System.Drawing.Point(471, 28);
+            this.flpPagination.Name = "flpPagination";
+            this.flpPagination.Size = new System.Drawing.Size(365, 43);
+            this.flpPagination.TabIndex = 175;
+            this.flpPagination.Click += new System.EventHandler(this.PaginationButton_Click);
             // 
             // pictureBox8
             // 
             this.pictureBox8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
             this.pictureBox8.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox8.Image")));
-            this.pictureBox8.Location = new System.Drawing.Point(20, 22);
+            this.pictureBox8.Location = new System.Drawing.Point(20, 21);
             this.pictureBox8.Name = "pictureBox8";
-            this.pictureBox8.Size = new System.Drawing.Size(72, 56);
+            this.pictureBox8.Size = new System.Drawing.Size(63, 62);
             this.pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox8.TabIndex = 174;
             this.pictureBox8.TabStop = false;
-            this.pictureBox8.Click += new System.EventHandler(this.pictureBox8_Click);
             // 
-            // comboBox2
+            // cmbRowsPerPage
             // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(1226, 40);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(53, 21);
-            this.comboBox2.TabIndex = 173;
+            this.cmbRowsPerPage.FormattingEnabled = true;
+            this.cmbRowsPerPage.Location = new System.Drawing.Point(1239, 40);
+            this.cmbRowsPerPage.Name = "cmbRowsPerPage";
+            this.cmbRowsPerPage.Size = new System.Drawing.Size(53, 21);
+            this.cmbRowsPerPage.TabIndex = 173;
+            this.cmbRowsPerPage.SelectedIndexChanged += new System.EventHandler(this.cmbRowsPerPage_SelectedIndexChanged);
             // 
             // label6
             // 
@@ -253,130 +264,72 @@
             this.label6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
             this.label6.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.label6.Location = new System.Drawing.Point(1072, 38);
+            this.label6.Location = new System.Drawing.Point(1071, 40);
             this.label6.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(129, 23);
             this.label6.TabIndex = 172;
             this.label6.Text = "Rows per page:";
             // 
-            // lblshowusers
+            // lblShowingUsers
             // 
-            this.lblshowusers.AutoSize = true;
-            this.lblshowusers.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.lblshowusers.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblshowusers.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.lblshowusers.Location = new System.Drawing.Point(99, 38);
-            this.lblshowusers.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblshowusers.Name = "lblshowusers";
-            this.lblshowusers.Size = new System.Drawing.Size(149, 23);
-            this.lblshowusers.TabIndex = 171;
-            this.lblshowusers.Text = "lbl Showing users";
-            // 
-            // pnlPagination
-            // 
-            this.pnlPagination.Controls.Add(this.btnLastPage);
-            this.pnlPagination.Controls.Add(this.btnPreviousPage);
-            this.pnlPagination.Controls.Add(this.btnFirstPage);
-            this.pnlPagination.Controls.Add(this.btnPage1);
-            this.pnlPagination.Controls.Add(this.btnNextPage);
-            this.pnlPagination.Location = new System.Drawing.Point(565, 23);
-            this.pnlPagination.Name = "pnlPagination";
-            this.pnlPagination.Size = new System.Drawing.Size(198, 55);
-            this.pnlPagination.TabIndex = 24;
-            // 
-            // btnLastPage
-            // 
-            this.btnLastPage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(39)))), ((int)(((byte)(71)))));
-            this.btnLastPage.FlatAppearance.BorderSize = 0;
-            this.btnLastPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLastPage.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLastPage.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnLastPage.Location = new System.Drawing.Point(149, 15);
-            this.btnLastPage.Name = "btnLastPage";
-            this.btnLastPage.Size = new System.Drawing.Size(36, 28);
-            this.btnLastPage.TabIndex = 29;
-            this.btnLastPage.Text = ">>";
-            this.btnLastPage.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnLastPage.UseVisualStyleBackColor = false;
-            // 
-            // btnPreviousPage
-            // 
-            this.btnPreviousPage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(39)))), ((int)(((byte)(71)))));
-            this.btnPreviousPage.FlatAppearance.BorderSize = 0;
-            this.btnPreviousPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPreviousPage.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPreviousPage.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnPreviousPage.Location = new System.Drawing.Point(59, 15);
-            this.btnPreviousPage.Name = "btnPreviousPage";
-            this.btnPreviousPage.Size = new System.Drawing.Size(21, 28);
-            this.btnPreviousPage.TabIndex = 20;
-            this.btnPreviousPage.Text = "<";
-            this.btnPreviousPage.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnPreviousPage.UseVisualStyleBackColor = false;
-            // 
-            // btnFirstPage
-            // 
-            this.btnFirstPage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(39)))), ((int)(((byte)(71)))));
-            this.btnFirstPage.FlatAppearance.BorderSize = 0;
-            this.btnFirstPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFirstPage.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnFirstPage.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnFirstPage.Location = new System.Drawing.Point(3, 15);
-            this.btnFirstPage.Name = "btnFirstPage";
-            this.btnFirstPage.Size = new System.Drawing.Size(36, 28);
-            this.btnFirstPage.TabIndex = 28;
-            this.btnFirstPage.Text = "<<";
-            this.btnFirstPage.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnFirstPage.UseVisualStyleBackColor = false;
-            // 
-            // btnPage1
-            // 
-            this.btnPage1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(39)))), ((int)(((byte)(71)))));
-            this.btnPage1.FlatAppearance.BorderSize = 0;
-            this.btnPage1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnPage1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPage1.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnPage1.Location = new System.Drawing.Point(86, 15);
-            this.btnPage1.Name = "btnPage1";
-            this.btnPage1.Size = new System.Drawing.Size(21, 28);
-            this.btnPage1.TabIndex = 22;
-            this.btnPage1.Text = "1";
-            this.btnPage1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnPage1.UseVisualStyleBackColor = false;
-            // 
-            // btnNextPage
-            // 
-            this.btnNextPage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(39)))), ((int)(((byte)(71)))));
-            this.btnNextPage.FlatAppearance.BorderSize = 0;
-            this.btnNextPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNextPage.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNextPage.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnNextPage.Location = new System.Drawing.Point(113, 15);
-            this.btnNextPage.Name = "btnNextPage";
-            this.btnNextPage.Size = new System.Drawing.Size(21, 28);
-            this.btnNextPage.TabIndex = 26;
-            this.btnNextPage.Text = ">";
-            this.btnNextPage.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.btnNextPage.UseVisualStyleBackColor = false;
+            this.lblShowingUsers.AutoSize = true;
+            this.lblShowingUsers.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.lblShowingUsers.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblShowingUsers.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.lblShowingUsers.Location = new System.Drawing.Point(90, 40);
+            this.lblShowingUsers.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblShowingUsers.Name = "lblShowingUsers";
+            this.lblShowingUsers.Size = new System.Drawing.Size(149, 23);
+            this.lblShowingUsers.TabIndex = 171;
+            this.lblShowingUsers.Text = "lbl Showing users";
             // 
             // neonPanel5
             // 
             this.neonPanel5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel5.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel5.BorderRadius = 10;
+            this.neonPanel5.BorderSize = 2;
             this.neonPanel5.BorderThickness = 2;
+            this.neonPanel5.Controls.Add(this.pictureBox9);
+            this.neonPanel5.Controls.Add(this.label5);
             this.neonPanel5.Controls.Add(this.label7);
-            this.neonPanel5.Controls.Add(this.txtSearch);
-            this.neonPanel5.Controls.Add(this.btnRefresh);
-            this.neonPanel5.Controls.Add(this.cmbUserFilter);
+            this.neonPanel5.Controls.Add(this.txtSearchUsername);
+            this.neonPanel5.Controls.Add(this.btnRefreshUsers);
+            this.neonPanel5.Controls.Add(this.cmbAccountStatus);
+            this.neonPanel5.ForeColor = System.Drawing.Color.White;
             this.neonPanel5.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel5.GlowSize = 8;
             this.neonPanel5.Location = new System.Drawing.Point(33, 222);
             this.neonPanel5.Name = "neonPanel5";
             this.neonPanel5.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel5.Padding = new System.Windows.Forms.Padding(4);
-            this.neonPanel5.Size = new System.Drawing.Size(1316, 100);
+            this.neonPanel5.Size = new System.Drawing.Size(1316, 92);
             this.neonPanel5.TabIndex = 8;
+            // 
+            // pictureBox9
+            // 
+            this.pictureBox9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.pictureBox9.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox9.Image")));
+            this.pictureBox9.Location = new System.Drawing.Point(20, 25);
+            this.pictureBox9.Name = "pictureBox9";
+            this.pictureBox9.Size = new System.Drawing.Size(43, 43);
+            this.pictureBox9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox9.TabIndex = 176;
+            this.pictureBox9.TabStop = false;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.label5.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.label5.Location = new System.Drawing.Point(695, 37);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(127, 23);
+            this.label5.TabIndex = 173;
+            this.label5.Text = "Account Status";
             // 
             // label7
             // 
@@ -384,49 +337,55 @@
             this.label7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
             this.label7.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.label7.Location = new System.Drawing.Point(66, 40);
+            this.label7.Location = new System.Drawing.Point(67, 37);
             this.label7.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(91, 23);
+            this.label7.Size = new System.Drawing.Size(150, 23);
             this.label7.TabIndex = 172;
-            this.label7.Text = "Username";
+            this.label7.Text = "Search Username";
             // 
-            // txtSearch
+            // txtSearchUsername
             // 
-            this.txtSearch.Location = new System.Drawing.Point(182, 40);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(544, 20);
-            this.txtSearch.TabIndex = 13;
+            this.txtSearchUsername.Location = new System.Drawing.Point(224, 40);
+            this.txtSearchUsername.Name = "txtSearchUsername";
+            this.txtSearchUsername.Size = new System.Drawing.Size(371, 20);
+            this.txtSearchUsername.TabIndex = 13;
+            this.txtSearchUsername.TextChanged += new System.EventHandler(this.txtSearchUsername_TextChanged);
             // 
-            // btnRefresh
+            // btnRefreshUsers
             // 
-            this.btnRefresh.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.btnRefresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRefresh.Font = new System.Drawing.Font("Franklin Gothic Medium", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRefresh.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnRefresh.Location = new System.Drawing.Point(1123, 25);
-            this.btnRefresh.Name = "btnRefresh";
-            this.btnRefresh.Size = new System.Drawing.Size(145, 49);
-            this.btnRefresh.TabIndex = 12;
-            this.btnRefresh.Text = "Refresh";
-            this.btnRefresh.UseVisualStyleBackColor = false;
+            this.btnRefreshUsers.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.btnRefreshUsers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRefreshUsers.Font = new System.Drawing.Font("Franklin Gothic Medium", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRefreshUsers.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.btnRefreshUsers.Location = new System.Drawing.Point(1123, 25);
+            this.btnRefreshUsers.Name = "btnRefreshUsers";
+            this.btnRefreshUsers.Size = new System.Drawing.Size(145, 49);
+            this.btnRefreshUsers.TabIndex = 12;
+            this.btnRefreshUsers.Text = "Refresh";
+            this.btnRefreshUsers.UseVisualStyleBackColor = false;
+            this.btnRefreshUsers.Click += new System.EventHandler(this.btnRefreshUsers_Click);
             // 
-            // cmbUserFilter
+            // cmbAccountStatus
             // 
-            this.cmbUserFilter.FormattingEnabled = true;
-            this.cmbUserFilter.Location = new System.Drawing.Point(767, 39);
-            this.cmbUserFilter.Name = "cmbUserFilter";
-            this.cmbUserFilter.Size = new System.Drawing.Size(304, 21);
-            this.cmbUserFilter.TabIndex = 0;
+            this.cmbAccountStatus.FormattingEnabled = true;
+            this.cmbAccountStatus.Location = new System.Drawing.Point(843, 40);
+            this.cmbAccountStatus.Name = "cmbAccountStatus";
+            this.cmbAccountStatus.Size = new System.Drawing.Size(182, 21);
+            this.cmbAccountStatus.TabIndex = 0;
+            this.cmbAccountStatus.SelectedIndexChanged += new System.EventHandler(this.cmbAccountStatus_SelectedIndexChanged);
             // 
             // neonPanel4
             // 
             this.neonPanel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel4.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel4.BorderRadius = 10;
+            this.neonPanel4.BorderSize = 2;
             this.neonPanel4.BorderThickness = 2;
             this.neonPanel4.Controls.Add(this.pictureBox6);
             this.neonPanel4.Controls.Add(this.lblAdminUsers);
             this.neonPanel4.Controls.Add(this.label4);
+            this.neonPanel4.ForeColor = System.Drawing.Color.White;
             this.neonPanel4.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel4.GlowSize = 8;
             this.neonPanel4.Location = new System.Drawing.Point(922, 110);
@@ -435,7 +394,6 @@
             this.neonPanel4.Padding = new System.Windows.Forms.Padding(4);
             this.neonPanel4.Size = new System.Drawing.Size(427, 112);
             this.neonPanel4.TabIndex = 7;
-            this.neonPanel4.Paint += new System.Windows.Forms.PaintEventHandler(this.neonPanel4_Paint);
             // 
             // pictureBox6
             // 
@@ -477,11 +435,14 @@
             // neonPanel3
             // 
             this.neonPanel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel3.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel3.BorderRadius = 10;
+            this.neonPanel3.BorderSize = 2;
             this.neonPanel3.BorderThickness = 2;
             this.neonPanel3.Controls.Add(this.pictureBox4);
             this.neonPanel3.Controls.Add(this.lblActiveUsers);
             this.neonPanel3.Controls.Add(this.label3);
+            this.neonPanel3.ForeColor = System.Drawing.Color.White;
             this.neonPanel3.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel3.GlowSize = 8;
             this.neonPanel3.Location = new System.Drawing.Point(476, 110);
@@ -531,11 +492,14 @@
             // neonPanel2
             // 
             this.neonPanel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel2.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel2.BorderRadius = 10;
+            this.neonPanel2.BorderSize = 2;
             this.neonPanel2.BorderThickness = 2;
-            this.neonPanel2.Controls.Add(this.lblTotalUsers);
+            this.neonPanel2.Controls.Add(this.lblTotalUsersCount);
             this.neonPanel2.Controls.Add(this.label12);
             this.neonPanel2.Controls.Add(this.pictureBox5);
+            this.neonPanel2.ForeColor = System.Drawing.Color.White;
             this.neonPanel2.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel2.GlowSize = 8;
             this.neonPanel2.Location = new System.Drawing.Point(34, 110);
@@ -545,18 +509,18 @@
             this.neonPanel2.Size = new System.Drawing.Size(427, 112);
             this.neonPanel2.TabIndex = 6;
             // 
-            // lblTotalUsers
+            // lblTotalUsersCount
             // 
-            this.lblTotalUsers.AutoSize = true;
-            this.lblTotalUsers.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.lblTotalUsers.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalUsers.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.lblTotalUsers.Location = new System.Drawing.Point(124, 56);
-            this.lblTotalUsers.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTotalUsers.Name = "lblTotalUsers";
-            this.lblTotalUsers.Size = new System.Drawing.Size(115, 23);
-            this.lblTotalUsers.TabIndex = 172;
-            this.lblTotalUsers.Text = "lblTotalUsers";
+            this.lblTotalUsersCount.AutoSize = true;
+            this.lblTotalUsersCount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.lblTotalUsersCount.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalUsersCount.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.lblTotalUsersCount.Location = new System.Drawing.Point(124, 56);
+            this.lblTotalUsersCount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTotalUsersCount.Name = "lblTotalUsersCount";
+            this.lblTotalUsersCount.Size = new System.Drawing.Size(162, 23);
+            this.lblTotalUsersCount.TabIndex = 172;
+            this.lblTotalUsersCount.Text = "lblTotalUsersCount";
             // 
             // label12
             // 
@@ -573,9 +537,11 @@
             // 
             // frmManageUsers
             // 
-            this.ClientSize = new System.Drawing.Size(1367, 899);
+            this.ClientSize = new System.Drawing.Size(1367, 910);
             this.Controls.Add(this.neonPanel1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmManageUsers";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmManageUsers_Load_1);
             ((System.ComponentModel.ISupportInitialize)(this.dgvUser)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
@@ -585,9 +551,9 @@
             this.neonPanel6.ResumeLayout(false);
             this.neonPanel6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox8)).EndInit();
-            this.pnlPagination.ResumeLayout(false);
             this.neonPanel5.ResumeLayout(false);
             this.neonPanel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox9)).EndInit();
             this.neonPanel4.ResumeLayout(false);
             this.neonPanel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
@@ -622,29 +588,26 @@
         private NeonPanel neonPanel3;
         private NeonPanel neonPanel2;
         private NeonPanel neonPanel6;
-        private System.Windows.Forms.Panel pnlPagination;
-        private System.Windows.Forms.Button btnLastPage;
-        private System.Windows.Forms.Button btnPreviousPage;
-        private System.Windows.Forms.Button btnFirstPage;
-        private System.Windows.Forms.Button btnPage1;
-        private System.Windows.Forms.Button btnNextPage;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label lblshowusers;
-        private System.Windows.Forms.ComboBox cmbUserFilter;
+        private System.Windows.Forms.Label lblShowingUsers;
+        private System.Windows.Forms.ComboBox cmbAccountStatus;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.Button btnRefresh;
-        private System.Windows.Forms.ComboBox comboBox2;
+        private System.Windows.Forms.Button btnRefreshUsers;
+        private System.Windows.Forms.ComboBox cmbRowsPerPage;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox txtSearch;
+        private System.Windows.Forms.TextBox txtSearchUsername;
         private System.Windows.Forms.Label lblAdminUsers;
         private System.Windows.Forms.Label lblActiveUsers;
-        private System.Windows.Forms.Label lblTotalUsers;
+        private System.Windows.Forms.Label lblTotalUsersCount;
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.PictureBox pictureBox4;
         private System.Windows.Forms.PictureBox pictureBox7;
         private System.Windows.Forms.PictureBox pictureBox8;
         private System.Windows.Forms.Label label18;
+        private System.Windows.Forms.PictureBox pictureBox9;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.FlowLayoutPanel flpPagination;
     }
 }

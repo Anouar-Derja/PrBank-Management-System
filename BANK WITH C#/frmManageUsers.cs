@@ -14,7 +14,16 @@ namespace BANK_WITH_C_
 {
     public partial class frmManageUsers : Form
     {
-            private DataTable _dtUsers;
+        private readonly clsUser _userService =
+    new clsUser(new UserDataAdapter());
+        private List<clsUser> _users = new List<clsUser>();
+        private List<clsUser> _filteredUsers = new List<clsUser>();
+
+        private int _currentPage = 1;
+        private int _pageSize = 10;
+
+        private int _totalPages = 0;
+
         private readonly Color bgColor = Color.FromArgb(5, 15, 32);
         private readonly Color fieldColor = Color.FromArgb(3, 25, 48);
         private readonly Color neonCyan = Color.FromArgb(0, 220, 255);
@@ -39,24 +48,45 @@ namespace BANK_WITH_C_
             // Register events once
             dgvUser.DataBindingComplete += DgvUsers_DataBindingComplete;
             dgvUser.CellContentClick += DgvUser_CellContentClick;
+
+            txtSearchUsername.TextChanged += txtSearchUsername_TextChanged;
+            cmbAccountStatus.SelectedIndexChanged += cmbAccountStatus_SelectedIndexChanged;
+
+            cmbRowsPerPage.SelectedIndexChanged +=
+               cmbRowsPerPage_SelectedIndexChanged;
+
             ApplyManageUsersDesign();
         }
+        private void RefreshUserStatistics()
+        {
+            List<clsUser> users = _userService.GetAllUsers();
 
-            private void _RefreshUserList()
-            {
-                _dtUsers = clsUser.GetAllUsers();
-                dgvUser.DataSource = _dtUsers;
-            }
+            // Total users
+            lblTotalUsersCount.Text = users.Count.ToString();
 
-            private void DgvUsers_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
-            {
+            // Active users
+            lblActiveUsers.Text = users.Count(u => u.IsActive).ToString();
+
+            // Admin users
+            lblAdminUsers.Text = users.Count(u =>
+                        u.CanAddClient &&
+                        u.CanManageUser &&
+                        u.CanShowClient &&
+                        u.CanUpdateClient &&
+                        u.CanTransaction &&
+                        u.CanFindDeleteClient).ToString();
+
+        }
+
+        private void DgvUsers_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
             if (dgvUser.Columns.Count == 0)
                 return;
 
             // Configure existing database columns by name
             SetColumn("UserID", "ID", 60);
             SetColumn("Username", "Username", 150);
-            SetColumn("Password", "Password", 100, false);
+            SetColumn("Email", "Email", 200);
             SetColumn("CreatedAt", "Created Date", 150);
             SetColumn("IsActive", "Status", 90);
 
@@ -79,6 +109,23 @@ namespace BANK_WITH_C_
                 "DELETE",
                 Color.FromArgb(55, 5, 22),
                 dangerRed);
+        }
+
+        private void RefreshUserList()
+        {
+            try
+            {
+                _users = _userService.GetAllUsers();
+                ApplyUserFilters();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error loading users: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private void SetColumn(
@@ -157,7 +204,11 @@ namespace BANK_WITH_C_
         {
             using (frmUpdateUsers form = new frmUpdateUsers(userID))
             {
-                form.ShowDialog();
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    RefreshUserList();
+                    RefreshUserStatistics();
+                }
             }
 
             RefreshUserList();
@@ -180,7 +231,7 @@ namespace BANK_WITH_C_
 
             try
             {
-                if (clsUserData.DeleteUser(userID))
+                if (_userService.DeleteUser(userID))
                 {
                     MessageBox.Show(
                         "User deleted successfully.",
@@ -258,6 +309,7 @@ namespace BANK_WITH_C_
 
         private void frmManageUsers_Load_1(object sender, EventArgs e)
             {
+            RefreshUserStatistics();
             dgvUser.SelectionMode =
             DataGridViewSelectionMode.FullRowSelect;
 
@@ -268,26 +320,22 @@ namespace BANK_WITH_C_
             dgvUser.RowHeadersVisible = false;
             dgvUser.AutoGenerateColumns = true;
 
+            cmbRowsPerPage.Items.Clear();
+            cmbRowsPerPage.Items.AddRange(new object[] {5,10,20,30});
+            cmbRowsPerPage.SelectedItem = 10;
+
+            cmbAccountStatus.Items.Clear();
+            cmbAccountStatus.Items.Add("All Users");
+            cmbAccountStatus.Items.Add("Active");
+            cmbAccountStatus.Items.Add("Inactive");
+            cmbAccountStatus.SelectedIndex = 0;
+
+
             StyleUsersGrid();
             RefreshUserList();
            
             }
-          private void RefreshUserList()
-        {
-            try
-            {
-                _dtUsers = clsUser.GetAllUsers();
-                dgvUser.DataSource = _dtUsers;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    "Error loading users: " + ex.Message,
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-            }
-        }
+      
 
             private void button2_Click_1(object sender, EventArgs e)
             {
@@ -301,7 +349,7 @@ namespace BANK_WITH_C_
                     int userID = Convert.ToInt32(dgvUser.CurrentRow.Cells["UserID"].Value);
                     frmUpdateUsers frmUpdateUser = new frmUpdateUsers(userID);
                     frmUpdateUser.ShowDialog();
-                    _RefreshUserList();
+                    RefreshUserList();
                 }
                 else
                 {
@@ -319,10 +367,10 @@ namespace BANK_WITH_C_
                     if (MessageBox.Show($"Are you sure you want to delete user '{username}'?",
                         "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                     {
-                        if (clsUserData.DeleteUser(userID))
+                        if (_userService.DeleteUser(userID))
                         {
                             MessageBox.Show("User deleted successfully.");
-                            _RefreshUserList();
+                            RefreshUserList();
                         }
                         else
                         {
@@ -343,8 +391,56 @@ namespace BANK_WITH_C_
                 if (form.ShowDialog() == DialogResult.OK)
                 {
                     RefreshUserList();
+                    RefreshUserStatistics();
                 }
             }
+        }
+        private void ApplyUserFilters()
+        {
+            string searchText = txtSearchUsername.Text.Trim();
+            IEnumerable<clsUser> filtered = _users;
+
+            if(!string.IsNullOrWhiteSpace(searchText))
+            {
+                filtered= filtered.Where(username => username.Username.IndexOf(searchText,StringComparison.OrdinalIgnoreCase)>=0);
+            }
+
+            if (cmbAccountStatus.SelectedIndex == 1)
+            {
+                filtered = filtered.Where(user => user.IsActive);
+            }
+            else if (cmbAccountStatus.SelectedIndex == 2)
+            {
+                filtered = filtered.Where(user => !user.IsActive);
+            }
+
+            _filteredUsers = filtered.ToList();
+            _currentPage = 1;
+            DisplayCurrentPage();
+
+        }
+        private void CreatePaginationButton(string text, int pageNumber)
+        {
+            Button btn = new Button
+            {
+                Text = text,
+                Width = 38,
+                Height = 35,
+                Margin = new Padding(4, 0, 4, 0),
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(8, 32, 58),
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                Cursor = Cursors.Hand,
+                Tag = pageNumber
+            };
+
+            btn.FlatAppearance.BorderColor = Color.FromArgb(0, 195, 255);
+            btn.FlatAppearance.BorderSize = 1;
+
+            btn.Click += PaginationButton_Click;
+
+            flpPagination.Controls.Add(btn);
         }
         private void ApplyManageUsersDesign()
         {
@@ -354,23 +450,17 @@ namespace BANK_WITH_C_
             DoubleBuffered = true;
 
             // Search textbox
-            StyleSearchTextBox(txtSearch);
+            StyleSearchTextBox(txtSearchUsername);
 
             // User filter
-            StyleComboBox(cmbUserFilter);
+            StyleComboBox(cmbAccountStatus);
 
             // Main buttons
             StyleAddButton(btnAdd);
-            StyleRefreshButton(btnRefresh);
+            StyleRefreshButton(btnRefreshUsers);
             StyleExitButton(btnExit);
 
-          
-
-            // Optional pagination buttons
-            StylePageButton(btnFirstPage);
-            StylePageButton(btnPreviousPage);
-            StylePageButton(btnNextPage);
-            StylePageButton(btnLastPage);
+     
         }
         private void StyleSearchTextBox(TextBox txt)
         {
@@ -553,36 +643,130 @@ namespace BANK_WITH_C_
                 Color.FromArgb(20, 40, 65));
         }
 
-        // ==========================================
-        // PAGINATION
-        // ==========================================
-        private void StylePageButton(Button btn)
-        {
-            if (btn == null) return;
-
-            btn.FlatStyle = FlatStyle.Flat;
-            btn.UseVisualStyleBackColor = false;
-
-            btn.FlatAppearance.BorderSize = 1;
-            btn.FlatAppearance.BorderColor = neonBlue;
-            btn.FlatAppearance.MouseOverBackColor =
-                Color.FromArgb(0, 65, 125);
-
-            btn.BackColor = fieldColor;
-            btn.ForeColor = whiteText;
-
-            btn.Cursor = Cursors.Hand;
-            btn.TextAlign = ContentAlignment.MiddleCenter;
-        }
-        private void neonPanel4_Paint(object sender, PaintEventArgs e)
+    
+        private void PaginationButton_Click(object sender, EventArgs e)
         {
 
-        }
+            if (sender is Button btn && btn.Tag is int page)
+            {
+                if (page < 1 || page > _totalPages)
+                    return;
 
-        private void pictureBox8_Click(object sender, EventArgs e)
+                _currentPage = page;
+
+                DisplayCurrentPage();
+            }
+        }
+        private void UpdateShowingUsersLabel()
         {
+            int totalUsers = _filteredUsers.Count;
 
+            if (totalUsers == 0)
+            {
+                lblShowingUsers.Text = "Showing 0 users";
+                return;
+            }
+
+            int start = ((_currentPage - 1) * _pageSize) + 1;
+
+            int end = Math.Min(
+                _currentPage * _pageSize,
+                totalUsers);
+
+            lblShowingUsers.Text =
+                $"Showing {start}-{end} of {totalUsers} users";
         }
+        private void GeneratePaginationButtons()
+        {
+            flpPagination.Controls.Clear();
+
+            if (_totalPages == 0)
+                return;
+
+            // First page
+            CreatePaginationButton("<<", 1);
+
+            // Previous page
+            CreatePaginationButton("<",
+                Math.Max(1, _currentPage - 1));
+
+            // Page numbers
+            for (int page = 1; page <= _totalPages; page++)
+            {
+                CreatePaginationButton(
+                    page.ToString(), page);
+            }
+
+            // Next page
+            CreatePaginationButton(">",
+                Math.Min(_totalPages, _currentPage + 1));
+
+            // Last page
+            CreatePaginationButton(">>", _totalPages);
+
+            // Highlight current page
+            foreach (Control control in flpPagination.Controls)
+            {
+                if (control is Button btn &&
+                    (int)btn.Tag == _currentPage &&
+                    btn.Text == _currentPage.ToString())
+                {
+                    btn.BackColor = neonBlue;
+                    btn.ForeColor = Color.White;
+                }
+            }
+        }
+        private void DisplayCurrentPage()
+        {
+            int totalUsers = _filteredUsers.Count;
+            _totalPages = (int)Math.Ceiling((double)totalUsers / _pageSize);
+
+            if (_totalPages > 0 && _currentPage > _totalPages)
+            {
+                _currentPage = _totalPages;
+            }
+
+            int startIndex = (_currentPage-1) * _pageSize;
+            List<clsUser> pageUsers = _filteredUsers.Skip(startIndex).Take(_pageSize).ToList();
+
+            dgvUser.DataSource = null;
+            dgvUser.DataSource = pageUsers;
+
+            UpdateShowingUsersLabel();
+            GeneratePaginationButtons();
+        }
+        private void txtSearchUsername_TextChanged(object sender, EventArgs e)
+        {
+            ApplyUserFilters();
+        }
+
+        private void cmbAccountStatus_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            ApplyUserFilters();
+        }
+
+        private void btnRefreshUsers_Click(object sender, EventArgs e)
+        {
+            txtSearchUsername.Clear();
+            cmbAccountStatus.SelectedIndex = 0;
+
+            RefreshUserList();
+        }
+
+        private void cmbRowsPerPage_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbRowsPerPage.SelectedItem == null)
+                return;
+
+            _pageSize = Convert.ToInt32(
+                cmbRowsPerPage.SelectedItem);
+
+            _currentPage = 1;
+
+            DisplayCurrentPage();
+        }
+       
+
     }
 }
 

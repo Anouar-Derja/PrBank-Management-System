@@ -64,6 +64,9 @@
             this.neonPanel6 = new BANK_WITH_C_.NeonPanel();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
             this.neonPanel2 = new BANK_WITH_C_.NeonPanel();
+            this.pictureBox11 = new System.Windows.Forms.PictureBox();
+            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox12 = new System.Windows.Forms.PictureBox();
@@ -84,6 +87,7 @@
             this.neonPanel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
             this.neonPanel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).BeginInit();
@@ -108,7 +112,7 @@
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCancel.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnCancel.Location = new System.Drawing.Point(827, 619);
+            this.btnCancel.Location = new System.Drawing.Point(827, 648);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(146, 48);
             this.btnCancel.TabIndex = 212;
@@ -122,7 +126,7 @@
             this.btnCreateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCreateUser.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCreateUser.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnCreateUser.Location = new System.Drawing.Point(428, 619);
+            this.btnCreateUser.Location = new System.Drawing.Point(428, 648);
             this.btnCreateUser.Name = "btnCreateUser";
             this.btnCreateUser.Size = new System.Drawing.Size(146, 48);
             this.btnCreateUser.TabIndex = 211;
@@ -236,13 +240,12 @@
             // 
             // txtPassword
             // 
-            this.txtPassword.Location = new System.Drawing.Point(238, 122);
+            this.txtPassword.Location = new System.Drawing.Point(238, 162);
             this.txtPassword.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.txtPassword.MaxLength = 50;
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(577, 20);
             this.txtPassword.TabIndex = 202;
-            this.txtPassword.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtPassword_KeyPress);
             // 
             // txtUsername
             // 
@@ -252,8 +255,6 @@
             this.txtUsername.Name = "txtUsername";
             this.txtUsername.Size = new System.Drawing.Size(577, 20);
             this.txtUsername.TabIndex = 201;
-            this.txtUsername.TextChanged += new System.EventHandler(this.txtUsername_TextChanged);
-            this.txtUsername.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtUsername_KeyPress);
             // 
             // label4
             // 
@@ -261,7 +262,7 @@
             this.label4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
             this.label4.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.label4.Location = new System.Drawing.Point(87, 119);
+            this.label4.Location = new System.Drawing.Point(81, 157);
             this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(88, 23);
@@ -285,7 +286,9 @@
             // neonPanel1
             // 
             this.neonPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel1.BorderRadius = 10;
+            this.neonPanel1.BorderSize = 2;
             this.neonPanel1.BorderThickness = 2;
             this.neonPanel1.Controls.Add(this.pictureBox10);
             this.neonPanel1.Controls.Add(this.btnClear);
@@ -296,13 +299,14 @@
             this.neonPanel1.Controls.Add(this.neonPanel2);
             this.neonPanel1.Controls.Add(this.btnCancel);
             this.neonPanel1.Controls.Add(this.btnCreateUser);
+            this.neonPanel1.ForeColor = System.Drawing.Color.White;
             this.neonPanel1.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel1.GlowSize = 8;
             this.neonPanel1.Location = new System.Drawing.Point(0, -1);
             this.neonPanel1.Name = "neonPanel1";
             this.neonPanel1.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel1.Padding = new System.Windows.Forms.Padding(4);
-            this.neonPanel1.Size = new System.Drawing.Size(1039, 690);
+            this.neonPanel1.Size = new System.Drawing.Size(1039, 724);
             this.neonPanel1.TabIndex = 214;
             // 
             // pictureBox10
@@ -322,12 +326,13 @@
             this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClear.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnClear.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnClear.Location = new System.Drawing.Point(636, 619);
+            this.btnClear.Location = new System.Drawing.Point(636, 648);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(146, 48);
             this.btnClear.TabIndex = 216;
             this.btnClear.Text = "Clear";
             this.btnClear.UseVisualStyleBackColor = false;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
             // label2
             // 
@@ -358,7 +363,9 @@
             // neonPanel3
             // 
             this.neonPanel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel3.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel3.BorderRadius = 10;
+            this.neonPanel3.BorderSize = 2;
             this.neonPanel3.BorderThickness = 2;
             this.neonPanel3.Controls.Add(this.pictureBox9);
             this.neonPanel3.Controls.Add(this.neonPanel9);
@@ -368,9 +375,10 @@
             this.neonPanel3.Controls.Add(this.label3);
             this.neonPanel3.Controls.Add(this.neonPanel8);
             this.neonPanel3.Controls.Add(this.neonPanel6);
+            this.neonPanel3.ForeColor = System.Drawing.Color.White;
             this.neonPanel3.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel3.GlowSize = 8;
-            this.neonPanel3.Location = new System.Drawing.Point(52, 283);
+            this.neonPanel3.Location = new System.Drawing.Point(52, 314);
             this.neonPanel3.Name = "neonPanel3";
             this.neonPanel3.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel3.Padding = new System.Windows.Forms.Padding(4);
@@ -391,10 +399,13 @@
             // neonPanel9
             // 
             this.neonPanel9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel9.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel9.BorderRadius = 10;
+            this.neonPanel9.BorderSize = 2;
             this.neonPanel9.BorderThickness = 2;
             this.neonPanel9.Controls.Add(this.pictureBox7);
             this.neonPanel9.Controls.Add(this.chkShowClient);
+            this.neonPanel9.ForeColor = System.Drawing.Color.White;
             this.neonPanel9.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel9.GlowSize = 8;
             this.neonPanel9.Location = new System.Drawing.Point(629, 79);
@@ -418,10 +429,13 @@
             // neonPanel7
             // 
             this.neonPanel7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel7.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel7.BorderRadius = 10;
+            this.neonPanel7.BorderSize = 2;
             this.neonPanel7.BorderThickness = 2;
             this.neonPanel7.Controls.Add(this.pictureBox4);
             this.neonPanel7.Controls.Add(this.chkUpdateClient);
+            this.neonPanel7.ForeColor = System.Drawing.Color.White;
             this.neonPanel7.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel7.GlowSize = 8;
             this.neonPanel7.Location = new System.Drawing.Point(33, 185);
@@ -445,10 +459,13 @@
             // neonPanel5
             // 
             this.neonPanel5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel5.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel5.BorderRadius = 10;
+            this.neonPanel5.BorderSize = 2;
             this.neonPanel5.BorderThickness = 2;
             this.neonPanel5.Controls.Add(this.pictureBox8);
             this.neonPanel5.Controls.Add(this.chkManageUser);
+            this.neonPanel5.ForeColor = System.Drawing.Color.White;
             this.neonPanel5.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel5.GlowSize = 8;
             this.neonPanel5.Location = new System.Drawing.Point(331, 79);
@@ -472,10 +489,13 @@
             // neonPanel4
             // 
             this.neonPanel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel4.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel4.BorderRadius = 10;
+            this.neonPanel4.BorderSize = 2;
             this.neonPanel4.BorderThickness = 2;
             this.neonPanel4.Controls.Add(this.pictureBox3);
             this.neonPanel4.Controls.Add(this.chkAddClient);
+            this.neonPanel4.ForeColor = System.Drawing.Color.White;
             this.neonPanel4.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel4.GlowSize = 8;
             this.neonPanel4.Location = new System.Drawing.Point(33, 79);
@@ -499,10 +519,13 @@
             // neonPanel8
             // 
             this.neonPanel8.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel8.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel8.BorderRadius = 10;
+            this.neonPanel8.BorderSize = 2;
             this.neonPanel8.BorderThickness = 2;
             this.neonPanel8.Controls.Add(this.pictureBox5);
             this.neonPanel8.Controls.Add(this.chkTransaction);
+            this.neonPanel8.ForeColor = System.Drawing.Color.White;
             this.neonPanel8.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel8.GlowSize = 8;
             this.neonPanel8.Location = new System.Drawing.Point(331, 185);
@@ -526,10 +549,13 @@
             // neonPanel6
             // 
             this.neonPanel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel6.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel6.BorderRadius = 10;
+            this.neonPanel6.BorderSize = 2;
             this.neonPanel6.BorderThickness = 2;
             this.neonPanel6.Controls.Add(this.pictureBox6);
             this.neonPanel6.Controls.Add(this.chkFindDeleteClient);
+            this.neonPanel6.ForeColor = System.Drawing.Color.White;
             this.neonPanel6.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel6.GlowSize = 8;
             this.neonPanel6.Location = new System.Drawing.Point(629, 185);
@@ -553,8 +579,13 @@
             // neonPanel2
             // 
             this.neonPanel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel2.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel2.BorderRadius = 10;
+            this.neonPanel2.BorderSize = 2;
             this.neonPanel2.BorderThickness = 2;
+            this.neonPanel2.Controls.Add(this.pictureBox11);
+            this.neonPanel2.Controls.Add(this.txtEmail);
+            this.neonPanel2.Controls.Add(this.label5);
             this.neonPanel2.Controls.Add(this.pictureBox2);
             this.neonPanel2.Controls.Add(this.pictureBox1);
             this.neonPanel2.Controls.Add(this.pictureBox12);
@@ -563,20 +594,54 @@
             this.neonPanel2.Controls.Add(this.label8);
             this.neonPanel2.Controls.Add(this.txtUsername);
             this.neonPanel2.Controls.Add(this.txtPassword);
+            this.neonPanel2.ForeColor = System.Drawing.Color.White;
             this.neonPanel2.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel2.GlowSize = 8;
             this.neonPanel2.Location = new System.Drawing.Point(52, 101);
             this.neonPanel2.Name = "neonPanel2";
             this.neonPanel2.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel2.Padding = new System.Windows.Forms.Padding(4);
-            this.neonPanel2.Size = new System.Drawing.Size(943, 176);
+            this.neonPanel2.Size = new System.Drawing.Size(943, 207);
             this.neonPanel2.TabIndex = 0;
+            // 
+            // pictureBox11
+            // 
+            this.pictureBox11.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.pictureBox11.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox11.Image")));
+            this.pictureBox11.Location = new System.Drawing.Point(33, 104);
+            this.pictureBox11.Name = "pictureBox11";
+            this.pictureBox11.Size = new System.Drawing.Size(41, 42);
+            this.pictureBox11.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox11.TabIndex = 210;
+            this.pictureBox11.TabStop = false;
+            // 
+            // txtEmail
+            // 
+            this.txtEmail.Location = new System.Drawing.Point(238, 116);
+            this.txtEmail.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.txtEmail.MaxLength = 50;
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(577, 20);
+            this.txtEmail.TabIndex = 209;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.label5.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.label5.Location = new System.Drawing.Point(81, 116);
+            this.label5.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(53, 23);
+            this.label5.TabIndex = 208;
+            this.label5.Text = "Email";
             // 
             // pictureBox2
             // 
             this.pictureBox2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(33, 109);
+            this.pictureBox2.Location = new System.Drawing.Point(33, 152);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(41, 42);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -609,9 +674,11 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1037, 688);
+            this.ClientSize = new System.Drawing.Size(1037, 720);
             this.Controls.Add(this.neonPanel1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmAddUser";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmAddUser";
             this.Load += new System.EventHandler(this.frmAddUser_Load);
             this.neonPanel1.ResumeLayout(false);
@@ -640,6 +707,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
             this.neonPanel2.ResumeLayout(false);
             this.neonPanel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox11)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).EndInit();
@@ -687,5 +755,8 @@
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.PictureBox pictureBox10;
         private System.Windows.Forms.PictureBox pictureBox9;
+        private System.Windows.Forms.PictureBox pictureBox11;
+        private System.Windows.Forms.TextBox txtEmail;
+        private System.Windows.Forms.Label label5;
     }
 }

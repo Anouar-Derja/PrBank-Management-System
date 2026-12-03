@@ -1,7 +1,7 @@
 ﻿using Banking_DataAccess;
+using BankingBusiness;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+using System.Globalization;
 using System.Data;
 using System.Drawing;
 using System.Linq;
@@ -13,8 +13,13 @@ namespace BANK_WITH_C_
 {
     public partial class frmWithdraw : Form
     {
+        private readonly clsTransactionType _transactionService =
+    new clsTransactionType(new TransactionDataAdapter());
+        private readonly clsCustomer _customerService =
+    new clsCustomer(new CustomerDataAdapter());
         private string _accountNumber;
         private decimal _currentBalance;
+        private bool _isAccountLoaded = false;
 
         public frmWithdraw()
         {
@@ -39,83 +44,185 @@ namespace BANK_WITH_C_
                 btnSearch.PerformClick();
             }
         }
+        private void UpdateWithdrawButtonState()
+        {
+            bool amountValid = decimal.TryParse(
+                txtAmount.Text.Trim(),
+                NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture,
+                out decimal amount)
+                && amount > 0
+                && amount == decimal.Round(amount, 2);
 
+            bool sufficientFunds =
+                amountValid && amount <= _currentBalance;
+
+            bool withinLimit =
+                amountValid && amount <= 10000m;
+
+            btnWithdraw.Enabled =
+                _isAccountLoaded &&
+                sufficientFunds &&
+                withinLimit;
+        }
         private void btnSearch_Click(object sender, EventArgs e)
         {
+            // Clear previously loaded account information.
+            ClearAccountInfo();
+
+            string accountNumber = txtAccountNumber.Text.Trim();
+           
+          
+                if (string.IsNullOrWhiteSpace(accountNumber))
+                {
+                    MessageBox.Show(
+                        "Please enter an account number.",
+                        "Search",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    txtAccountNumber.Focus();
+                    return;
+                }
             try
             {
-                string accountNumber = txtAccountNumber.Text.Trim();
+                // Search through the Business layer.
+                DataTable accountData =
+                           _customerService.FindCustomer(accountNumber, "AccountNumber");
 
-                if (string.IsNullOrEmpty(accountNumber))
+                // Check whether the account exists.
+                if (accountData == null || accountData.Rows.Count == 0)
                 {
-                    MessageBox.Show("Please enter an account number", "Search",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(
+                        "Account not found.",
+                        "Search",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
                     return;
                 }
 
-                DataTable accountData = clsCustomerData.FindCustomer(accountNumber, "AccountNumber");
+                // Get the customer's information.
+                DataRow account = accountData.Rows[0];
 
-                if (accountData.Rows.Count > 0)
-                {
-                    DataRow account = accountData.Rows[0];
-                    txtClientName.Text = $"{account["FirstName"]} {account["LastName"]}";
-                    _currentBalance = Convert.ToDecimal(account["AccountBalance"]);
-                    txtCurrentBalance.Text = _currentBalance.ToString("C2");
+                // Display customer information.
+                txtClientName.Text =
+                    $"{account["FirstName"]} {account["LastName"]}";
 
-                   
-                    btnWithdraw.Enabled = true;
-                }
-                else
-                {
-                    MessageBox.Show("Account not found", "Search",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    ClearAccountInfo();
-                    btnWithdraw.Enabled = false;
-                }
+                _currentBalance =
+                    Convert.ToDecimal(account["AccountBalance"]);
+
+                txtCurrentBalance.Text =
+                    _currentBalance.ToString("N2") + " MAD";
+
+                // Mark account as successfully loaded.
+                _isAccountLoaded = true;
+
+                UpdateWithdrawButtonState();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error searching account: " + ex.Message, "Error");
+                   MessageBox.Show(
+                   "Error searching account: " + ex.Message,
+                  "Error",
+                 MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
             }
         }
 
         private void ClearAccountInfo()
         {
-            txtClientName.Text = "Not found";
-            txtCurrentBalance.Text = "$0.00";
+            _isAccountLoaded = false;
+
             _currentBalance = 0;
+
+            txtClientName.Clear();
+            txtCurrentBalance.Clear();
+
+            btnWithdraw.Enabled = false;
         }
+
 
         private bool ValidateWithdrawal()
         {
-            if (!decimal.TryParse(txtAmount.Text, out decimal amount) || amount <= 0)
+            // 1. Check whether an account is loaded.
+            if (!_isAccountLoaded)
             {
-                MessageBox.Show("Please enter a valid amount greater than zero", "Validation",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtAmount.Focus();
-                return false;
-            }
+                MessageBox.Show(
+                    "Please search and select a valid account.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
 
-            if (string.IsNullOrEmpty(txtAccountNumber.Text) || txtClientName.Text == "Not found")
-            {
-                MessageBox.Show("Please search and select a valid account", "Validation",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtAccountNumber.Focus();
                 return false;
             }
 
-            if (amount > _currentBalance)
+            // 2. Check whether the amount is a valid decimal.
+            if (!decimal.TryParse(
+                txtAmount.Text.Trim(),
+                NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture,
+                out decimal amount))
             {
-                MessageBox.Show($"Insufficient funds. Current balance: {_currentBalance:C2}", "Validation",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Please enter a valid withdrawal amount.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 txtAmount.Focus();
                 return false;
             }
 
-            if (amount > 10000)
+            // 3. Amount must be greater than zero.
+            if (amount <= 0)
             {
-                MessageBox.Show("Withdrawal amount cannot exceed $10,000", "Validation",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    "Withdrawal amount must be greater than zero.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtAmount.Focus();
+                return false;
+            }
+
+            // 4. Allow only two decimal places.
+            if (amount != decimal.Round(amount, 2))
+            {
+                MessageBox.Show(
+                    "Withdrawal amount cannot have more than two decimal places.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtAmount.Focus();
+                return false;
+            }
+
+            // 5. Check available balance.
+            if (amount > _currentBalance)
+            {
+                MessageBox.Show(
+                    $"Insufficient funds. Current balance: {_currentBalance:N2} MAD",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtAmount.Focus();
+                return false;
+            }
+
+            // 6. Check maximum withdrawal limit.
+            if (amount > 10000m)
+            {
+                MessageBox.Show(
+                    "Withdrawal amount cannot exceed 10,000 MAD.",
+                    "Validation",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
                 txtAmount.Focus();
                 return false;
             }
@@ -123,63 +230,111 @@ namespace BANK_WITH_C_
             return true;
         }
 
+
+        private void RefreshAccountInformation(string accountNumber)
+        {
+            // 1. Retrieve the latest account information
+            DataTable accountData =
+                _customerService.FindCustomer(accountNumber, "AccountNumber");
+
+            // 2. Check whether the account exists
+            if (accountData == null || accountData.Rows.Count == 0)
+                return;
+
+            // 3. Get the account's first row
+            DataRow account = accountData.Rows[0];
+
+            // 4. Update the balance in memory
+            _currentBalance = Convert.ToDecimal(account["AccountBalance"]);
+
+            // 5. Update the balance displayed in the form
+            txtCurrentBalance.Text = _currentBalance.ToString("N2") + " $";
+
+            // 6. Update the Withdraw button state
+            UpdateWithdrawButtonState();
+        }
+
+
         private void btnWithdraw_Click(object sender, EventArgs e)
         {
+            // 1. Validate the withdrawal
             if (!ValidateWithdrawal())
                 return;
 
+            // 2. Get the withdrawal information
+            decimal amount = decimal.Parse(
+                txtAmount.Text.Trim(),
+                System.Globalization.CultureInfo.InvariantCulture);
+
+            string accountNumber = txtAccountNumber.Text.Trim();
+            string description = txtDescription.Text.Trim();
+
             try
             {
-                decimal amount = decimal.Parse(txtAmount.Text);
-                string description = txtDescription.Text.Trim();
-                string accountNumber = txtAccountNumber.Text;
-
+                // 3. Get the currently logged-in user
                 int currentUserID = GetCurrentUserID();
 
-                bool success = clsTransactionData.ProcessWithdrawal(
+                // 4. Ask the user to confirm
+                DialogResult result = MessageBox.Show(
+                    $"Are you sure you want to withdraw {amount:N2} MAD " +
+                    $"from account {accountNumber}?",
+                    "Confirm Withdrawal",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (result != DialogResult.Yes)
+                    return;
+
+                // 5. Process the withdrawal through the Business layer
+                bool success = _transactionService.ProcessWithdrawal(
                     accountNumber: accountNumber,
                     amount: amount,
                     description: description,
                     userID: currentUserID
                 );
 
-                if (success)
+                // 6. Handle the result
+                if (!success)
                 {
-                    MessageBox.Show("Withdrawal completed successfully!", "Success",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(
+                        "Withdrawal failed. Please try again.",
+                        "Withdrawal Failed",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
 
-                    _currentBalance -= amount;
-                    txtCurrentBalance.Text = _currentBalance.ToString("C2");
-
-                    txtAmount.Text = "";
-                    txtDescription.Text = "";
-
-                   
+                    return;
                 }
-                else
-                {
-                    MessageBox.Show("Withdrawal failed. Please try again.", "Error",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                // 7. Refresh account information from the database
+                RefreshAccountInformation(accountNumber);
+
+                // 8. Clear input fields
+                txtAmount.Clear();
+                txtDescription.Clear();
+
+                // 9. Show success
+                MessageBox.Show(
+                    "Withdrawal completed successfully!",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error during withdrawal: " + ex.Message, "Error",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Error during withdrawal: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
         private int GetCurrentUserID()
         {
-            try
-            {
-                return 1; // Replace with actual user ID logic
-            }
-            catch
-            {
-                MessageBox.Show("Could not get current user ID. Using default ID 1.", "Warning");
-                return 1;
-            }
+            if (!clsCurrentUser.IsLoggedIn)
+                throw new InvalidOperationException(
+                    "No user is currently logged in.");
+
+            return clsCurrentUser.User.UserID;
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -202,18 +357,8 @@ namespace BANK_WITH_C_
 
         private void txtAmount_TextChanged(object sender, EventArgs e)
         {
-            // FIXED: Corrected variable scope issue
-            decimal amount = 0;
-            bool amountValid = !string.IsNullOrEmpty(txtAmount.Text) &&
-                             decimal.TryParse(txtAmount.Text, out amount) &&
-                             amount > 0;
+            UpdateWithdrawButtonState();
 
-            bool sufficientFunds = amountValid && amount <= _currentBalance;
-            bool accountValid = txtClientName.Text != "Not found";
-
-            btnWithdraw.Enabled = amountValid && sufficientFunds && accountValid;
-
-            
         }
 
         private void txtAccountNumber_KeyPress(object sender, KeyPressEventArgs e)

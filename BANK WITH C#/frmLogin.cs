@@ -1,8 +1,6 @@
 ﻿using BankingBusiness;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
@@ -15,6 +13,8 @@ namespace BANK_WITH_C_
 {
     public partial class frmLogin : Form
     {
+        private readonly clsUser _userService =
+    new clsUser(new UserDataAdapter());
         public frmLogin()
         {
 
@@ -23,65 +23,105 @@ namespace BANK_WITH_C_
             MakePictureBoxRounded(pictureBoxBank, 20);
         }
   
-            private string settingsPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BankApp", "user.config");
+            private readonly string settingsPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BankApp", "user.config");
 
-           
-            private void btnLogin_Click(object sender, EventArgs e)
+
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            string email = txtEmail.Text.Trim();
+            string password = txtPassword.Text;
+
+            // Validate required fields
+            if (string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(password))
             {
-                string username = txtUsername.Text.Trim();
-                string password = txtPassword.Text;
+                MessageBox.Show(
+                    "Please enter both email and password.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
 
-                if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
-                {
-                    MessageBox.Show("Please enter both username and password.", "Validation Error",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
+                return;
+            }
 
-                // Authenticate user
-                clsUser user = clsUser.Authenticate(username, password);
+            // Authenticate using email and password
+            clsUser user = _userService.Authenticate(email, password);
 
-                if (user != null)
-                {
-                    // Store the current user
-                    clsCurrentUser.User = user;
-
-                    if (chkRememberMe.Checked)
-                    {
-                        // Save username to file
-                        SaveUsername(username);
-                    }
-                    else
-                    {
-                        // Clear saved username
-                        SaveUsername("");
-                    }
-
-                    // Open main menu
-                    frmMainMenu mainMenu = new frmMainMenu();
-                    mainMenu.Show();
-                    this.Hide();
-                }
-                else
-                {
+            if (user == null)
+            {
                 txtPassword.Clear();
                 txtPassword.Focus();
-                MessageBox.Show("Invalid username or password.", "Login Failed",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+
+                MessageBox.Show(
+                    "Invalid email or password, or your account is inactive or not verified.",
+                    "Login Failed",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+
+                return;
             }
 
-            private void frmLogin_Load(object sender, EventArgs e)
+            // Store authenticated user in the current session
+            clsCurrentUser.Login(user);
+
+            // Remember email
+            if (chkRememberMe.Checked)
+                SaveUsername(email);
+            else
+                SaveUsername("");
+
+            // Check whether the user has ONLY transaction permission.
+            bool hasOnlyTransactionPermission =
+                clsCurrentUser.HasPermission("CanTransaction") &&
+
+                !clsCurrentUser.HasPermission("CanAddClient") &&
+                !clsCurrentUser.HasPermission("CanManageUser") &&
+                !clsCurrentUser.HasPermission("CanShowClient") &&
+                !clsCurrentUser.HasPermission("CanUpdateClient") &&
+                !clsCurrentUser.HasPermission("CanFindDeleteClient");
+
+            // Open the appropriate form.
+            if (hasOnlyTransactionPermission)
             {
-            ApplyRoundedCorners(25);
-            // Load saved username if it exists
-            string savedUsername = LoadUsername();
-                if (!string.IsNullOrEmpty(savedUsername))
+                frmTransactionCenter transactionForm =
+                    new frmTransactionCenter();
+
+                transactionForm.FormClosed += (s, args) =>
                 {
-                    txtUsername.Text = savedUsername;
-                    chkRememberMe.Checked = true;
-                }
+                    clsCurrentUser.Logout();
+                    this.Close();
+                };
+
+                this.Hide();
+                transactionForm.Show();
             }
+            else
+            {
+                frmMainMenu mainMenu = new frmMainMenu();
+
+                mainMenu.FormClosed += (s, args) =>
+                {
+                    clsCurrentUser.Logout();
+                    this.Close();
+                };
+
+                this.Hide();
+                mainMenu.Show();
+            }
+        }
+        private void frmLogin_Load(object sender, EventArgs e)
+        {
+
+            ApplyRoundedCorners(25);
+
+            string savedEmail = LoadUsername();
+
+            if (!string.IsNullOrEmpty(savedEmail))
+            {
+                txtEmail.Text = savedEmail;
+                chkRememberMe.Checked = true;
+            }
+        }
 
             private void SaveUsername(string username)
             {
@@ -90,10 +130,11 @@ namespace BANK_WITH_C_
                     Directory.CreateDirectory(Path.GetDirectoryName(settingsPath));
                     File.WriteAllText(settingsPath, username);
                 }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("Error saving username: " + ex.Message);
-                }
+                 catch (Exception ex)
+                 {
+                System.Diagnostics.Debug.WriteLine(
+                    "Error saving username: " + ex.Message);
+                 }
             }
 
             private string LoadUsername()
@@ -107,9 +148,10 @@ namespace BANK_WITH_C_
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine("Error loading username: " + ex.Message);
-                }
-                return "";
+                  System.Diagnostics.Debug.WriteLine(
+                    "Error loading username: " + ex.Message);
+                 }
+            return "";
             }
 
             private void btnCancel_Click(object sender, EventArgs e)
@@ -160,16 +202,18 @@ namespace BANK_WITH_C_
         private void ApplyLoginDesign()
         {
             // Username textbox
-            txtUsername.BackColor = InputBackground;
-            txtUsername.ForeColor = Color.White;
-            txtUsername.BorderStyle = BorderStyle.FixedSingle;
-            txtUsername.Font = new Font("Segoe UI", 10F);
+            txtEmail.BackColor = InputBackground;
+            txtEmail.ForeColor = Color.White;
+            txtEmail.BorderStyle = BorderStyle.FixedSingle;
+            txtEmail.Font = new Font("Segoe UI", 10F);
+
 
             // Password textbox
             txtPassword.BackColor = InputBackground;
             txtPassword.ForeColor = Color.White;
             txtPassword.BorderStyle = BorderStyle.FixedSingle;
             txtPassword.Font = new Font("Segoe UI", 10F);
+            txtPassword.UseSystemPasswordChar = true;
 
             // Login button
             StyleLoginButton(btnLogin);
@@ -240,6 +284,12 @@ namespace BANK_WITH_C_
             }
         }
 
+      
+        private void lklForgetPassword_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            FrmForgetPassword frmForgetPassword = new FrmForgetPassword();
+            frmForgetPassword.ShowDialog();
+        }
     }
    
 }

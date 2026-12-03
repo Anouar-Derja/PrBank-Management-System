@@ -6,8 +6,21 @@ using System.Data.SqlClient;
 
 public static class clsDashboardData
 {
+
     private static readonly string ConnectionString =
         clsDataAccessSettings.ConnectionString;
+
+    private static int GetCount(string query)
+    {
+        using (SqlConnection connection =
+               new SqlConnection(ConnectionString))
+        using (SqlCommand command =
+               new SqlCommand(query, connection))
+        {
+            connection.Open();
+            return Convert.ToInt32(command.ExecuteScalar());
+        }
+    }
 
     public static int GetTotalUsers()
     {
@@ -22,18 +35,6 @@ public static class clsDashboardData
     public static int GetTotalTransactions()
     {
         return GetCount("SELECT COUNT(*) FROM BankTransaction");
-    }
-
-    private static int GetCount(string query)
-    {
-        using (SqlConnection connection =
-               new SqlConnection(ConnectionString))
-        using (SqlCommand command =
-               new SqlCommand(query, connection))
-        {
-            connection.Open();
-            return Convert.ToInt32(command.ExecuteScalar());
-        }
     }
 
     public static decimal GetTotalBalance()

@@ -118,9 +118,10 @@ namespace BANK_WITH_C_
             this.neonPanel10 = new BANK_WITH_C_.NeonPanel();
             this.pictureBox44 = new System.Windows.Forms.PictureBox();
             this.panelSidebar = new BANK_WITH_C_.NeonPanel();
+            this.pictureBox42 = new System.Windows.Forms.PictureBox();
+            this.btnHistoryTransaction = new System.Windows.Forms.Button();
             this.pictureBox43 = new System.Windows.Forms.PictureBox();
             this.btneLogOut = new System.Windows.Forms.Button();
-            this.pictureBox42 = new System.Windows.Forms.PictureBox();
             this.pictureBox35 = new System.Windows.Forms.PictureBox();
             this.btneAddClient = new System.Windows.Forms.Button();
             this.pictureBox38 = new System.Windows.Forms.PictureBox();
@@ -129,12 +130,11 @@ namespace BANK_WITH_C_
             this.pictureBox34 = new System.Windows.Forms.PictureBox();
             this.pictureBox33 = new System.Windows.Forms.PictureBox();
             this.pictureBox32 = new System.Windows.Forms.PictureBox();
-            this.btneTransactionHistory = new System.Windows.Forms.Button();
             this.neonPanel9 = new BANK_WITH_C_.NeonPanel();
             this.pictureBox25 = new System.Windows.Forms.PictureBox();
             this.label35 = new System.Windows.Forms.Label();
             this.label34 = new System.Windows.Forms.Label();
-            this.btneManageClient = new System.Windows.Forms.Button();
+            this.btneManageUsers = new System.Windows.Forms.Button();
             this.btnTransactionCenter = new System.Windows.Forms.Button();
             this.btneFindCient = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
@@ -209,8 +209,8 @@ namespace BANK_WITH_C_
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox30)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox44)).BeginInit();
             this.panelSidebar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox43)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox42)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox43)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox35)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox38)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox37)).BeginInit();
@@ -1219,9 +1219,10 @@ namespace BANK_WITH_C_
             this.panelSidebar.BorderRadius = 10;
             this.panelSidebar.BorderSize = 2;
             this.panelSidebar.BorderThickness = 2;
+            this.panelSidebar.Controls.Add(this.pictureBox42);
+            this.panelSidebar.Controls.Add(this.btnHistoryTransaction);
             this.panelSidebar.Controls.Add(this.pictureBox43);
             this.panelSidebar.Controls.Add(this.btneLogOut);
-            this.panelSidebar.Controls.Add(this.pictureBox42);
             this.panelSidebar.Controls.Add(this.pictureBox35);
             this.panelSidebar.Controls.Add(this.btneAddClient);
             this.panelSidebar.Controls.Add(this.pictureBox38);
@@ -1230,9 +1231,8 @@ namespace BANK_WITH_C_
             this.panelSidebar.Controls.Add(this.pictureBox34);
             this.panelSidebar.Controls.Add(this.pictureBox33);
             this.panelSidebar.Controls.Add(this.pictureBox32);
-            this.panelSidebar.Controls.Add(this.btneTransactionHistory);
             this.panelSidebar.Controls.Add(this.neonPanel9);
-            this.panelSidebar.Controls.Add(this.btneManageClient);
+            this.panelSidebar.Controls.Add(this.btneManageUsers);
             this.panelSidebar.Controls.Add(this.btnTransactionCenter);
             this.panelSidebar.Controls.Add(this.btneFindCient);
             this.panelSidebar.Controls.Add(this.btnDashboard);
@@ -1249,6 +1249,30 @@ namespace BANK_WITH_C_
             this.panelSidebar.Padding = new System.Windows.Forms.Padding(4);
             this.panelSidebar.Size = new System.Drawing.Size(292, 873);
             this.panelSidebar.TabIndex = 17;
+            // 
+            // pictureBox42
+            // 
+            this.pictureBox42.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox42.Image")));
+            this.pictureBox42.Location = new System.Drawing.Point(43, 655);
+            this.pictureBox42.Name = "pictureBox42";
+            this.pictureBox42.Size = new System.Drawing.Size(48, 45);
+            this.pictureBox42.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox42.TabIndex = 35;
+            this.pictureBox42.TabStop = false;
+            // 
+            // btnHistoryTransaction
+            // 
+            this.btnHistoryTransaction.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.btnHistoryTransaction.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHistoryTransaction.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnHistoryTransaction.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.btnHistoryTransaction.Location = new System.Drawing.Point(30, 646);
+            this.btnHistoryTransaction.Name = "btnHistoryTransaction";
+            this.btnHistoryTransaction.Size = new System.Drawing.Size(231, 63);
+            this.btnHistoryTransaction.TabIndex = 34;
+            this.btnHistoryTransaction.Text = "History Transaction";
+            this.btnHistoryTransaction.UseVisualStyleBackColor = false;
+            this.btnHistoryTransaction.Click += new System.EventHandler(this.btnHistoryTransaction_Click);
             // 
             // pictureBox43
             // 
@@ -1273,16 +1297,6 @@ namespace BANK_WITH_C_
             this.btneLogOut.Text = "Log Out";
             this.btneLogOut.UseVisualStyleBackColor = false;
             this.btneLogOut.Click += new System.EventHandler(this.btneLogOut_Click);
-            // 
-            // pictureBox42
-            // 
-            this.pictureBox42.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox42.Image")));
-            this.pictureBox42.Location = new System.Drawing.Point(43, 586);
-            this.pictureBox42.Name = "pictureBox42";
-            this.pictureBox42.Size = new System.Drawing.Size(48, 45);
-            this.pictureBox42.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox42.TabIndex = 31;
-            this.pictureBox42.TabStop = false;
             // 
             // pictureBox35
             // 
@@ -1311,7 +1325,7 @@ namespace BANK_WITH_C_
             // pictureBox38
             // 
             this.pictureBox38.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox38.Image")));
-            this.pictureBox38.Location = new System.Drawing.Point(43, 657);
+            this.pictureBox38.Location = new System.Drawing.Point(43, 586);
             this.pictureBox38.Name = "pictureBox38";
             this.pictureBox38.Size = new System.Drawing.Size(48, 45);
             this.pictureBox38.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -1368,20 +1382,6 @@ namespace BANK_WITH_C_
             this.pictureBox32.TabIndex = 21;
             this.pictureBox32.TabStop = false;
             // 
-            // btneTransactionHistory
-            // 
-            this.btneTransactionHistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.btneTransactionHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btneTransactionHistory.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btneTransactionHistory.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btneTransactionHistory.Location = new System.Drawing.Point(30, 577);
-            this.btneTransactionHistory.Name = "btneTransactionHistory";
-            this.btneTransactionHistory.Size = new System.Drawing.Size(231, 63);
-            this.btneTransactionHistory.TabIndex = 19;
-            this.btneTransactionHistory.Text = "Transaction History";
-            this.btneTransactionHistory.UseVisualStyleBackColor = false;
-            this.btneTransactionHistory.Click += new System.EventHandler(this.btneTransactionHistory_Click);
-            // 
             // neonPanel9
             // 
             this.neonPanel9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
@@ -1432,19 +1432,19 @@ namespace BANK_WITH_C_
             this.label34.TabIndex = 1;
             this.label34.Text = "MAIN MENU";
             // 
-            // btneManageClient
+            // btneManageUsers
             // 
-            this.btneManageClient.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.btneManageClient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btneManageClient.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btneManageClient.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btneManageClient.Location = new System.Drawing.Point(30, 510);
-            this.btneManageClient.Name = "btneManageClient";
-            this.btneManageClient.Size = new System.Drawing.Size(231, 61);
-            this.btneManageClient.TabIndex = 18;
-            this.btneManageClient.Text = "Manage Client";
-            this.btneManageClient.UseVisualStyleBackColor = false;
-            this.btneManageClient.Click += new System.EventHandler(this.btneManageClient_Click);
+            this.btneManageUsers.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.btneManageUsers.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btneManageUsers.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btneManageUsers.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.btneManageUsers.Location = new System.Drawing.Point(30, 510);
+            this.btneManageUsers.Name = "btneManageUsers";
+            this.btneManageUsers.Size = new System.Drawing.Size(231, 61);
+            this.btneManageUsers.TabIndex = 18;
+            this.btneManageUsers.Text = "Manage Users";
+            this.btneManageUsers.UseVisualStyleBackColor = false;
+            this.btneManageUsers.Click += new System.EventHandler(this.btneManageClient_Click);
             // 
             // btnTransactionCenter
             // 
@@ -1452,7 +1452,7 @@ namespace BANK_WITH_C_
             this.btnTransactionCenter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTransactionCenter.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTransactionCenter.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnTransactionCenter.Location = new System.Drawing.Point(30, 648);
+            this.btnTransactionCenter.Location = new System.Drawing.Point(30, 577);
             this.btnTransactionCenter.Name = "btnTransactionCenter";
             this.btnTransactionCenter.Size = new System.Drawing.Size(231, 63);
             this.btnTransactionCenter.TabIndex = 14;
@@ -2040,7 +2040,6 @@ namespace BANK_WITH_C_
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.frmMainMenu_Load);
-            this.Resize += new System.EventHandler(this.FrmMainMenu_Resize);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox18)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox13)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox12)).EndInit();
@@ -2073,8 +2072,8 @@ namespace BANK_WITH_C_
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox30)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox44)).EndInit();
             this.panelSidebar.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox43)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox42)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox43)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox35)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox38)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox37)).EndInit();
@@ -2208,9 +2207,8 @@ namespace BANK_WITH_C_
 
         private NeonPanel neonPanel4;
         private NeonPanel neonPanel8;
-        private System.Windows.Forms.Button btneTransactionHistory;
         private NeonPanel neonPanel9;
-        private System.Windows.Forms.Button btneManageClient;
+        private System.Windows.Forms.Button btneManageUsers;
         private System.Windows.Forms.Button btnTransactionCenter;
         private System.Windows.Forms.Button btneAddClient;
         private System.Windows.Forms.Button btneFindCient;
@@ -2227,8 +2225,6 @@ namespace BANK_WITH_C_
       
         private System.Windows.Forms.Label lblTotalBalance;
         private System.Windows.Forms.Label label32;
-   
-        private System.Windows.Forms.PictureBox pictureBox42;
         private System.Windows.Forms.PictureBox pictureBox38;
         private System.Windows.Forms.PictureBox pictureBox37;
         private System.Windows.Forms.PictureBox pictureBox36;
@@ -2294,5 +2290,7 @@ namespace BANK_WITH_C_
         private System.Windows.Forms.Label label33;
         private System.Windows.Forms.DataGridView dgvClient;
         private System.Windows.Forms.Panel pnlRecentTransactions;
+        private Button btnHistoryTransaction;
+        private PictureBox pictureBox42;
     }
 }

@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmFindAndDeleteClient));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.label16 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.txtePincode = new System.Windows.Forms.TextBox();
@@ -53,6 +53,11 @@
             this.txteAccountNumber = new System.Windows.Forms.TextBox();
             this.label18 = new System.Windows.Forms.Label();
             this.pnlSearch = new BANK_WITH_C_.NeonPanel();
+            this.neonPanel6 = new BANK_WITH_C_.NeonPanel();
+            this.dgvSearchResults = new System.Windows.Forms.DataGridView();
+            this.btnReset = new System.Windows.Forms.Button();
+            this.pictureBox6 = new System.Windows.Forms.PictureBox();
+            this.lblSearchResult = new System.Windows.Forms.Label();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.label20 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
@@ -64,20 +69,15 @@
             this.label21 = new System.Windows.Forms.Label();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.neonPanel1 = new BANK_WITH_C_.NeonPanel();
-            this.lblSearchResult = new System.Windows.Forms.Label();
-            this.pictureBox6 = new System.Windows.Forms.PictureBox();
-            this.btnReset = new System.Windows.Forms.Button();
-            this.neonPanel6 = new BANK_WITH_C_.NeonPanel();
-            this.dgvSearchResults = new System.Windows.Forms.DataGridView();
             this.pnlSearch.SuspendLayout();
+            this.neonPanel6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResults)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             this.pnlCustomerDetails.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).BeginInit();
             this.neonPanel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).BeginInit();
-            this.neonPanel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResults)).BeginInit();
             this.SuspendLayout();
             // 
             // label16
@@ -340,7 +340,7 @@
             this.label18.BackColor = System.Drawing.Color.Transparent;
             this.label18.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label18.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.label18.Location = new System.Drawing.Point(313, 42);
+            this.label18.Location = new System.Drawing.Point(470, 48);
             this.label18.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(233, 39);
@@ -376,6 +376,95 @@
             this.pnlSearch.Padding = new System.Windows.Forms.Padding(4);
             this.pnlSearch.Size = new System.Drawing.Size(659, 609);
             this.pnlSearch.TabIndex = 128;
+            // 
+            // neonPanel6
+            // 
+            this.neonPanel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel6.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
+            this.neonPanel6.BorderRadius = 10;
+            this.neonPanel6.BorderSize = 2;
+            this.neonPanel6.BorderThickness = 2;
+            this.neonPanel6.Controls.Add(this.dgvSearchResults);
+            this.neonPanel6.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.neonPanel6.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
+            this.neonPanel6.GlowSize = 8;
+            this.neonPanel6.Location = new System.Drawing.Point(24, 206);
+            this.neonPanel6.Name = "neonPanel6";
+            this.neonPanel6.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
+            this.neonPanel6.Padding = new System.Windows.Forms.Padding(4);
+            this.neonPanel6.Size = new System.Drawing.Size(615, 321);
+            this.neonPanel6.TabIndex = 136;
+            // 
+            // dgvSearchResults
+            // 
+            this.dgvSearchResults.AllowUserToAddRows = false;
+            this.dgvSearchResults.AllowUserToDeleteRows = false;
+            this.dgvSearchResults.AllowUserToResizeRows = false;
+            this.dgvSearchResults.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvSearchResults.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(27)))), ((int)(((byte)(51)))));
+            this.dgvSearchResults.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvSearchResults.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSearchResults.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
+            this.dgvSearchResults.EnableHeadersVisualStyles = false;
+            this.dgvSearchResults.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(48)))), ((int)(((byte)(77)))));
+            this.dgvSearchResults.Location = new System.Drawing.Point(19, 22);
+            this.dgvSearchResults.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.dgvSearchResults.MultiSelect = false;
+            this.dgvSearchResults.Name = "dgvSearchResults";
+            this.dgvSearchResults.ReadOnly = true;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvSearchResults.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvSearchResults.RowHeadersVisible = false;
+            this.dgvSearchResults.RowTemplate.Height = 38;
+            this.dgvSearchResults.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvSearchResults.Size = new System.Drawing.Size(579, 276);
+            this.dgvSearchResults.TabIndex = 2;
+            this.dgvSearchResults.TabStop = false;
+            this.dgvSearchResults.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSearchResults_CellClick);
+            // 
+            // btnReset
+            // 
+            this.btnReset.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(39)))), ((int)(((byte)(71)))));
+            this.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReset.Font = new System.Drawing.Font("Impact", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReset.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.btnReset.Location = new System.Drawing.Point(264, 542);
+            this.btnReset.Name = "btnReset";
+            this.btnReset.Size = new System.Drawing.Size(151, 38);
+            this.btnReset.TabIndex = 135;
+            this.btnReset.Text = "Reset";
+            this.btnReset.UseVisualStyleBackColor = false;
+            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+            // 
+            // pictureBox6
+            // 
+            this.pictureBox6.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox6.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox6.Image")));
+            this.pictureBox6.Location = new System.Drawing.Point(53, 154);
+            this.pictureBox6.Name = "pictureBox6";
+            this.pictureBox6.Size = new System.Drawing.Size(47, 46);
+            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox6.TabIndex = 134;
+            this.pictureBox6.TabStop = false;
+            // 
+            // lblSearchResult
+            // 
+            this.lblSearchResult.AutoSize = true;
+            this.lblSearchResult.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.lblSearchResult.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSearchResult.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.lblSearchResult.Location = new System.Drawing.Point(105, 165);
+            this.lblSearchResult.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblSearchResult.Name = "lblSearchResult";
+            this.lblSearchResult.Size = new System.Drawing.Size(119, 23);
+            this.lblSearchResult.TabIndex = 133;
+            this.lblSearchResult.Text = "Search Result";
             // 
             // pictureBox3
             // 
@@ -503,7 +592,7 @@
             this.label21.BackColor = System.Drawing.Color.Transparent;
             this.label21.Font = new System.Drawing.Font("Impact", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label21.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.label21.Location = new System.Drawing.Point(535, 42);
+            this.label21.Location = new System.Drawing.Point(692, 48);
             this.label21.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(153, 39);
@@ -514,7 +603,7 @@
             // 
             this.pictureBox5.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox5.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox5.Image")));
-            this.pictureBox5.Location = new System.Drawing.Point(234, 18);
+            this.pictureBox5.Location = new System.Drawing.Point(391, 24);
             this.pictureBox5.Name = "pictureBox5";
             this.pictureBox5.Size = new System.Drawing.Size(72, 72);
             this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -528,7 +617,10 @@
             this.neonPanel1.BorderRadius = 10;
             this.neonPanel1.BorderSize = 2;
             this.neonPanel1.BorderThickness = 2;
+            this.neonPanel1.Controls.Add(this.pictureBox5);
             this.neonPanel1.Controls.Add(this.pnlCustomerDetails);
+            this.neonPanel1.Controls.Add(this.label21);
+            this.neonPanel1.Controls.Add(this.label18);
             this.neonPanel1.ForeColor = System.Drawing.Color.White;
             this.neonPanel1.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel1.GlowSize = 8;
@@ -539,120 +631,30 @@
             this.neonPanel1.Size = new System.Drawing.Size(1249, 743);
             this.neonPanel1.TabIndex = 132;
             // 
-            // lblSearchResult
-            // 
-            this.lblSearchResult.AutoSize = true;
-            this.lblSearchResult.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.lblSearchResult.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSearchResult.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.lblSearchResult.Location = new System.Drawing.Point(105, 165);
-            this.lblSearchResult.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblSearchResult.Name = "lblSearchResult";
-            this.lblSearchResult.Size = new System.Drawing.Size(119, 23);
-            this.lblSearchResult.TabIndex = 133;
-            this.lblSearchResult.Text = "Search Result";
-            // 
-            // pictureBox6
-            // 
-            this.pictureBox6.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox6.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox6.Image")));
-            this.pictureBox6.Location = new System.Drawing.Point(53, 154);
-            this.pictureBox6.Name = "pictureBox6";
-            this.pictureBox6.Size = new System.Drawing.Size(47, 46);
-            this.pictureBox6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox6.TabIndex = 134;
-            this.pictureBox6.TabStop = false;
-            // 
-            // btnReset
-            // 
-            this.btnReset.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(39)))), ((int)(((byte)(71)))));
-            this.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnReset.Font = new System.Drawing.Font("Impact", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnReset.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnReset.Location = new System.Drawing.Point(264, 542);
-            this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(151, 38);
-            this.btnReset.TabIndex = 135;
-            this.btnReset.Text = "Reset";
-            this.btnReset.UseVisualStyleBackColor = false;
-            this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
-            // 
-            // neonPanel6
-            // 
-            this.neonPanel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.neonPanel6.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
-            this.neonPanel6.BorderRadius = 10;
-            this.neonPanel6.BorderSize = 2;
-            this.neonPanel6.BorderThickness = 2;
-            this.neonPanel6.Controls.Add(this.dgvSearchResults);
-            this.neonPanel6.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.neonPanel6.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
-            this.neonPanel6.GlowSize = 8;
-            this.neonPanel6.Location = new System.Drawing.Point(24, 206);
-            this.neonPanel6.Name = "neonPanel6";
-            this.neonPanel6.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
-            this.neonPanel6.Padding = new System.Windows.Forms.Padding(4);
-            this.neonPanel6.Size = new System.Drawing.Size(615, 321);
-            this.neonPanel6.TabIndex = 136;
-            // 
-            // dgvSearchResults
-            // 
-            this.dgvSearchResults.AllowUserToAddRows = false;
-            this.dgvSearchResults.AllowUserToDeleteRows = false;
-            this.dgvSearchResults.AllowUserToResizeRows = false;
-            this.dgvSearchResults.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvSearchResults.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(27)))), ((int)(((byte)(51)))));
-            this.dgvSearchResults.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvSearchResults.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvSearchResults.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
-            this.dgvSearchResults.EnableHeadersVisualStyles = false;
-            this.dgvSearchResults.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(48)))), ((int)(((byte)(77)))));
-            this.dgvSearchResults.Location = new System.Drawing.Point(19, 22);
-            this.dgvSearchResults.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.dgvSearchResults.MultiSelect = false;
-            this.dgvSearchResults.Name = "dgvSearchResults";
-            this.dgvSearchResults.ReadOnly = true;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvSearchResults.RowHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvSearchResults.RowHeadersVisible = false;
-            this.dgvSearchResults.RowTemplate.Height = 38;
-            this.dgvSearchResults.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvSearchResults.Size = new System.Drawing.Size(579, 276);
-            this.dgvSearchResults.TabIndex = 2;
-            this.dgvSearchResults.TabStop = false;
-            this.dgvSearchResults.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSearchResults_CellClick);
-            // 
             // frmFindAndDeleteClient
             // 
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
             this.ClientSize = new System.Drawing.Size(1242, 737);
-            this.Controls.Add(this.pictureBox5);
-            this.Controls.Add(this.label21);
-            this.Controls.Add(this.label18);
             this.Controls.Add(this.pnlSearch);
             this.Controls.Add(this.neonPanel1);
             this.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmFindAndDeleteClient";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmFindAndDeleteClient_Load_1);
             this.pnlSearch.ResumeLayout(false);
             this.pnlSearch.PerformLayout();
+            this.neonPanel6.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResults)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.pnlCustomerDetails.ResumeLayout(false);
             this.pnlCustomerDetails.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox5)).EndInit();
             this.neonPanel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox6)).EndInit();
-            this.neonPanel6.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResults)).EndInit();
+            this.neonPanel1.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 

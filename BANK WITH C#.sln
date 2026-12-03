@@ -1,13 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36414.22
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12217.157 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BANK WITH C#", "BANK WITH C#\BANK WITH C#.csproj", "{67F39D9E-60A3-4BBA-A5D6-69A5A5E378B1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankingBusiness", "BankingBusiness\BankingBusiness.csproj", "{010BACF7-1FD9-4039-B701-3931E31D69C1}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BankingDataAccess", "BankingDataAccess\BankingDataAccess.csproj", "{E794F6F5-6C46-4CAD-8762-40D50E91E931}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Banking.Tests", "..\PrBANK WITH C#\Banking.Tests\Banking.Tests.csproj", "{8E264159-3CF4-4F90-8CDF-F28B9FB4DD09}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +29,10 @@ Global
 		{E794F6F5-6C46-4CAD-8762-40D50E91E931}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E794F6F5-6C46-4CAD-8762-40D50E91E931}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E794F6F5-6C46-4CAD-8762-40D50E91E931}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E264159-3CF4-4F90-8CDF-F28B9FB4DD09}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E264159-3CF4-4F90-8CDF-F28B9FB4DD09}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E264159-3CF4-4F90-8CDF-F28B9FB4DD09}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E264159-3CF4-4F90-8CDF-F28B9FB4DD09}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

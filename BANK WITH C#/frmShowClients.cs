@@ -16,6 +16,8 @@ namespace BANK_WITH_C_
 {
     public partial class frmShowClients : Form
     {
+        private readonly clsCustomer _customerService =
+    new clsCustomer(new CustomerDataAdapter());
         private DataTable _dtClients;
 
         private const int PageSize = 10;
@@ -93,7 +95,7 @@ namespace BANK_WITH_C_
             {
                 InitializeFilters();
 
-                _dtClients = clsCustomer.GetAllCustomers();
+                _dtClients = _customerService.GetAllCustomers();
 
                 _clientsView = new DataView(_dtClients);
 
@@ -102,6 +104,10 @@ namespace BANK_WITH_C_
                 ConfigureClientColumns();
 
                 DisplayCurrentPage();
+                StyleSecondaryButton(btnExit);
+                StyleSecondaryButton(btnReset);
+                StyleSecondaryButton(btnSearch);
+
             }
             catch (Exception ex)
             {
@@ -113,7 +119,35 @@ namespace BANK_WITH_C_
             }
 
         }
+  
+        private readonly Color fieldColor = Color.FromArgb(4, 17, 35);
+        private readonly Color neonBlue = Color.FromArgb(0, 195, 255);
 
+        private readonly Color whiteText = Color.FromArgb(230, 242, 255);
+      
+        private void StyleSecondaryButton(Button btn)
+        {
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = neonBlue;
+            btn.BackColor = fieldColor;
+            btn.ForeColor = whiteText;
+            btn.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+
+            btn.MouseEnter += (s, e) =>
+            {
+                btn.BackColor = Color.FromArgb(10, 45, 80);
+                btn.FlatAppearance.BorderColor = Color.FromArgb(100, 240, 255);
+            };
+
+            btn.MouseLeave += (s, e) =>
+            {
+                btn.BackColor = fieldColor;
+                btn.FlatAppearance.BorderColor = neonBlue;
+            };
+        }
         private void button2_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -442,6 +476,8 @@ namespace BANK_WITH_C_
 
        
         }
+
+     
     }
 }
 

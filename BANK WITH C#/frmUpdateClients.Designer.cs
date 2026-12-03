@@ -103,7 +103,7 @@
             this.btnClear.TabIndex = 150;
             this.btnClear.Text = "Clear";
             this.btnClear.UseVisualStyleBackColor = false;
-            this.btnClear.Click += new System.EventHandler(this.btnclear_Click);
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
             // btnExit
             // 
@@ -131,7 +131,7 @@
             this.btnUpdate.TabIndex = 148;
             this.btnUpdate.Text = "Update";
             this.btnUpdate.UseVisualStyleBackColor = false;
-            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click_1);
+            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
             // 
             // dtpDateOfBirth
             // 
@@ -248,7 +248,6 @@
             this.txtPincode.Name = "txtPincode";
             this.txtPincode.Size = new System.Drawing.Size(267, 20);
             this.txtPincode.TabIndex = 129;
-            this.txtPincode.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtPincode_KeyPress);
             // 
             // txteLastName
             // 
@@ -276,7 +275,6 @@
             this.txtAccountsalary.Name = "txtAccountsalary";
             this.txtAccountsalary.Size = new System.Drawing.Size(266, 20);
             this.txtAccountsalary.TabIndex = 153;
-            this.txtAccountsalary.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtAccountBalance_KeyPress);
             // 
             // txtSearchAccountNumber
             // 
@@ -309,7 +307,7 @@
             this.btnFind.TabIndex = 156;
             this.btnFind.Text = "Find";
             this.btnFind.UseVisualStyleBackColor = false;
-            this.btnFind.Click += new System.EventHandler(this.btnfind_Click);
+            this.btnFind.Click += new System.EventHandler(this.btnFind_Click);
             // 
             // lblFindClient
             // 
@@ -327,7 +325,9 @@
             // neonPanel1
             // 
             this.neonPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel1.BorderRadius = 10;
+            this.neonPanel1.BorderSize = 2;
             this.neonPanel1.BorderThickness = 2;
             this.neonPanel1.Controls.Add(this.label18);
             this.neonPanel1.Controls.Add(this.pictureBox11);
@@ -335,6 +335,7 @@
             this.neonPanel1.Controls.Add(this.neonPanel2);
             this.neonPanel1.Controls.Add(this.btnExit);
             this.neonPanel1.Controls.Add(this.label17);
+            this.neonPanel1.ForeColor = System.Drawing.Color.White;
             this.neonPanel1.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel1.GlowSize = 8;
             this.neonPanel1.Location = new System.Drawing.Point(-1, -2);
@@ -371,7 +372,9 @@
             // neonPanel3
             // 
             this.neonPanel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel3.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel3.BorderRadius = 10;
+            this.neonPanel3.BorderSize = 2;
             this.neonPanel3.BorderThickness = 2;
             this.neonPanel3.Controls.Add(this.label1);
             this.neonPanel3.Controls.Add(this.pictureBox10);
@@ -396,6 +399,7 @@
             this.neonPanel3.Controls.Add(this.label16);
             this.neonPanel3.Controls.Add(this.txtePhone);
             this.neonPanel3.Controls.Add(this.dtpDateOfBirth);
+            this.neonPanel3.ForeColor = System.Drawing.Color.White;
             this.neonPanel3.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel3.GlowSize = 8;
             this.neonPanel3.Location = new System.Drawing.Point(35, 231);
@@ -498,7 +502,9 @@
             // neonPanel2
             // 
             this.neonPanel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel2.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel2.BorderRadius = 10;
+            this.neonPanel2.BorderSize = 2;
             this.neonPanel2.BorderThickness = 2;
             this.neonPanel2.Controls.Add(this.pictureBox3);
             this.neonPanel2.Controls.Add(this.pictureBox2);
@@ -507,6 +513,7 @@
             this.neonPanel2.Controls.Add(this.btnFind);
             this.neonPanel2.Controls.Add(this.lblFindClient);
             this.neonPanel2.Controls.Add(this.txtSearchAccountNumber);
+            this.neonPanel2.ForeColor = System.Drawing.Color.White;
             this.neonPanel2.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel2.GlowSize = 8;
             this.neonPanel2.Location = new System.Drawing.Point(35, 96);
@@ -555,7 +562,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1152, 681);
             this.Controls.Add(this.neonPanel1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmUpdateClients";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmUpdateClients";
             this.Load += new System.EventHandler(this.frmUpdateClients_Load);
             this.neonPanel1.ResumeLayout(false);

@@ -13,7 +13,8 @@ namespace BANK_WITH_C_
 {
     public partial class frmFindAndDeleteClient : Form
     {
-       
+        private readonly clsCustomer _customerService =
+     new clsCustomer(new CustomerDataAdapter());
         private int _currentCustomerID = -1;
 
         public frmFindAndDeleteClient()
@@ -126,7 +127,7 @@ namespace BANK_WITH_C_
 
             if (result == DialogResult.Yes)
             {
-                bool isDeleted = clsCustomer.DeleteCustomer(_currentCustomerID);
+                bool isDeleted = _customerService.DeleteCustomer(_currentCustomerID);
 
                 if (isDeleted)
                 {
@@ -379,7 +380,7 @@ namespace BANK_WITH_C_
 
                 // Search through the Business layer
                 DataTable searchResults =
-                    clsCustomer.FindCustomer(searchValue, searchBy);
+                    _customerService.FindCustomer(searchValue, searchBy);
 
                 // No results found
                 if (searchResults.Rows.Count == 0)

@@ -14,6 +14,8 @@ namespace BANK_WITH_C_
 {
     public partial class frmAddUpdateClients : Form
     {
+        private readonly clsCustomer _customerService =
+       new clsCustomer(new CustomerDataAdapter());
 
         public frmAddUpdateClients()
         {
@@ -52,7 +54,7 @@ namespace BANK_WITH_C_
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
 
-                    txtPhone.Focus();
+                txtePhone.Focus();
                     return false;
               }
    
@@ -136,31 +138,6 @@ namespace BANK_WITH_C_
             }
         }
 
-        private void txtPhone_KeyPress(object sender, KeyPressEventArgs e)
-        { 
-            // Allow numbers, the plus sign, and control keys
-            if (!char.IsControl(e.KeyChar) &&
-                !char.IsDigit(e.KeyChar) &&
-                e.KeyChar != '+')
-            {
-                e.Handled = true;
-            }
-
-            // Allow + only at the beginning
-            if (e.KeyChar == '+' && txtPhone.SelectionStart != 0)
-            {
-                e.Handled = true;
-            }
-
-            // Allow only one +
-            if (e.KeyChar == '+' && txtPhone.Text.Contains("+"))
-            {
-                e.Handled = true;
-            }
-        }
-
-
-
         private void btnAdd_Click_1(object sender, EventArgs e)
         {
             try
@@ -186,7 +163,7 @@ namespace BANK_WITH_C_
                     return;
                 }
                 // Create new customer
-                int newCustomerID = clsCustomerData.AddNewCustomer(
+                int newCustomerID = _customerService.AddNewCustomer(
                     AccountNumber: accountNumber,
                     PinCode: txtPincode.Text,
                     FirstName: txteFirstName.Text.Trim(),
@@ -372,6 +349,29 @@ namespace BANK_WITH_C_
         {
             txtAccountNumber.ReadOnly = false;
             txtAccountNumber.Text= GenerateAccountNumber();
+        }
+
+        private void txtePhone_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Allow numbers, the plus sign, and control keys
+            if (!char.IsControl(e.KeyChar) &&
+                !char.IsDigit(e.KeyChar) &&
+                e.KeyChar != '+')
+            {
+                e.Handled = true;
+            }
+
+            // Allow + only at the beginning
+            if (e.KeyChar == '+' && txtePhone.SelectionStart != 0)
+            {
+                e.Handled = true;
+            }
+
+            // Allow only one +
+            if (e.KeyChar == '+' && txtePhone.Text.Contains("+"))
+            {
+                e.Handled = true;
+            }
         }
     }
 }

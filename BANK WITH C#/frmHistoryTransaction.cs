@@ -1,30 +1,29 @@
-﻿using Banking_DataAccess;
-using BankingBusiness;
+﻿using BankingBusiness;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Net;
-using System.Security.Principal;
-using System.Text;
-using System.Threading.Tasks;
+
 using System.Windows.Forms;
 
 namespace BANK_WITH_C_
 {
     public partial class frmHistoryTransaction : Form
     {
-        private DataTable _dtTransaction = BankingBusiness.clsBankTransactionData.GetAllBankTransaction();
+        private readonly clsBankTransaction _bankTransactionService =
+    new clsBankTransaction(new BankTransactionDataAdapter());
+        private DataTable _dtTransaction;
+        private DataView _transactionView;
+
+        private int _currentPage = 1;
+        private const int PageSize = 10;
 
 
-       
+
         public frmHistoryTransaction()
         {
             InitializeComponent();
             ApplyTransactionHistoryDesign();
-            StyleTransactionTypeCells();
 
         }
 
@@ -33,9 +32,9 @@ namespace BANK_WITH_C_
         {
             try
             {
-                if (dgvTransactions.Columns.Count < 10) // Updated to 10 columns
+                if (dgvTransactions.Columns.Count < 9)
                 {
-                    MessageBox.Show($"Expected at least 10 columns, but found {dgvTransactions.Columns.Count}");
+                    MessageBox.Show($"Expected 9 columns, but found {dgvTransactions.Columns.Count}");
                     return;
                 }
 
@@ -71,48 +70,309 @@ namespace BANK_WITH_C_
                 dgvTransactions.Columns["UserID"].Width = 60;
 
 
-                // Remove the event handler to prevent multiple subscriptions
-                dgvTransactions.DataBindingComplete -= DgvTransaction_DataBindingComplete;
+
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error configuring grid columns: {ex.Message}");
             }
         }
-
-
-        private void frmTransaction_Load_1(object sender, EventArgs e)
+        private string EscapeRowFilterValue(string value)
         {
+            return value.Replace("'", "''")
+                        .Replace("[", "[[]")
+                        .Replace("%", "[%]")
+                        .Replace("*", "[*]");
+        }
+        private void ApplyTransactionFilters()
+        {
+            if (_transactionView == null)
+                return;
+
+            DateTime fromDate = dtpFromDate.Value.Date;
+            DateTime toDate = dtpToDate.Value.Date;
+
+            if (fromDate > toDate)
+            {
+                MessageBox.Show(
+                    "From Date cannot be later than To Date.",
+                    "Invalid Date Range",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            List<string> filters = new List<string>();
+
+            // Account number filter: match sender OR recipient.
+            string accountNumber = txtAccountNumber.Text.Trim();
+
+            if (!string.IsNullOrWhiteSpace(accountNumber))
+            {
+                string account = EscapeRowFilterValue(accountNumber);
+
+                filters.Add(
+                    $"(FromAccount LIKE '%{account}%' OR ToAccount LIKE '%{account}%')");
+            }
+
+            // Transaction type filter
+            if (cmbTransactionType.SelectedIndex > 0)
+            {
+                string type = EscapeRowFilterValue(
+                    cmbTransactionType.Text.Trim());
+
+                filters.Add($"TypeName = '{type}'");
+            }
 
 
-            dgvTransactions.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvTransactions.MultiSelect = false;
-            
 
+            // Date filter: inclusive of the entire To Date
+            filters.Add(
+                $"TransactionDate >= #{fromDate:MM/dd/yyyy}#");
+
+            filters.Add(
+                $"TransactionDate < #{toDate.AddDays(1):MM/dd/yyyy}#");
+
+            _transactionView.RowFilter = string.Join(" AND ", filters);
+
+            _currentPage = 1;
+
+            LoadTransactionPage();
+        }
+        private void LoadTransactions()
+        {
             try
             {
-                // This is working - don't change it!
-                _dtTransaction = Banking_DataAccess.clsBankTransaction.GetAllBankTransaction();
-                dgvTransactions.DataSource = _dtTransaction;
+                _dtTransaction = _bankTransactionService.GetAllBankTransaction();
 
-                dgvTransactions.DataBindingComplete += DgvTransaction_DataBindingComplete;
+                if (_dtTransaction == null)
+                    throw new InvalidOperationException(
+                        "Unable to retrieve transaction data.");
+
+                _transactionView = _dtTransaction.DefaultView;
+
+                _currentPage = 1;
+
+                ApplyTransactionFilters();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error loading transactions: {ex.Message}");
+                MessageBox.Show(
+                    "Error loading transactions: " + ex.Message,
+                    "Loading Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
-
-        private void dgvTransactions_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void LoadTransactionTypes()
         {
+            cmbTransactionType.Items.Clear();
 
+            cmbTransactionType.Items.Add("All Transactions");
+            cmbTransactionType.Items.Add("Deposit");
+            cmbTransactionType.Items.Add("Withdraw");
+            cmbTransactionType.Items.Add("Transfer");
+            cmbTransactionType.Items.Add("TransferIn");
+
+            cmbTransactionType.SelectedIndex = 0;
+        }
+        private void frmHistoryTransaction_Load(object sender, EventArgs e)
+        {
+            if (!clsCurrentUser.IsLoggedIn || !clsCurrentUser.HasPermission("CanTransaction"))
+            {
+                MessageBox.Show(
+                    "You don't have permission to access transactions.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                this.Close();
+                return;
+            }
+            // Set the default date range
+            dtpFromDate.Value = DateTime.Today.AddYears(-10);
+            dtpToDate.Value = DateTime.Today;
+
+            LoadTransactionTypes();
+            LoadTransactions();
+        }
+        private void UpdateTransactionStatistics()
+        {
+            if (_transactionView == null)
+                return;
+
+            int totalTransactions = _transactionView.Count;
+
+            decimal totalDeposits = 0m;
+            decimal totalWithdrawals = 0m;
+            decimal netAmount = 0m;
+
+            foreach (DataRowView row in _transactionView)
+            {
+                string type = Convert.ToString(row["TypeName"]);
+
+                decimal amount = row["Amount"] == DBNull.Value
+                    ? 0m
+                    : Convert.ToDecimal(row["Amount"]);
+
+                if (type.Equals("Deposit",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    totalDeposits += amount;
+                }
+                else if (type.Equals("Withdraw",
+                    StringComparison.OrdinalIgnoreCase) ||
+                         type.Equals("Withdrawal",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    totalWithdrawals += amount;
+                }
+
+                netAmount += amount;
+            }
+
+            lblTotalTransactions.Text =
+                totalTransactions.ToString("N0");
+
+            lblTotalDeposits.Text =
+                totalDeposits.ToString("N2") + " $";
+
+            lblTotalWithdrawals.Text =
+                totalWithdrawals.ToString("N2") + " $";
+
+            lblNetAmount.Text =
+                netAmount.ToString("N2") + " $";
         }
 
-        private void btnExit_Click(object sender, EventArgs e)
+        //Calculate the total number of pages
+        private int GetTotalPages()
         {
+            if (_transactionView == null ||
+            _transactionView.Count == 0)
+                return 1;
 
+            return (int)Math.Ceiling(
+                (double)_transactionView.Count / PageSize);
         }
- 
+        //Display the current page
+        private void LoadTransactionPage()
+        {
+            if (_transactionView == null)
+                return;
+
+            int totalPages = GetTotalPages();
+
+            _currentPage = Math.Max(1,
+                Math.Min(_currentPage, totalPages));
+
+            int startIndex = (_currentPage - 1) * PageSize;
+
+            DataTable pageTable = _transactionView.ToTable();
+
+            DataTable result = pageTable.Clone();
+
+            for (int i = startIndex;
+                 i < Math.Min(startIndex + PageSize, pageTable.Rows.Count);
+                 i++)
+            {
+                result.ImportRow(pageTable.Rows[i]);
+            }
+
+            dgvTransactions.DataSource = result;
+
+            UpdatePaginationButtons();
+            UpdateTransactionStatistics();
+            StyleTransactionTypeCells();
+        }
+        //Create one reusable pagination button
+        private void AddPaginationButton(string text, Action onClick, bool isActive = false)
+        {
+            Button btn = new Button
+            {
+                Text = text,
+                Size = new Size(36, 32),
+                MinimumSize = new Size(36, 32),
+                Margin = new Padding(2),
+                Padding = Padding.Empty,
+                FlatStyle = FlatStyle.Flat,
+                BackColor = isActive ? neonBlue : fieldColor,
+                ForeColor = whiteText,
+                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+                Cursor = Cursors.Hand,
+                UseVisualStyleBackColor = false
+            };
+
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor =
+                isActive ? neonCyan : neonBlue;
+
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 65, 110);
+
+            btn.Click += (sender, e) => onClick();
+
+            flpPagination.Controls.Add(btn);
+        }
+        //Generate the pagination buttons dynamically
+        private void UpdatePaginationButtons()
+        {
+            flpPagination.SuspendLayout();
+            flpPagination.Controls.Clear();
+
+            int totalPages = GetTotalPages();
+
+            AddPaginationButton(" < ", () =>
+            {
+                if (_currentPage > 1)
+                {
+                    _currentPage--;
+                    LoadTransactionPage();
+                }
+            });
+
+            AddPaginationButton(" << ", () =>
+            {
+                _currentPage = Math.Max(1, _currentPage - 5);
+                LoadTransactionPage();
+            });
+
+            int startPage = Math.Max(1, _currentPage - 2);
+            int endPage = Math.Min(totalPages, startPage + 4);
+
+            startPage = Math.Max(1, endPage - 4);
+
+            for (int page = startPage; page <= endPage; page++)
+            {
+                int selectedPage = page;
+
+                AddPaginationButton(
+                    page.ToString(),
+                    () =>
+                    {
+                        _currentPage = selectedPage;
+                        LoadTransactionPage();
+                    },
+                    page == _currentPage);
+            }
+
+            AddPaginationButton(" >> ", () =>
+            {
+                _currentPage = Math.Min(totalPages, _currentPage + 5);
+                LoadTransactionPage();
+            });
+
+            AddPaginationButton(" > ", () =>
+            {
+                if (_currentPage < totalPages)
+                {
+                    _currentPage++;
+                    LoadTransactionPage();
+                }
+            });
+
+            flpPagination.ResumeLayout();
+        }
         // ===== THEME COLORS =====
         private readonly Color bgColor = Color.FromArgb(5, 15, 32);
         private readonly Color fieldColor = Color.FromArgb(3, 20, 40);
@@ -124,7 +384,7 @@ namespace BANK_WITH_C_
         private readonly Color dangerRed = Color.FromArgb(255, 45, 85);
         private readonly Color successGreen = Color.FromArgb(0, 255, 155);
 
-       
+
 
         // ===== APPLY ALL DESIGNS =====
         private void ApplyTransactionHistoryDesign()
@@ -136,12 +396,7 @@ namespace BANK_WITH_C_
             MinimumSize = new Size(1100, 700);
             DoubleBuffered = true;
 
-            // TextBoxes
-            StyleTextBox(txtAccountNumber);
-            StyleTextBox(txtDescription);
 
-            // ComboBoxes
-            StyleComboBox(cmbClient);
             StyleComboBox(cmbTransactionType);
 
             // DateTimePickers
@@ -153,22 +408,12 @@ namespace BANK_WITH_C_
             StyleRefreshButton(btnRefresh);
             StyleDangerButton(btnExit);
 
-            // Pagination buttons
-            StylePageButton(btnFirstPage);
-            StylePageButton(btnPreviousPage);
-            StylePageButton(btnNextPage);
-            StylePageButton(btnLastPage);
 
-            StylePageButton(btnPage1);
-            StylePageButton(btnPage2);
-            StylePageButton(btnPage3);
-            StylePageButton(btnPage4);
-            StylePageButton(btnPage5);
-
+            StyleTextBox(txtAccountNumber);
             // DataGridView
             StyleDataGridView(dgvTransactions);
 
-            SetActivePageButton(btnPage1);
+
         }
 
         // ===== TEXTBOX =====
@@ -317,62 +562,6 @@ namespace BANK_WITH_C_
                 btn.FlatAppearance.BorderColor = neonCyan;
         }
 
-        // ===== PAGINATION BUTTONS =====
-
-        private void StylePageButton(Button btn)
-        {
-            if (btn == null) return;
-
-            btn.Size = new Size(36, 32);
-            btn.MinimumSize = new Size(36, 32);
-            btn.AutoSize = false;
-            btn.Margin = new Padding(2);
-            btn.Padding = Padding.Empty;
-
-            btn.FlatStyle = FlatStyle.Flat;
-            btn.FlatAppearance.BorderSize = 1;
-            btn.FlatAppearance.BorderColor = neonBlue;
-
-            btn.BackColor = fieldColor;
-            btn.ForeColor = neonCyan;
-            btn.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btn.TextAlign = ContentAlignment.MiddleCenter;
-            btn.UseVisualStyleBackColor = false;
-            btn.Cursor = Cursors.Hand;
-            btnFirstPage.Text = "<<";
-            btnPreviousPage.Text = "<";
-            btnNextPage.Text = ">";
-            btnLastPage.Text = ">>";
-        }
-
-
-        // ===== HIGHLIGHT ACTIVE PAGE =====
-        private void SetActivePageButton(Button activeButton)
-        {
-            Button[] pageButtons =
-            {
-            btnPage1,
-            btnPage2,
-            btnPage3,
-            btnPage4,
-            btnPage5,
-            
-        };
-
-            foreach (Button btn in pageButtons)
-            {
-                btn.BackColor = fieldColor;
-                btn.ForeColor = neonCyan;
-                btn.FlatAppearance.BorderColor = neonBlue;
-            }
-
-            if (activeButton == null) return;
-
-            activeButton.BackColor = neonBlue;
-            activeButton.ForeColor = Color.White;
-            activeButton.FlatAppearance.BorderColor = neonCyan;
-        }
-
         // ===== DANGER BUTTON =====
         private void StyleDangerButton(Button btn)
         {
@@ -462,7 +651,7 @@ namespace BANK_WITH_C_
                 DataGridViewAutoSizeColumnsMode.Fill;
 
             dgv.ResumeLayout();
-            dgv.ScrollBars = ScrollBars.None;
+
 
             dgv.RowHeadersVisible = false;
             dgv.AllowUserToResizeRows = false;
@@ -485,17 +674,18 @@ namespace BANK_WITH_C_
         // ===== TRANSACTION TYPE COLORS =====
         private void StyleTransactionTypeCells()
         {
+            if (!dgvTransactions.Columns.Contains("TypeName"))
+                return;
+
             foreach (DataGridViewRow row in dgvTransactions.Rows)
             {
-                if (!dgvTransactions.Columns.Contains("Type"))
-                    return;
-
-                if (row.Cells["Type"].Value == null)
+                if (row.IsNewRow)
                     continue;
 
-                string type = row.Cells["Type"].Value.ToString();
+                string type = Convert.ToString(
+                    row.Cells["TypeName"].Value);
 
-                DataGridViewCell cell = row.Cells["Type"];
+                DataGridViewCell cell = row.Cells["TypeName"];
 
                 cell.Style.Font =
                     new Font("Segoe UI", 9.5F, FontStyle.Bold);
@@ -505,14 +695,14 @@ namespace BANK_WITH_C_
                 {
                     cell.Style.ForeColor = successGreen;
                 }
-                else if (type.Equals("Withdrawal",
+                else if (type.Equals("Withdraw",
                     StringComparison.OrdinalIgnoreCase) ||
-                         type.Equals("Withdraw",
+                         type.Equals("Withdrawal",
                     StringComparison.OrdinalIgnoreCase))
                 {
                     cell.Style.ForeColor = dangerRed;
                 }
-                else if (type.Equals("Transfer",
+                else if (type.StartsWith("Transfer",
                     StringComparison.OrdinalIgnoreCase))
                 {
                     cell.Style.ForeColor = neonCyan;
@@ -520,10 +710,28 @@ namespace BANK_WITH_C_
             }
         }
 
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            txtAccountNumber.Clear();
+            cmbTransactionType.SelectedIndex = 0;
 
-        private void btnPage2_Click(object sender, EventArgs e)
+            dtpFromDate.Value = DateTime.Today.AddYears(-10);
+            dtpToDate.Value = DateTime.Today;
+
+            LoadTransactions();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
         {
 
+            Close();
         }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            ApplyTransactionFilters();
+        }
+
     }
 }
+ 

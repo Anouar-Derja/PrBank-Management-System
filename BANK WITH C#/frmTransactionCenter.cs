@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+﻿using BankingBusiness;
+using System;
+
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 using System.Windows.Forms;
 
 namespace BANK_WITH_C_
@@ -17,7 +13,7 @@ namespace BANK_WITH_C_
         {
             InitializeComponent();
             ApplyTransactionCenterDesign();
-            
+            Load += frmTransactionCenter_Load;
         }
 
         private void btnDeposit_Click(object sender, EventArgs e)
@@ -35,12 +31,6 @@ namespace BANK_WITH_C_
         private void btnTransfer_Click(object sender, EventArgs e)
         {
             frmTransfer frmManageUsers = new frmTransfer();
-            frmManageUsers.ShowDialog();
-        }
-
-        private void btnTransactionhistory_Click(object sender, EventArgs e)
-        {
-            frmHistoryTransaction frmManageUsers = new frmHistoryTransaction();
             frmManageUsers.ShowDialog();
         }
 
@@ -80,6 +70,7 @@ namespace BANK_WITH_C_
                 btnTransfer,
                 Color.FromArgb(0, 195, 255),
                 Color.FromArgb(6, 31, 59));
+            StyleSecondaryButton(btnExit);
         }
 
 
@@ -107,8 +98,49 @@ namespace BANK_WITH_C_
             button.Cursor = Cursors.Hand;
         }
 
+        private void frmTransactionCenter_Load(object sender, EventArgs e)
+        {
+            if (!clsCurrentUser.IsLoggedIn ||!clsCurrentUser.HasPermission("CanTransaction"))
+            {
+                MessageBox.Show(
+                    "You don't have permission to access transactions.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
 
+                this.Close();
+                return;
+            }
+        }
+        private readonly Color fieldColor = Color.FromArgb(4, 17, 35);
+       
+        private void StyleSecondaryButton(Button btn)
+        {
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = neonBlue;
+            btn.BackColor = fieldColor;
+            btn.ForeColor = whiteText;
+            btn.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
 
+            btn.MouseEnter += (s, e) =>
+            {
+                btn.BackColor = Color.FromArgb(10, 45, 80);
+                btn.FlatAppearance.BorderColor = Color.FromArgb(100, 240, 255);
+            };
+
+            btn.MouseLeave += (s, e) =>
+            {
+                btn.BackColor = fieldColor;
+                btn.FlatAppearance.BorderColor = neonBlue;
+            };
+        }
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 
 }

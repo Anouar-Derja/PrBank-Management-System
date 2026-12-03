@@ -241,7 +241,9 @@
             // neonPanel1
             // 
             this.neonPanel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel1.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel1.BorderRadius = 10;
+            this.neonPanel1.BorderSize = 2;
             this.neonPanel1.BorderThickness = 2;
             this.neonPanel1.Controls.Add(this.label8);
             this.neonPanel1.Controls.Add(this.pictureBox11);
@@ -286,7 +288,9 @@
             // neonPanel3
             // 
             this.neonPanel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel3.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel3.BorderRadius = 10;
+            this.neonPanel3.BorderSize = 2;
             this.neonPanel3.BorderThickness = 2;
             this.neonPanel3.Controls.Add(this.pictureBox9);
             this.neonPanel3.Controls.Add(this.txtWithdrawalNumber);
@@ -299,6 +303,7 @@
             this.neonPanel3.Controls.Add(this.txtAmount);
             this.neonPanel3.Controls.Add(this.txtDescription);
             this.neonPanel3.Controls.Add(this.lblDescription);
+            this.neonPanel3.ForeColor = System.Drawing.Color.White;
             this.neonPanel3.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel3.GlowSize = 8;
             this.neonPanel3.Location = new System.Drawing.Point(68, 388);
@@ -386,7 +391,9 @@
             // neonPanel2
             // 
             this.neonPanel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.neonPanel2.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel2.BorderRadius = 10;
+            this.neonPanel2.BorderSize = 2;
             this.neonPanel2.BorderThickness = 2;
             this.neonPanel2.Controls.Add(this.pictureBox10);
             this.neonPanel2.Controls.Add(this.pictureBox8);
@@ -400,6 +407,7 @@
             this.neonPanel2.Controls.Add(this.lblClientName);
             this.neonPanel2.Controls.Add(this.lblCurrentBalance);
             this.neonPanel2.Controls.Add(this.txtCurrentBalance);
+            this.neonPanel2.ForeColor = System.Drawing.Color.White;
             this.neonPanel2.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel2.GlowSize = 8;
             this.neonPanel2.Location = new System.Drawing.Point(68, 128);
@@ -457,7 +465,9 @@
             // 
             this.ClientSize = new System.Drawing.Size(879, 734);
             this.Controls.Add(this.neonPanel1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmWithdraw";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.frmWithdraw_Load);
             this.neonPanel1.ResumeLayout(false);
             this.neonPanel1.PerformLayout();

@@ -1,23 +1,52 @@
 ﻿
+using System;
 using System.Data;
 
-public static class clsDashboard
+namespace BankingBusiness
 {
-    public static int GetTotalUsers()
-        => clsDashboardData.GetTotalUsers();
+    public class clsDashboard
+    {
+        private readonly IDashboardData _dashboardData;
 
-    public static int GetTotalClients()
-        => clsDashboardData.GetTotalClients();
+        public clsDashboard()
+            : this(new DashboardDataAdapter())
+        {
+        }
 
-    public static int GetTotalTransactions()
-        => clsDashboardData.GetTotalTransactions();
+        public clsDashboard(IDashboardData dashboardData)
+        {
+            _dashboardData = dashboardData
+                ?? throw new ArgumentNullException(nameof(dashboardData));
+        }
 
-    public static decimal GetTotalBalance()
-        => clsDashboardData.GetTotalBalance();
+        public int GetTotalUsers()
+        {
+            return _dashboardData.GetTotalUsers();
+        }
 
-    public static DataTable GetRecentTransactions()
-        => clsDashboardData.GetRecentTransactions();
+        public int GetTotalClients()
+        {
+            return _dashboardData.GetTotalClients();
+        }
 
-    public static DataTable GetTransactionSummary()
-        => clsDashboardData.GetTransactionSummary();
+        public int GetTotalTransactions()
+        {
+            return _dashboardData.GetTotalTransactions();
+        }
+
+        public decimal GetTotalBalance()
+        {
+            return _dashboardData.GetTotalBalance();
+        }
+
+        public DataTable GetRecentTransactions()
+        {
+            return _dashboardData.GetRecentTransactions();
+        }
+
+        public DataTable GetTransactionSummary()
+        {
+            return _dashboardData.GetTransactionSummary();
+        }
+    }
 }

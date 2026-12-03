@@ -59,7 +59,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="clsBankTransaction.cs" />
+    <Compile Include="clsBankTransactionData.cs" />
     <Compile Include="clsDashboardData.cs" />
     <Compile Include="clsDataAccessSettings.cs" />
     <Compile Include="clsCustomerData.cs" />

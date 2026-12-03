@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmLogin));
-            this.labelUsername = new System.Windows.Forms.Label();
+            this.labelEmail = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.txtUsername = new System.Windows.Forms.TextBox();
+            this.txtEmail = new System.Windows.Forms.TextBox();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.chkRememberMe = new System.Windows.Forms.CheckBox();
             this.labelPassword = new System.Windows.Forms.Label();
@@ -44,7 +44,7 @@
             this.neonPanel1 = new BANK_WITH_C_.NeonPanel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
+            this.lklForgetPassword = new System.Windows.Forms.LinkLabel();
             this.label6 = new System.Windows.Forms.Label();
             this.neonPanel2 = new BANK_WITH_C_.NeonPanel();
             this.neonPanel3 = new BANK_WITH_C_.NeonPanel();
@@ -57,17 +57,17 @@
             this.neonPanel3.SuspendLayout();
             this.SuspendLayout();
             // 
-            // labelUsername
+            // labelEmail
             // 
-            this.labelUsername.AutoSize = true;
-            this.labelUsername.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.labelUsername.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelUsername.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.labelUsername.Location = new System.Drawing.Point(134, 214);
-            this.labelUsername.Name = "labelUsername";
-            this.labelUsername.Size = new System.Drawing.Size(94, 23);
-            this.labelUsername.TabIndex = 0;
-            this.labelUsername.Text = "User Name";
+            this.labelEmail.AutoSize = true;
+            this.labelEmail.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.labelEmail.Font = new System.Drawing.Font("Impact", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelEmail.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.labelEmail.Location = new System.Drawing.Point(134, 214);
+            this.labelEmail.Name = "labelEmail";
+            this.labelEmail.Size = new System.Drawing.Size(53, 23);
+            this.labelEmail.TabIndex = 0;
+            this.labelEmail.Text = "Email";
             // 
             // label3
             // 
@@ -93,12 +93,12 @@
             this.label4.TabIndex = 3;
             this.label4.Text = "Version 1.0 ";
             // 
-            // txtUsername
+            // txtEmail
             // 
-            this.txtUsername.Location = new System.Drawing.Point(90, 249);
-            this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(386, 20);
-            this.txtUsername.TabIndex = 4;
+            this.txtEmail.Location = new System.Drawing.Point(90, 249);
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(386, 20);
+            this.txtEmail.TabIndex = 4;
             // 
             // txtPassword
             // 
@@ -203,15 +203,15 @@
             this.neonPanel1.Controls.Add(this.btnLogin);
             this.neonPanel1.Controls.Add(this.pictureBox3);
             this.neonPanel1.Controls.Add(this.btnCancel);
-            this.neonPanel1.Controls.Add(this.linkLabel1);
+            this.neonPanel1.Controls.Add(this.lklForgetPassword);
             this.neonPanel1.Controls.Add(this.label5);
             this.neonPanel1.Controls.Add(this.label6);
             this.neonPanel1.Controls.Add(this.txtPassword);
             this.neonPanel1.Controls.Add(this.chkRememberMe);
-            this.neonPanel1.Controls.Add(this.txtUsername);
+            this.neonPanel1.Controls.Add(this.txtEmail);
             this.neonPanel1.Controls.Add(this.pictureBox2);
             this.neonPanel1.Controls.Add(this.labelPassword);
-            this.neonPanel1.Controls.Add(this.labelUsername);
+            this.neonPanel1.Controls.Add(this.labelEmail);
             this.neonPanel1.Controls.Add(this.label4);
             this.neonPanel1.Controls.Add(this.label3);
             this.neonPanel1.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
@@ -246,17 +246,18 @@
             this.pictureBox3.TabIndex = 208;
             this.pictureBox3.TabStop = false;
             // 
-            // linkLabel1
+            // lklForgetPassword
             // 
-            this.linkLabel1.AutoSize = true;
-            this.linkLabel1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.linkLabel1.LinkColor = System.Drawing.SystemColors.MenuHighlight;
-            this.linkLabel1.Location = new System.Drawing.Point(343, 400);
-            this.linkLabel1.Name = "linkLabel1";
-            this.linkLabel1.Size = new System.Drawing.Size(132, 16);
-            this.linkLabel1.TabIndex = 18;
-            this.linkLabel1.TabStop = true;
-            this.linkLabel1.Text = "Forgot Password?";
+            this.lklForgetPassword.AutoSize = true;
+            this.lklForgetPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lklForgetPassword.LinkColor = System.Drawing.SystemColors.MenuHighlight;
+            this.lklForgetPassword.Location = new System.Drawing.Point(343, 400);
+            this.lklForgetPassword.Name = "lklForgetPassword";
+            this.lklForgetPassword.Size = new System.Drawing.Size(132, 16);
+            this.lklForgetPassword.TabIndex = 18;
+            this.lklForgetPassword.TabStop = true;
+            this.lklForgetPassword.Text = "Forget Password?";
+            this.lklForgetPassword.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.lklForgetPassword_LinkClicked);
             // 
             // label6
             // 
@@ -332,10 +333,10 @@
 
         #endregion
 
-        private System.Windows.Forms.Label labelUsername;
+        private System.Windows.Forms.Label labelEmail;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtUsername;
+        private System.Windows.Forms.TextBox txtEmail;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.CheckBox chkRememberMe;
         private System.Windows.Forms.PictureBox pictureBoxBank;
@@ -347,7 +348,7 @@
         private NeonPanel neonPanel1;
         private System.Windows.Forms.Label label6;
         private NeonPanel neonPanel2;
-        private System.Windows.Forms.LinkLabel linkLabel1;
+        private System.Windows.Forms.LinkLabel lklForgetPassword;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox3;
         private NeonPanel neonPanel3;

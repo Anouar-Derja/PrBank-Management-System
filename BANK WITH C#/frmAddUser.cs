@@ -13,10 +13,16 @@ namespace BANK_WITH_C_
 {
     public partial class frmAddUser : Form
     {
+        private readonly clsUser _userService =
+    new clsUser(new UserDataAdapter());
         public frmAddUser()
         {
             InitializeComponent();
             ApplyAddUserDesign();
+            txtUsername.MaxLength = 20;
+            txtPassword.MaxLength = 50;
+            txtEmail.MaxLength = 254;
+            txtPassword.UseSystemPasswordChar = true;
         }
 
         private void frmAddUser_Load(object sender, EventArgs e)
@@ -24,41 +30,53 @@ namespace BANK_WITH_C_
             // Set default permissions if needed
             chkShowClient.Checked = true; // Most users should at least be able to view clients
         }
-        private void txtUsername_KeyPress(object sender, KeyPressEventArgs e)
-        {
-
-            // Allow only letters and control characters (backspace, delete, etc.)
-            if (!char.IsControl(e.KeyChar) && !char.IsLetter(e.KeyChar))
-            {
-                e.Handled = true;
-            }
-
-            // Limit to 20 characters
-            if (txtUsername.Text.Length >= 20 && !char.IsControl(e.KeyChar))
-            {
-                e.Handled = true;
-            }
-        }
-
-        private void txtPassword_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
-            {
-                e.Handled = true;
-            }
-
-            // Limit to 50 characters
-            if (txtPassword.Text.Length >= 50 && !char.IsControl(e.KeyChar))
-            {
-                e.Handled = true;
-            }
-        }
+      
 
         private bool ValidateUserInput()
         {
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
+            string email = txtEmail.Text.Trim();
 
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                MessageBox.Show("Please enter Email.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtEmail.Focus();
+                return false;
+            }
+
+            try
+            {
+                var address = new System.Net.Mail.MailAddress(email);
+
+                if (address.Address != email)
+                    throw new FormatException();
+            }
+            catch
+            {
+                MessageBox.Show("Please enter a valid Email address.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtEmail.Focus();
+                return false;
+            }
+
+            if (_userService.IsEmailExists(email))
+            {
+                MessageBox.Show("Email already exists. Please use another email.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtEmail.Focus();
+                return false;
+            }
             // Check required fields
             if (string.IsNullOrWhiteSpace(username))
             {
@@ -79,7 +97,7 @@ namespace BANK_WITH_C_
             // Validate username length
             if (username.Length <3 || username.Length>20)
             {
-                MessageBox.Show("Username must be at least 3 characters long", "Validation Error",
+                MessageBox.Show("Username must be between 3 and 20 characters.", "Validation Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtUsername.Focus();
                 return false;
@@ -88,14 +106,14 @@ namespace BANK_WITH_C_
             // Validate password length
             if (password.Length < 8 || password.Length > 50)
             {
-                MessageBox.Show("Password must be at least 4 characters long", "Validation Error",
+                MessageBox.Show("Password must be between 8 and 50 characters.", "Validation Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtPassword.Focus();
                 return false;
             }
 
             // Check if username already exists (for new users)
-            if (clsUser.IsUsernameExists(txtUsername.Text))
+            if (_userService.IsUsernameExists(username))
             {
                 MessageBox.Show("Username already exists. Please choose a different username.",
                                "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -117,13 +135,15 @@ namespace BANK_WITH_C_
         }
 
         private void btneAdd_Click(object sender, EventArgs e)
-        {// Validate input - REMOVED THE DUPLICATE VALIDATION
+        {
+            // Validate input REMOVED THE DUPLICATE VALIDATION
             if (!ValidateUserInput())
                 return;
-
+            string username = txtUsername.Text.Trim();
             // Add user to database
-            bool success = clsUserData.AddUser(
-                txtUsername.Text.Trim(),
+            bool success = _userService.AddUser(
+                username,
+                txtEmail.Text,
                 txtPassword.Text,
                 chkAddClient.Checked,
                 chkManageUser.Checked,
@@ -140,16 +160,22 @@ namespace BANK_WITH_C_
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
+            else
+            {
+                MessageBox.Show(
+                "Unable to add the user. Please check the information and try again.",
+                  "Operation Failed",
+                  MessageBoxButtons.OK,
+                   MessageBoxIcon.Error);
+
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
         {
             this.Close();
-
-        }
-
-        private void txtUsername_TextChanged(object sender, EventArgs e)
-        {
 
         }
         private readonly Color bgColor = Color.FromArgb(5, 15, 32);
@@ -170,6 +196,7 @@ namespace BANK_WITH_C_
             // Textboxes
             StyleTextBox(txtUsername);
             StyleTextBox(txtPassword);
+            StyleTextBox(txtEmail);
 
             // Permission checkboxes
             StyleCheckBox(chkAddClient);
@@ -194,7 +221,7 @@ namespace BANK_WITH_C_
             txt.BorderStyle = BorderStyle.FixedSingle;
             txt.Font = new Font("Segoe UI", 12F);
             txt.Height = 40;
-            txtPassword.UseSystemPasswordChar = true;
+         
 
             txt.Enter += (s, e) =>
             {
@@ -278,7 +305,26 @@ namespace BANK_WITH_C_
             btn.Cursor = Cursors.Hand;
             btn.UseVisualStyleBackColor = false;
         }
+        private void ClearForm()
+        {
+            txtUsername.Clear();
+            txtPassword.Clear();
+            txtEmail.Clear();
+            chkAddClient.Checked = false;
+            chkManageUser.Checked = false;
+            chkShowClient.Checked = true;
+            chkUpdateClient.Checked = false;
+            chkTransaction.Checked = false;
+            chkFindDeleteClient.Checked = false;
 
+            txtUsername.Focus();
+
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            ClearForm();
+        }
     }
 
 }

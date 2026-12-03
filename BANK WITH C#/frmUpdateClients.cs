@@ -1,21 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using BankingBusiness;
+using System;
+
 using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 using System.Windows.Forms;
 
 namespace BANK_WITH_C_
 {
     public partial class frmUpdateClients : Form
     {
+        private readonly clsCustomer _customerService =
+    new clsCustomer(new CustomerDataAdapter());
         private int _customerID = -1;
         public frmUpdateClients()
         {
             InitializeComponent();
+            txtAccountsalary.ReadOnly = true;
+            txtPincode.ReadOnly = true;
+            txtAccountNumber.ReadOnly = true;
             // TextBoxes
             StyleTextBox(txteFirstName);
             StyleTextBox(txteLastName);
@@ -38,79 +41,96 @@ namespace BANK_WITH_C_
         }
 
 
+
         private void DisplayCustomer(DataRow customerRow)
         {
-            try
-            {
-                _customerID = Convert.ToInt32(customerRow["CustomerID"]);
+            if (customerRow == null)
+                throw new ArgumentNullException(nameof(customerRow));
 
-                txteFirstName.Text = customerRow["FirstName"]?.ToString() ?? "";
-                txteLastName.Text = customerRow["LastName"]?.ToString() ?? "";
-                txtAccountNumber.Text = customerRow["AccountNumber"]?.ToString() ?? "";
-                txtPincode.Text = customerRow["PinCode"]?.ToString() ?? "";
-                txtePhone.Text = customerRow["Phone"]?.ToString() ?? "";
+            _customerID = Convert.ToInt32(customerRow["CustomerID"]);
 
-                // Handle account balance
-                if (customerRow["AccountBalance"] != DBNull.Value)
-                {
-                    txtAccountsalary.Text = Convert.ToDecimal(customerRow["AccountBalance"]).ToString("F2");
-                }
-                else
-                {
-                    txtAccountsalary.Text = "0.00";
-                }
+            txteFirstName.Text = customerRow.IsNull("FirstName")
+                ? ""
+                : Convert.ToString(customerRow["FirstName"]);
 
-                // Handle date of birth
-                if (customerRow["DateOfBirth"] != DBNull.Value)
-                {
-                    dtpDateOfBirth.Value = Convert.ToDateTime(customerRow["DateOfBirth"]);
-                }
+            txteLastName.Text = customerRow.IsNull("LastName")
+                ? ""
+                : Convert.ToString(customerRow["LastName"]);
 
-               
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error displaying customer data: " + ex.Message);
-            }
+            txtAccountNumber.Text = customerRow.IsNull("AccountNumber")
+                ? ""
+                : Convert.ToString(customerRow["AccountNumber"]);
+
+            txtPincode.Text = customerRow.IsNull("PinCode")
+                ? ""
+                : Convert.ToString(customerRow["PinCode"]);
+
+            txtePhone.Text = customerRow.IsNull("Phone")
+                ? ""
+                : Convert.ToString(customerRow["Phone"]);
+
+            // Account Balance
+            decimal balance = customerRow.IsNull("AccountBalance")
+                ? 0m
+                : Convert.ToDecimal(customerRow["AccountBalance"]);
+
+            txtAccountsalary.Text = balance.ToString("F2");
+
+            // Date of Birth
+            dtpDateOfBirth.Value = customerRow.IsNull("DateOfBirth")
+                ? DateTime.Now.AddYears(-18)
+                : Convert.ToDateTime(customerRow["DateOfBirth"]);
         }
 
         private bool ValidateInput()
         {
-            if (string.IsNullOrEmpty(txteFirstName.Text))
+            // First Name
+            if (string.IsNullOrWhiteSpace(txteFirstName.Text))
             {
                 MessageBox.Show("Please enter First Name", "Validation Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txteFirstName.Focus();
                 return false;
             }
-
-            if (string.IsNullOrEmpty(txteLastName.Text))
+            // Last Name
+            if (string.IsNullOrWhiteSpace(txteLastName.Text))
             {
                 MessageBox.Show("Please enter Last Name", "Validation Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txteLastName.Focus();
                 return false;
             }
-
-            if (string.IsNullOrEmpty(txtPincode.Text) || txtPincode.Text.Length != 4)
+            // Phone
+            if (string.IsNullOrWhiteSpace(txtePhone.Text))
             {
-                MessageBox.Show("Please enter a 4-digit PIN code", "Validation Error",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtPincode.Focus();
+                MessageBox.Show(
+                    "Please enter a phone number.",
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                txtePhone.Focus();
                 return false;
             }
 
-            if (!decimal.TryParse(txtAccountsalary.Text, out decimal balance) || balance < 0)
-            {
-                MessageBox.Show("Please enter a valid account balance", "Validation Error",
-                              MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtAccountsalary.Focus();
-                return false;
-            }
+
 
             return true;
         }
-
+        private string GetSearchCriteria()
+        {
+            switch (cmbCustomer.SelectedIndex)
+            {
+                case 0 :
+                    return "AccountNumber";
+                case 1:
+                    return "FirstName";
+                case 2:
+                    return "LastName";
+                default:
+                    return null;
+            }
+        }
         private void ClearCustomerFields()
         {
             txteFirstName.Clear();
@@ -120,7 +140,11 @@ namespace BANK_WITH_C_
             txtePhone.Clear();
             txtAccountsalary.Text = "0.00";
             dtpDateOfBirth.Value = DateTime.Now.AddYears(-18);
+  
+
             _customerID = -1;
+
+            btnUpdate.Enabled = false;
         }
 
         private void btnExit_Click(object sender, EventArgs e)
@@ -128,35 +152,7 @@ namespace BANK_WITH_C_
             this.Close();
         }
 
-        private void txtAccountBalance_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            // Allow only numbers and decimal point
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && e.KeyChar != '.')
-            {
-                e.Handled = true;
-            }
-
-            // Only allow one decimal point
-            if (e.KeyChar == '.' && ((TextBox)sender).Text.IndexOf('.') > -1)
-            {
-                e.Handled = true;
-            }
-        }
-
-        private void txtPincode_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            // Allow only numbers
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar))
-            {
-                e.Handled = true;
-            }
-
-            // Limit to 4 digits
-            if (txtPincode.Text.Length >= 4 && !char.IsControl(e.KeyChar))
-            {
-                e.Handled = true;
-            }
-        }
+       
 
         private void txtSearchValue_KeyPress(object sender, KeyPressEventArgs e)
         {
@@ -175,7 +171,7 @@ namespace BANK_WITH_C_
             txtSearchAccountNumber.Focus();
         }
 
-        private void btnUpdate_Click_1(object sender, EventArgs e)
+        private void btnUpdate_Click(object sender, EventArgs e)
         {
             try
             {
@@ -192,20 +188,16 @@ namespace BANK_WITH_C_
                 }
 
                 // Update customer information
-                bool updated = clsCustomerData.UpdateCustomer(
+                bool updated = _customerService.UpdateCustomer(
                     CustomerID: _customerID,
-                    FirstName: txteFirstName.Text,
-                    LastName: txteLastName.Text,
-                    Phone: txtePhone.Text,
+                    FirstName: txteFirstName.Text.Trim(),
+                    LastName: txteLastName.Text.Trim(),
+                    Phone: txtePhone.Text.Trim(),
                     DateOfBirth: dtpDateOfBirth.Value,
                     AccountStatus: "Active"
                 );
 
-                // Update account balance
-                decimal newBalance = decimal.Parse(txtAccountsalary.Text);
-                bool balanceUpdated = clsCustomerData.UpdateAccountBalance(_customerID, newBalance);
-
-                if (updated || balanceUpdated)
+                if (updated)
                 {
                     MessageBox.Show("Client updated successfully!", "Success",
                                   MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -247,33 +239,45 @@ namespace BANK_WITH_C_
                 MessageBox.Show("Error loading form: " + ex.Message);
             }
         }
-        private string GenerateAccountNumber()
-        {
-            Random random = new Random();
-            string prefix = "CHK";
-            string numbers = random.Next(100000, 999999).ToString();
-            return prefix + numbers;
-        }
+   
 
 
-        private void btnfind_Click(object sender, EventArgs e)
+        private void btnFind_Click(object sender, EventArgs e)
         {
             try
             {
+                ClearCustomerFields();
                 string searchValue = txtSearchAccountNumber.Text.Trim();
-                string searchType = cmbCustomer.SelectedItem.ToString();
+                string searchType = GetSearchCriteria();
 
-                if (string.IsNullOrEmpty(searchValue))
+                if (searchType == null)
                 {
-                    MessageBox.Show($"Please enter a {searchType.ToLower()} to find.", "Find Client",
-                                  MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(
+                        "Please select a valid search criteria.",
+                        "Search Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(searchValue))
+                {
+
+                    MessageBox.Show(
+                        "Please enter a search value.",
+                        "Find Client",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    txtSearchAccountNumber.Focus();
                     return;
                 }
 
                 // Find customer by selected search type
-                DataTable customerData = clsCustomerData.FindCustomer(searchValue, searchType);
+                DataTable customerData = _customerService.FindCustomer(searchValue, searchType);
 
-                if (customerData.Rows.Count > 0)
+                if (customerData != null && customerData.Rows.Count > 0)
                 {
                     // Display the first customer found (for simplicity)
                     DisplayCustomer(customerData.Rows[0]);
@@ -291,18 +295,19 @@ namespace BANK_WITH_C_
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error finding customer: " + ex.Message, "Error",
-                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ClearCustomerFields();
+
+                MessageBox.Show(
+                    "Error finding customer: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
-        private void btnGenerateAccountNumber_Click(object sender, EventArgs e)
-        {
-            txtAccountNumber.Text = GenerateAccountNumber();
+      
 
-        }
-
-        private void btnclear_Click(object sender, EventArgs e)
+        private void btnClear_Click(object sender, EventArgs e)
         {
             ClearCustomerFields();
 
@@ -391,6 +396,8 @@ namespace BANK_WITH_C_
             btn.Cursor = Cursors.Hand;
             btn.UseVisualStyleBackColor = false;
         }
+
+       
     }
 
    

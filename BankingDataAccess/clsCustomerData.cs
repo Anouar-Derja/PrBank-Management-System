@@ -12,47 +12,45 @@ public static class clsCustomerData
         ref decimal AccountBalance, ref string AccountStatus, ref DateTime CreatedAt,
         ref int UserID)
     {
-        bool isFound = false;
-
-        SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-        string query = "SELECT * FROM Customer WHERE CustomerID = @CustomerID";
-
-        SqlCommand command = new SqlCommand(query, connection);
-        command.Parameters.AddWithValue("@CustomerID", CustomerID);
-
-        try
+        
+        using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
         {
-            connection.Open();
-            SqlDataReader reader = command.ExecuteReader();
 
-            if (reader.Read())
+
+            string query = @"SELECT AccountNumber, PinCode, FirstName, LastName, Phone, DateOfBirth, AccountBalance, AccountStatus,
+                CreatedAt, UserID  FROM Customer
+                WHERE CustomerID = @CustomerID";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                isFound = true;
-                AccountNumber = reader["AccountNumber"].ToString();
-                PinCode = reader["PinCode"].ToString();
-                FirstName = reader["FirstName"].ToString();
-                LastName = reader["LastName"].ToString();
-                Phone = reader["Phone"].ToString();
-                DateOfBirth = (DateTime)reader["DateOfBirth"];
-                AccountBalance = (decimal)reader["AccountBalance"];
-                AccountStatus = reader["AccountStatus"].ToString();
-                CreatedAt = (DateTime)reader["CreatedAt"];
-                UserID = (int)reader["UserID"];
+                command.Parameters.Add("@CustomerID",SqlDbType.Int).Value = CustomerID;
+
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader(CommandBehavior.SingleRow))
+                {
+
+                    if (!reader.Read())
+                        return false;
+
+                    AccountNumber = Convert.ToString(reader["AccountNumber"]);
+                    PinCode = Convert.ToString(reader["PinCode"]);
+                    FirstName = Convert.ToString(reader["FirstName"]);
+                    LastName = Convert.ToString(reader["LastName"]);
+                    Phone = Convert.ToString(reader["Phone"]);
+                    DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
+                    AccountBalance = Convert.ToDecimal(reader["AccountBalance"]);
+                    AccountStatus = Convert.ToString(reader["AccountStatus"]);
+                    CreatedAt = Convert.ToDateTime(reader["CreatedAt"]);
+                    UserID = Convert.ToInt32(reader["UserID"]);
+
+                    return true;
+
+                }
             }
-
-            reader.Close();
-        }
-        catch (Exception ex)
-        {
-            isFound = false;
-        }
-        finally
-        {
-            connection.Close();
         }
 
-        return isFound;
+       
     }
 
     public static bool GetCustomerInfoByAccountNumber(string AccountNumber,
@@ -61,86 +59,73 @@ public static class clsCustomerData
         ref decimal AccountBalance, ref string AccountStatus, ref DateTime CreatedAt,
         ref int UserID)
     {
-        bool isFound = false;
 
-        SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
 
-        string query = "SELECT * FROM Customer WHERE AccountNumber = @AccountNumber";
-
-        SqlCommand command = new SqlCommand(query, connection);
-        command.Parameters.AddWithValue("@AccountNumber", AccountNumber);
-
-        try
+        using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
         {
-            connection.Open();
-            SqlDataReader reader = command.ExecuteReader();
 
-            if (reader.Read())
+             string query = @"SELECT CustomerID, PinCode, FirstName, LastName,
+                    Phone, DateOfBirth, AccountBalance, AccountStatus,AccountNumber,
+                   CreatedAt, UserID FROM Customer WHERE AccountNumber = @AccountNumber";
+
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                isFound = true;
-                CustomerID = (int)reader["CustomerID"];
-                PinCode = reader["PinCode"].ToString();
-                FirstName = reader["FirstName"].ToString();
-                LastName = reader["LastName"].ToString();
-                Phone = reader["Phone"].ToString();
-                DateOfBirth = (DateTime)reader["DateOfBirth"];
-                AccountBalance = (decimal)reader["AccountBalance"];
-                AccountStatus = reader["AccountStatus"].ToString();
-                CreatedAt = (DateTime)reader["CreatedAt"];
-                UserID = (int)reader["UserID"];
+                command.Parameters.Add("@AccountNumber", SqlDbType.VarChar,20).Value = AccountNumber;
+
+
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader(CommandBehavior.SingleRow))
+                {
+
+                    if (!reader.Read())
+                        return false;
+
+
+                    CustomerID = Convert.ToInt32(reader["CustomerID"]);
+                    PinCode = Convert.ToString(reader["PinCode"]);
+                    FirstName = Convert.ToString(reader["FirstName"]);
+                    LastName = Convert.ToString(reader["LastName"]);
+                    Phone = Convert.ToString(reader["Phone"]);
+                    DateOfBirth = Convert.ToDateTime(reader["DateOfBirth"]);
+                    AccountBalance = Convert.ToDecimal(reader["AccountBalance"]);
+                    AccountNumber = Convert.ToString(reader["AccountNumber"]);
+                    CreatedAt = Convert.ToDateTime(reader["CreatedAt"]);
+                    UserID = Convert.ToInt32(reader["UserID"]);
+                    return true;
+                }
             }
-
-            reader.Close();
         }
-        catch (Exception ex)
-        {
-            isFound = false;
-        }
-        finally
-        {
-            connection.Close();
-        }
-
-        return isFound;
     }
 
     public static DataTable GetAllCustomers()
     {
-        DataTable dt = new DataTable();
-        SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-        string query =
-            @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
+        DataTable dataTable = new DataTable();
+        using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+        {
+            string query =
+                @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
                      c.Phone, c.DateOfBirth, c.AccountBalance, c.AccountStatus, 
                      c.CreatedAt, c.UserID, u.Username
               FROM Customer c
               INNER JOIN Users u ON c.UserID = u.UserID
               ORDER BY c.FirstName, c.LastName";
 
-        SqlCommand command = new SqlCommand(query, connection);
-
-        try
-        {
-            connection.Open();
-            SqlDataReader reader = command.ExecuteReader();
-
-            if (reader.HasRows)
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                dt.Load(reader);
+
+                connection.Open();
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+
+                    dataTable.Load(reader);
+                    
+                }
+                
             }
 
-            reader.Close();
         }
-        catch (Exception ex)
-        {
-            // Console.WriteLine("Error: " + ex.Message);
-        }
-        finally
-        {
-            connection.Close();
-        }
-
-        return dt;
+        return dataTable;
     }
 
     public static int AddNewCustomer(string AccountNumber, string PinCode,
@@ -149,139 +134,134 @@ public static class clsCustomerData
     {
         int CustomerID = -1;
 
-        SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-        string query = @"INSERT INTO Customer 
-                        (AccountNumber, PinCode, FirstName, LastName, Phone, 
-                         DateOfBirth, AccountBalance, AccountStatus, CreatedAt, UserID)
-                        VALUES (@AccountNumber, @PinCode, @FirstName, @LastName, @Phone, 
-                                @DateOfBirth, @AccountBalance, @AccountStatus, @CreatedAt, @UserID);
-                        SELECT SCOPE_IDENTITY();";
-
-        SqlCommand command = new SqlCommand(query, connection);
-
-        command.Parameters.AddWithValue("@AccountNumber", AccountNumber);
-        command.Parameters.AddWithValue("@PinCode", PinCode);
-        command.Parameters.AddWithValue("@FirstName", FirstName);
-        command.Parameters.AddWithValue("@LastName", LastName);
-        command.Parameters.AddWithValue("@Phone", Phone);
-        command.Parameters.AddWithValue("@DateOfBirth", DateOfBirth);
-        command.Parameters.AddWithValue("@AccountBalance", AccountBalance);
-        command.Parameters.AddWithValue("@AccountStatus", AccountStatus);
-        command.Parameters.AddWithValue("@CreatedAt", CreatedAt);
-        command.Parameters.AddWithValue("@UserID", UserID);
-
-        try
+        using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
         {
-            connection.Open();
-            object result = command.ExecuteScalar();
+            string query = @"
+            INSERT INTO Customer
+            (
+                AccountNumber, PinCode, FirstName, LastName, Phone,
+                DateOfBirth, AccountBalance, AccountStatus, CreatedAt, UserID
+            )
+            VALUES
+            (
+                @AccountNumber, @PinCode, @FirstName, @LastName, @Phone,
+                @DateOfBirth, @AccountBalance, @AccountStatus, @CreatedAt, @UserID
+            );
 
-            if (result != null && int.TryParse(result.ToString(), out int insertedID))
+            SELECT CAST(SCOPE_IDENTITY() AS INT);";
+
+
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                CustomerID = insertedID;
+                command.Parameters.Add("@AccountNumber", SqlDbType.VarChar, 20)
+                  .Value = AccountNumber;
+                command.Parameters.Add("@PinCode", SqlDbType.VarChar)
+                                  .Value = PinCode;
+                command.Parameters.Add("@FirstName", SqlDbType.VarChar, 50).Value = FirstName;
+                command.Parameters.Add("@LastName", SqlDbType.VarChar, 50).Value = LastName;
+                
+                command.Parameters.Add("@Phone", SqlDbType.VarChar,20).Value = Phone;
+                command.Parameters.Add("@DateOfBirth", SqlDbType.DateTime).Value = DateOfBirth;
+                SqlParameter balanceParameter = command.Parameters.Add("@AccountBalance", SqlDbType.Decimal);
+
+                balanceParameter.Precision = 18;
+                balanceParameter.Scale = 2;
+                balanceParameter.Value = AccountBalance;
+                command.Parameters.Add("@AccountStatus", SqlDbType.VarChar).Value = AccountStatus;
+                command.Parameters.Add("@CreatedAt", SqlDbType.DateTime).Value = CreatedAt;
+
+                command.Parameters.Add("@UserID", SqlDbType.Int)
+                                  .Value = UserID;
+
+                connection.Open();
+                object result = command.ExecuteScalar();
+
+
+                if (result != null && result != DBNull.Value)
+                {
+                    CustomerID = Convert.ToInt32(result);
+                }
             }
-        }
-        catch (Exception ex)
-        {
-            // Console.WriteLine("Error: " + ex.Message);
-        }
-        finally
-        {
-            connection.Close();
+        
+           
         }
 
         return CustomerID;
+
     }
 
-   
+
 
     // Additional method: Get Customer by Account Number (returns DataTable)
     public static DataTable GetCustomerByAccountNumber(string accountNumber)
     {
-        DataTable dt = new DataTable();
-        SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-        string query =
-            @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
+        DataTable dataTable = new DataTable();
+        using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+        {
+            string query =
+                @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
                      c.Phone, c.DateOfBirth, c.AccountBalance, c.AccountStatus, 
                      c.CreatedAt, c.UserID, u.Username
               FROM Customer c
               INNER JOIN Users u ON c.UserID = u.UserID
               WHERE c.AccountNumber = @AccountNumber";
 
-        SqlCommand command = new SqlCommand(query, connection);
-        command.Parameters.AddWithValue("@AccountNumber", accountNumber);
-
-        try
-        {
-            connection.Open();
-            SqlDataReader reader = command.ExecuteReader();
-
-            if (reader.HasRows)
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                dt.Load(reader);
+                command.Parameters.Add("@AccountNumber", SqlDbType.VarChar, 20).Value = accountNumber;
+
+
+                connection.Open();
+                using (SqlDataReader reader = command.ExecuteReader(CommandBehavior.SingleRow))
+                {
+                    dataTable.Load(reader);
+                }
+
+
             }
-
-            reader.Close();
+          
         }
-        catch (Exception ex)
-        {
-            // Console.WriteLine("Error: " + ex.Message);
-        }
-        finally
-        {
-            connection.Close();
-        }
-
-        return dt;
+        return dataTable;
     }
 
     // Additional method: Get Customer by UserID
     public static DataTable GetCustomerByUserID(int userID)
     {
-        DataTable dt = new DataTable();
-        SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-        string query =
-            @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
+        DataTable dataTable = new DataTable();
+        using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
+        {
+            string query =
+                @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
                      c.Phone, c.DateOfBirth, c.AccountBalance, c.AccountStatus, 
                      c.CreatedAt, c.UserID, u.Username
               FROM Customer c
               INNER JOIN Users u ON c.UserID = u.UserID
               WHERE c.UserID = @UserID";
 
-        SqlCommand command = new SqlCommand(query, connection);
-        command.Parameters.AddWithValue("@UserID", userID);
-
-        try
-        {
-            connection.Open();
-            SqlDataReader reader = command.ExecuteReader();
-
-            if (reader.HasRows)
+            using (SqlCommand command = new SqlCommand(query, connection))
             {
-                dt.Load(reader);
+                command.Parameters.Add("@UserID", SqlDbType.Int).Value = userID;
+
+
+                connection.Open();
+                using (SqlDataReader reader = command.ExecuteReader(CommandBehavior.SingleRow))
+                {
+                    
+                    dataTable.Load(reader);
+                    
+
+                }
             }
-
-            reader.Close();
-        }
-        catch (Exception ex)
-        {
-            // Console.WriteLine("Error: " + ex.Message);
-        }
-        finally
-        {
-            connection.Close();
         }
 
-        return dt;
+        return dataTable;
     }
 
     // Additional method: Update Customer Information
     public static bool UpdateCustomer(int CustomerID, string FirstName, string LastName,
       string Phone, DateTime DateOfBirth, string AccountStatus)
     {
-        int rowsAffected = 0;
+        
         using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
         {
             string query = @"UPDATE Customer 
@@ -292,183 +272,160 @@ public static class clsCustomerData
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue("@FirstName", FirstName);
-                command.Parameters.AddWithValue("@LastName", LastName);
-                command.Parameters.AddWithValue("@Phone", Phone);
-                command.Parameters.AddWithValue("@DateOfBirth", DateOfBirth);
-                command.Parameters.AddWithValue("@AccountStatus", AccountStatus);
-                command.Parameters.AddWithValue("@CustomerID", CustomerID);
+                command.Parameters.Add("@FirstName", SqlDbType.VarChar, 50).Value = FirstName;
+                command.Parameters.Add("@LastName", SqlDbType.VarChar, 50).Value = LastName;
 
-                try
-                {
+                command.Parameters.Add("@Phone", SqlDbType.VarChar, 20).Value = Phone;
+                command.Parameters.Add("@DateOfBirth", SqlDbType.DateTime).Value = DateOfBirth;
+                command.Parameters.Add("@AccountStatus", SqlDbType.VarChar, 20).Value = AccountStatus;
+                command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+
+                
                     connection.Open();
-                    rowsAffected = command.ExecuteNonQuery();
-                }
-                catch (Exception ex)
-                {
-                    //MessageBox.Show("Error updating customer: " + ex.Message);
-                    return false;
-                }
+                  int rowsAffected = command.ExecuteNonQuery();
+                return (rowsAffected > 0);
             }
         }
-        return (rowsAffected > 0);
+        
     }
 
     public static bool UpdateAccountBalance(int CustomerID, decimal NewBalance)
     {
-        int rowsAffected = 0;
+ 
         using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
         {
             string query = "UPDATE Customer SET AccountBalance = @NewBalance WHERE CustomerID = @CustomerID";
 
             using (SqlCommand command = new SqlCommand(query, connection))
             {
-                command.Parameters.AddWithValue("@NewBalance", NewBalance);
-                command.Parameters.AddWithValue("@CustomerID", CustomerID);
+                SqlParameter balanceParameter = command.Parameters.Add("@NewBalance", SqlDbType.Decimal);
 
-                try
-                {
+                balanceParameter.Precision = 18;
+                balanceParameter.Scale = 2;
+                balanceParameter.Value = NewBalance;
+                command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+
+               
                     connection.Open();
-                    rowsAffected = command.ExecuteNonQuery();
-                }
-                catch (Exception ex)
-                {
-                  
-                    return false;
-                }
+                int rowsAffected = command.ExecuteNonQuery();
+                return (rowsAffected > 0);
+
             }
         }
-        return (rowsAffected > 0);
+       
     }
     // Add this method to your clsCustomerData class
     public static DataTable FindCustomer(string searchValue, string searchBy = "FirstName")
     {
-        DataTable dt = new DataTable();
+        DataTable dataTable = new DataTable();
+        string searchCriteria = (searchBy ?? "FirstName").ToLowerInvariant();
+
+        if (string.IsNullOrWhiteSpace(searchValue))
+            return dataTable;
+
         using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
         {
-            string query = "";
-
-            switch (searchBy.ToLower())
+            string query = @"
+            SELECT c.CustomerID, c.AccountNumber, c.PinCode,
+                   c.FirstName, c.LastName, c.Phone, c.DateOfBirth,
+                   c.AccountBalance, c.AccountStatus, c.CreatedAt,
+                   c.UserID, u.Username
+            FROM Customer c
+            INNER JOIN Users u ON c.UserID = u.UserID
+            WHERE ";
+            switch(searchCriteria)
             {
                 case "accountnumber":
-                    query = @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
-                                 c.Phone, c.DateOfBirth, c.AccountBalance, c.AccountStatus, 
-                                 c.CreatedAt, c.UserID, u.Username
-                          FROM Customer c
-                          INNER JOIN Users u ON c.UserID = u.UserID
-                          WHERE c.AccountNumber LIKE @SearchValue";
+                    query += "c.AccountNumber LIKE @SearchValue";
                     break;
                 case "firstname":
-                    query = @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
-                                 c.Phone, c.DateOfBirth, c.AccountBalance, c.AccountStatus, 
-                                 c.CreatedAt, c.UserID, u.Username
-                          FROM Customer c
-                          INNER JOIN Users u ON c.UserID = u.UserID
-                          WHERE c.FirstName LIKE @SearchValue";
+                    query += "c.FirstName LIKE @SearchValue";
                     break;
+
                 case "lastname":
-                    query = @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
-                                 c.Phone, c.DateOfBirth, c.AccountBalance, c.AccountStatus, 
-                                 c.CreatedAt, c.UserID, u.Username
-                          FROM Customer c
-                          INNER JOIN Users u ON c.UserID = u.UserID
-                          WHERE c.LastName LIKE @SearchValue";
+                    query += "c.LastName LIKE @SearchValue";
                     break;
+
                 case "phone":
-                    query = @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
-                                 c.Phone, c.DateOfBirth, c.AccountBalance, c.AccountStatus, 
-                                 c.CreatedAt, c.UserID, u.Username
-                          FROM Customer c
-                          INNER JOIN Users u ON c.UserID = u.UserID
-                          WHERE c.Phone LIKE @SearchValue";
+                    query += "c.Phone LIKE @SearchValue";
                     break;
+
                 case "customerid":
-                    query = @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
-                                 c.Phone, c.DateOfBirth, c.AccountBalance, c.AccountStatus, 
-                                 c.CreatedAt, c.UserID, u.Username
-                          FROM Customer c
-                          INNER JOIN Users u ON c.UserID = u.UserID
-                          WHERE c.CustomerID = @SearchValue";
+                    query += "c.CustomerID = @SearchValue";
                     break;
+
                 default:
-                    query = @"SELECT c.CustomerID, c.AccountNumber, c.PinCode, c.FirstName, c.LastName, 
-                                 c.Phone, c.DateOfBirth, c.AccountBalance, c.AccountStatus, 
-                                 c.CreatedAt, c.UserID, u.Username
-                          FROM Customer c
-                          INNER JOIN Users u ON c.UserID = u.UserID
-                          WHERE c.FirstName LIKE @SearchValue OR c.LastName LIKE @SearchValue";
+                    query += @"c.FirstName LIKE @SearchValue
+                           OR c.LastName LIKE @SearchValue";
                     break;
             }
-
             using (SqlCommand command = new SqlCommand(query, connection))
             {
-                if (searchBy.ToLower() == "customerid")
+                if (searchCriteria == "customerid")
                 {
-                    command.Parameters.AddWithValue("@SearchValue", Convert.ToInt32(searchValue));
+                    if (!int.TryParse(searchValue, out int customerID))
+                    {
+
+                        command.Parameters.Add("@SearchValue", SqlDbType.Int)
+                                          .Value = customerID;
+                    }
+                    else
+                    {
+                        return dataTable;
+                    }
                 }
                 else
                 {
-                    command.Parameters.AddWithValue("@SearchValue", "%" + searchValue + "%");
+                    command.Parameters.Add("@SearchValue", SqlDbType.VarChar, 50)
+                  .Value = "%" + searchValue + "%";
+                }
+                 connection.Open();
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    dataTable.Load(reader);
                 }
 
-                try
-                {
-                    connection.Open();
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        dt.Load(reader);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    //MessageBox.Show("Error finding customer: " + ex.Message);
-                }
             }
         }
-        return dt;
+        return dataTable;
     }
    
 
     // Additional method: Delete Customer
     public static bool DeleteCustomer(int CustomerID)
     {
-        int rowsAffected = 0;
+        
 
-        SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString);
-
-        string query = "DELETE FROM Customer WHERE CustomerID = @CustomerID";
-
-        SqlCommand command = new SqlCommand(query, connection);
-        command.Parameters.AddWithValue("@CustomerID", CustomerID);
-
-        try
+        using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
         {
-            connection.Open();
-            rowsAffected = command.ExecuteNonQuery();
-        }
-        catch (Exception ex)
-        {
-            return false;
-        }
-        finally
-        {
-            connection.Close();
-        }
+            string query = "DELETE FROM Customer WHERE CustomerID = @CustomerID";
 
-        return (rowsAffected > 0);
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+
+                connection.Open();
+                int rowsAffected = command.ExecuteNonQuery();
+                return (rowsAffected > 0);
+            }
+
+        }
+       
     }
     public static bool DoesCustomerExist(int customerID)
     {
         using (SqlConnection connection = new SqlConnection(clsDataAccessSettings.ConnectionString))
-        using (SqlCommand command = new SqlCommand(
-            "SELECT COUNT(*) FROM Customer WHERE CustomerID = @CustomerID",
-            connection))
         {
-            command.Parameters.AddWithValue("@CustomerID", customerID);
+            string query = "SELECT COUNT(*) FROM Customer WHERE CustomerID = @CustomerID";
 
-            connection.Open();
-            int count = (int)command.ExecuteScalar();
-            return (count > 0);
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@CustomerID", SqlDbType.Int).Value = customerID;
+
+                connection.Open();
+                int count = (int)command.ExecuteScalar();
+                return (count > 0);
+            }
         }
     }
 }

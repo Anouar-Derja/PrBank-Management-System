@@ -30,11 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmTransactionCenter));
             this.neonPanel7 = new BANK_WITH_C_.NeonPanel();
-            this.neonPanel5 = new BANK_WITH_C_.NeonPanel();
-            this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.btnTransactionhistory = new System.Windows.Forms.Button();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
             this.pnlWithdraw = new BANK_WITH_C_.NeonPanel();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label6 = new System.Windows.Forms.Label();
@@ -55,9 +50,8 @@
             this.pictureBox25 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label29 = new System.Windows.Forms.Label();
+            this.btnExit = new System.Windows.Forms.Button();
             this.neonPanel7.SuspendLayout();
-            this.neonPanel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
             this.pnlWithdraw.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.pnlTransfer.SuspendLayout();
@@ -78,7 +72,7 @@
             this.neonPanel7.BorderRadius = 10;
             this.neonPanel7.BorderSize = 2;
             this.neonPanel7.BorderThickness = 2;
-            this.neonPanel7.Controls.Add(this.neonPanel5);
+            this.neonPanel7.Controls.Add(this.btnExit);
             this.neonPanel7.Controls.Add(this.pnlWithdraw);
             this.neonPanel7.Controls.Add(this.pnlTransfer);
             this.neonPanel7.Controls.Add(this.pnlDeposit);
@@ -90,76 +84,8 @@
             this.neonPanel7.Name = "neonPanel7";
             this.neonPanel7.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel7.Padding = new System.Windows.Forms.Padding(4);
-            this.neonPanel7.Size = new System.Drawing.Size(1380, 700);
+            this.neonPanel7.Size = new System.Drawing.Size(1381, 700);
             this.neonPanel7.TabIndex = 22;
-            // 
-            // neonPanel5
-            // 
-            this.neonPanel5.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.neonPanel5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.neonPanel5.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
-            this.neonPanel5.BorderRadius = 10;
-            this.neonPanel5.BorderSize = 2;
-            this.neonPanel5.BorderThickness = 2;
-            this.neonPanel5.Controls.Add(this.pictureBox4);
-            this.neonPanel5.Controls.Add(this.btnTransactionhistory);
-            this.neonPanel5.Controls.Add(this.label11);
-            this.neonPanel5.Controls.Add(this.label10);
-            this.neonPanel5.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.neonPanel5.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
-            this.neonPanel5.GlowSize = 8;
-            this.neonPanel5.Location = new System.Drawing.Point(29, 517);
-            this.neonPanel5.Name = "neonPanel5";
-            this.neonPanel5.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
-            this.neonPanel5.Padding = new System.Windows.Forms.Padding(4);
-            this.neonPanel5.Size = new System.Drawing.Size(1320, 154);
-            this.neonPanel5.TabIndex = 27;
-            // 
-            // pictureBox4
-            // 
-            this.pictureBox4.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox4.Image")));
-            this.pictureBox4.Location = new System.Drawing.Point(41, 41);
-            this.pictureBox4.Name = "pictureBox4";
-            this.pictureBox4.Size = new System.Drawing.Size(85, 80);
-            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox4.TabIndex = 30;
-            this.pictureBox4.TabStop = false;
-            // 
-            // btnTransactionhistory
-            // 
-            this.btnTransactionhistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.btnTransactionhistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTransactionhistory.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTransactionhistory.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnTransactionhistory.Location = new System.Drawing.Point(1022, 55);
-            this.btnTransactionhistory.Name = "btnTransactionhistory";
-            this.btnTransactionhistory.Size = new System.Drawing.Size(231, 55);
-            this.btnTransactionhistory.TabIndex = 29;
-            this.btnTransactionhistory.Text = "View All";
-            this.btnTransactionhistory.UseVisualStyleBackColor = false;
-            this.btnTransactionhistory.Click += new System.EventHandler(this.btnTransactionhistory_Click);
-            // 
-            // label11
-            // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Impact", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(146, 91);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(265, 19);
-            this.label11.TabIndex = 28;
-            this.label11.Text = "Latest banking operations in the system.";
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Impact", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(145, 55);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(190, 26);
-            this.label10.TabIndex = 27;
-            this.label10.Text = "Recent Transactions";
             // 
             // pnlWithdraw
             // 
@@ -178,11 +104,11 @@
             this.pnlWithdraw.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.pnlWithdraw.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.pnlWithdraw.GlowSize = 8;
-            this.pnlWithdraw.Location = new System.Drawing.Point(488, 183);
+            this.pnlWithdraw.Location = new System.Drawing.Point(505, 295);
             this.pnlWithdraw.Name = "pnlWithdraw";
             this.pnlWithdraw.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.pnlWithdraw.Padding = new System.Windows.Forms.Padding(4);
-            this.pnlWithdraw.Size = new System.Drawing.Size(390, 313);
+            this.pnlWithdraw.Size = new System.Drawing.Size(391, 313);
             this.pnlWithdraw.TabIndex = 25;
             // 
             // pictureBox2
@@ -246,17 +172,17 @@
             this.pnlTransfer.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.pnlTransfer.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.pnlTransfer.GlowSize = 8;
-            this.pnlTransfer.Location = new System.Drawing.Point(959, 183);
+            this.pnlTransfer.Location = new System.Drawing.Point(948, 295);
             this.pnlTransfer.Name = "pnlTransfer";
             this.pnlTransfer.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.pnlTransfer.Padding = new System.Windows.Forms.Padding(4);
-            this.pnlTransfer.Size = new System.Drawing.Size(390, 313);
+            this.pnlTransfer.Size = new System.Drawing.Size(391, 313);
             this.pnlTransfer.TabIndex = 26;
             // 
             // pictureBox3
             // 
             this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
-            this.pictureBox3.Location = new System.Drawing.Point(127, 25);
+            this.pictureBox3.Location = new System.Drawing.Point(124, 25);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(132, 127);
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -289,7 +215,7 @@
             this.btnTransfer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTransfer.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTransfer.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnTransfer.Location = new System.Drawing.Point(92, 238);
+            this.btnTransfer.Location = new System.Drawing.Point(85, 238);
             this.btnTransfer.Name = "btnTransfer";
             this.btnTransfer.Size = new System.Drawing.Size(231, 43);
             this.btnTransfer.TabIndex = 18;
@@ -314,11 +240,11 @@
             this.pnlDeposit.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.pnlDeposit.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.pnlDeposit.GlowSize = 8;
-            this.pnlDeposit.Location = new System.Drawing.Point(29, 183);
+            this.pnlDeposit.Location = new System.Drawing.Point(59, 295);
             this.pnlDeposit.Name = "pnlDeposit";
             this.pnlDeposit.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.pnlDeposit.Padding = new System.Windows.Forms.Padding(4);
-            this.pnlDeposit.Size = new System.Drawing.Size(390, 313);
+            this.pnlDeposit.Size = new System.Drawing.Size(391, 313);
             this.pnlDeposit.TabIndex = 24;
             // 
             // pictureBox1
@@ -382,11 +308,11 @@
             this.neonPanel1.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.neonPanel1.GlowColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(120)))), ((int)(((byte)(255)))));
             this.neonPanel1.GlowSize = 8;
-            this.neonPanel1.Location = new System.Drawing.Point(29, 27);
+            this.neonPanel1.Location = new System.Drawing.Point(50, 90);
             this.neonPanel1.Name = "neonPanel1";
             this.neonPanel1.NeonColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(150)))), ((int)(((byte)(255)))));
             this.neonPanel1.Padding = new System.Windows.Forms.Padding(4);
-            this.neonPanel1.Size = new System.Drawing.Size(1320, 144);
+            this.neonPanel1.Size = new System.Drawing.Size(1289, 144);
             this.neonPanel1.TabIndex = 23;
             // 
             // label2
@@ -430,18 +356,32 @@
             this.label29.TabIndex = 24;
             this.label29.Text = "Transaction";
             // 
+            // btnExit
+            // 
+            this.btnExit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExit.Font = new System.Drawing.Font("Impact", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExit.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.btnExit.Location = new System.Drawing.Point(1226, 27);
+            this.btnExit.Name = "btnExit";
+            this.btnExit.Size = new System.Drawing.Size(113, 48);
+            this.btnExit.TabIndex = 27;
+            this.btnExit.Text = "Exit";
+            this.btnExit.UseVisualStyleBackColor = false;
+            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
+            // 
             // frmTransactionCenter
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1379, 699);
             this.Controls.Add(this.neonPanel7);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmTransactionCenter";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmTransactionCenter";
+            this.Load += new System.EventHandler(this.frmTransactionCenter_Load);
             this.neonPanel7.ResumeLayout(false);
-            this.neonPanel5.ResumeLayout(false);
-            this.neonPanel5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
             this.pnlWithdraw.ResumeLayout(false);
             this.pnlWithdraw.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
@@ -470,9 +410,6 @@
         private System.Windows.Forms.Button btnTransfer;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label29;
-        private NeonPanel neonPanel5;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label8;
@@ -480,11 +417,10 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Button btnTransactionhistory;
         private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.PictureBox pictureBox4;
         private System.Windows.Forms.PictureBox pictureBox25;
+        private System.Windows.Forms.Button btnExit;
     }
 }
