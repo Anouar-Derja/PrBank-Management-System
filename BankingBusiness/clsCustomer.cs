@@ -48,16 +48,20 @@ namespace BankingBusiness
             this.UserID = UserID;
         }
 
-        // Empty constructor
         
-
-        // CORRECTED METHOD - This should call the data access layer, not itself
         public static DataTable GetAllCustomers()
         {
-            // Call the data access layer method, not itself (this was causing recursion)
             return clsCustomerData.GetAllCustomers();
         }
-       
-      
+        public static DataTable FindCustomer(string searchValue, string searchBy)
+        {
+            return clsCustomerData.FindCustomer(searchValue, searchBy);
+        }
+        public static bool DeleteCustomer(int  CustomerID)
+        {
+            return clsCustomerData.DeleteCustomer(CustomerID);
+        }
+
+
     }
 }

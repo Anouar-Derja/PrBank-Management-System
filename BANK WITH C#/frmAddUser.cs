@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BankingBusiness;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,7 @@ namespace BANK_WITH_C_
         public frmAddUser()
         {
             InitializeComponent();
+            ApplyAddUserDesign();
         }
 
         private void frmAddUser_Load(object sender, EventArgs e)
@@ -54,8 +56,11 @@ namespace BANK_WITH_C_
 
         private bool ValidateUserInput()
         {
+            string username = txtUsername.Text.Trim();
+            string password = txtPassword.Text;
+
             // Check required fields
-            if (string.IsNullOrEmpty(txtUsername.Text))
+            if (string.IsNullOrWhiteSpace(username))
             {
                 MessageBox.Show("Please enter Username", "Validation Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -63,7 +68,7 @@ namespace BANK_WITH_C_
                 return false;
             }
 
-            if (string.IsNullOrEmpty(txtPassword.Text))
+            if (string.IsNullOrWhiteSpace(password))
             {
                 MessageBox.Show("Please enter Password", "Validation Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -72,7 +77,7 @@ namespace BANK_WITH_C_
             }
 
             // Validate username length
-            if (txtUsername.Text.Length < 3)
+            if (username.Length <3 || username.Length>20)
             {
                 MessageBox.Show("Username must be at least 3 characters long", "Validation Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -81,7 +86,7 @@ namespace BANK_WITH_C_
             }
 
             // Validate password length
-            if (txtPassword.Text.Length < 4)
+            if (password.Length < 8 || password.Length > 50)
             {
                 MessageBox.Show("Password must be at least 4 characters long", "Validation Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -90,7 +95,7 @@ namespace BANK_WITH_C_
             }
 
             // Check if username already exists (for new users)
-            if (clsUserData.IsUsernameExists(txtUsername.Text))
+            if (clsUser.IsUsernameExists(txtUsername.Text))
             {
                 MessageBox.Show("Username already exists. Please choose a different username.",
                                "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -100,7 +105,7 @@ namespace BANK_WITH_C_
 
             // Validate that at least one permission is selected
             if (!chkAddClient.Checked && !chkManageUser.Checked && !chkShowClient.Checked &&
-                !chkUpdateClient.Checked && !chktransaction.Checked && !chkFindDeleteClient.Checked)
+                !chkUpdateClient.Checked && !chkTransaction.Checked && !chkFindDeleteClient.Checked)
             {
                 MessageBox.Show("Please select at least one permission for the user",
                                "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -124,7 +129,7 @@ namespace BANK_WITH_C_
                 chkManageUser.Checked,
                 chkShowClient.Checked,
                 chkUpdateClient.Checked,
-                chktransaction.Checked,
+                chkTransaction.Checked,
                 chkFindDeleteClient.Checked
             );
 
@@ -142,7 +147,137 @@ namespace BANK_WITH_C_
             this.Close();
 
         }
-       
+
+        private void txtUsername_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+        private readonly Color bgColor = Color.FromArgb(5, 15, 32);
+        private readonly Color fieldColor = Color.FromArgb(3, 20, 40);
+        private readonly Color neonBlue = Color.FromArgb(0, 100, 255);
+        private readonly Color neonCyan = Color.FromArgb(0, 220, 255);
+        private readonly Color whiteText = Color.FromArgb(235, 245, 255);
+        private readonly Color dangerRed = Color.FromArgb(255, 45, 85);
+
+        private void ApplyAddUserDesign()
+        {
+            BackColor = bgColor;
+            ForeColor = whiteText;
+            Font = new Font("Segoe UI", 10F);
+            DoubleBuffered = true;
+            StartPosition = FormStartPosition.CenterScreen;
+
+            // Textboxes
+            StyleTextBox(txtUsername);
+            StyleTextBox(txtPassword);
+
+            // Permission checkboxes
+            StyleCheckBox(chkAddClient);
+            StyleCheckBox(chkManageUser);
+            StyleCheckBox(chkShowClient);
+            StyleCheckBox(chkUpdateClient);
+            StyleCheckBox(chkTransaction);
+            StyleCheckBox(chkFindDeleteClient);
+
+            // Buttons
+            StylePrimaryButton(btnCreateUser);
+            StyleSecondaryButton(btnClear);
+            StyleDangerButton(btnCancel);
+            
+        }
+        private void StyleTextBox(TextBox txt)
+        {
+            if (txt == null) return;
+
+            txt.BackColor = fieldColor;
+            txt.ForeColor = whiteText;
+            txt.BorderStyle = BorderStyle.FixedSingle;
+            txt.Font = new Font("Segoe UI", 12F);
+            txt.Height = 40;
+            txtPassword.UseSystemPasswordChar = true;
+
+            txt.Enter += (s, e) =>
+            {
+                txt.BackColor = Color.FromArgb(8, 35, 65);
+            };
+
+            txt.Leave += (s, e) =>
+            {
+                txt.BackColor = fieldColor;
+            };
+        }
+        private void StyleCheckBox(CheckBox chk)
+        {
+            if (chk == null) return;
+
+            chk.AutoSize = false;
+        
+            chk.FlatStyle = FlatStyle.Flat;
+            chk.FlatAppearance.BorderSize = 1;
+            chk.FlatAppearance.BorderColor = neonCyan;
+            chk.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(8, 40, 75);
+            chk.Cursor = Cursors.Hand;
+            chk.Padding = new Padding(8, 0, 4, 0);
+            
+        }
+        private void StylePrimaryButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 2;
+            btn.FlatAppearance.BorderColor = neonCyan;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 75, 190);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(0, 45, 120);
+
+            btn.BackColor = Color.FromArgb(0, 55, 175);
+            btn.ForeColor = Color.White;
+            
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        private void StyleSecondaryButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 2;
+            btn.FlatAppearance.BorderColor = neonCyan;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 55, 90);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(0, 35, 65);
+
+            btn.BackColor = fieldColor;
+            btn.ForeColor = neonCyan;
+           
+            
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        private void StyleDangerButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 2;
+            btn.FlatAppearance.BorderColor = dangerRed;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(100, 10, 35);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(65, 5, 20);
+
+            btn.BackColor = Color.FromArgb(40, 5, 22);
+            btn.ForeColor = Color.White;
+           
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
 
     }
 

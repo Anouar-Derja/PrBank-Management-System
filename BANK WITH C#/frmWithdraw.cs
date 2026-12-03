@@ -19,6 +19,9 @@ namespace BANK_WITH_C_
         public frmWithdraw()
         {
             InitializeComponent();
+           
+            ApplyInputDesign();
+            ApplyButtonDesign();
         }
 
         public frmWithdraw(string accountNumber) : this()
@@ -28,7 +31,7 @@ namespace BANK_WITH_C_
 
         private void frmWithdraw_Load(object sender, EventArgs e)
         {
-            lblStatus.Text = "Enter account number and click Search";
+            
 
             if (!string.IsNullOrEmpty(_accountNumber))
             {
@@ -59,7 +62,7 @@ namespace BANK_WITH_C_
                     _currentBalance = Convert.ToDecimal(account["AccountBalance"]);
                     txtCurrentBalance.Text = _currentBalance.ToString("C2");
 
-                    lblStatus.Text = "Account found. Enter withdrawal amount";
+                   
                     btnWithdraw.Enabled = true;
                 }
                 else
@@ -151,7 +154,7 @@ namespace BANK_WITH_C_
                     txtAmount.Text = "";
                     txtDescription.Text = "";
 
-                    lblStatus.Text = "Withdrawal successful. Ready for next transaction";
+                   
                 }
                 else
                 {
@@ -210,23 +213,7 @@ namespace BANK_WITH_C_
 
             btnWithdraw.Enabled = amountValid && sufficientFunds && accountValid;
 
-            // Update status message
-            if (amountValid && amount > _currentBalance)
-            {
-                lblStatus.Text = "Insufficient funds for this withdrawal";
-            }
-            else if (amountValid && accountValid)
-            {
-                lblStatus.Text = "Amount valid. Click Withdraw to proceed";
-            }
-            else if (!amountValid && !string.IsNullOrEmpty(txtAmount.Text))
-            {
-                lblStatus.Text = "Please enter a valid amount";
-            }
-            else
-            {
-                lblStatus.Text = "Enter withdrawal amount";
-            }
+            
         }
 
         private void txtAccountNumber_KeyPress(object sender, KeyPressEventArgs e)
@@ -242,5 +229,105 @@ namespace BANK_WITH_C_
                 e.Handled = true;
             }
         }
+        private readonly Color DarkBackground =
+        Color.FromArgb(4, 18, 38);
+
+        private readonly Color InputBackground =
+            Color.FromArgb(3, 22, 43);
+
+        private readonly Color Cyan =
+            Color.FromArgb(0, 195, 255);
+
+        private readonly Color WhiteText =
+            Color.FromArgb(235, 245, 255);
+
+        private readonly Color MutedText =
+            Color.FromArgb(145, 175, 210);
+
+       
+
+        // TEXTBOX DESIGN
+        private void ApplyInputDesign()
+        {
+            StyleTextBox(txtAccountNumber);
+            StyleTextBox(txtClientName);
+            StyleTextBox(txtCurrentBalance);
+            StyleTextBox(txtAmount);
+            StyleTextBox(txtDescription);
+            StyleTextBox(txtWithdrawalNumber);
+
+            // Read-only information fields
+            txtClientName.ReadOnly = true;
+            txtCurrentBalance.ReadOnly = true;
+
+            txtClientName.ForeColor = MutedText;
+            txtCurrentBalance.ForeColor = MutedText;
+        }
+
+        private void StyleTextBox(TextBox txt)
+        {
+            txt.BackColor = InputBackground;
+            txt.ForeColor = WhiteText;
+
+            txt.BorderStyle = BorderStyle.FixedSingle;
+            txt.Font = new Font("Segoe UI", 10F);
+
+            txt.Margin = new Padding(0);
+        }
+
+        // BUTTON DESIGN
+        private void ApplyButtonDesign()
+        {
+            StyleNeonButton(btnSearch);
+            StyleNeonButton(btnWithdraw);
+            StyleCancelButton(btnCancel);
+        }
+
+        private void StyleNeonButton(Button btn)
+        {
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = Cyan;
+
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 75, 165);
+
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(0, 45, 110);
+
+            btn.BackColor = Color.FromArgb(0, 75, 190);
+            btn.ForeColor = Color.White;
+
+            btn.Font = new Font(
+                "Segoe UI", 10F, FontStyle.Bold);
+
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        private void StyleCancelButton(Button btn)
+        {
+            Color red = Color.FromArgb(255, 55, 85);
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = red;
+
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(100, 15, 40);
+
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(65, 8, 25);
+
+            btn.BackColor = Color.FromArgb(45, 10, 28);
+            btn.ForeColor = Color.White;
+
+            btn.Font = new Font(
+                "Segoe UI", 10F, FontStyle.Bold);
+
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+
     }
 }

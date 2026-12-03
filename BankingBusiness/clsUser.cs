@@ -51,12 +51,62 @@ namespace BankingBusiness
         {
             return clsUserData.GetAllUsers();
         }
+        public static DataTable IsUsernameExists(string username)
+        {
+           return clsUserData.IsUsernameExists(username)
+        }
+        private static clsUser FromDataRow(DataRow row)
+        {
+            return new clsUser
+            {
+                UserID = Convert.ToInt32(row["UserID"]),
+                Username = Convert.ToString(row["Username"]),
+                Password = Convert.ToString(row["Password"]),
+                CreatedAt = Convert.ToDateTime(row["CreatedAt"]),
+                IsActive = Convert.ToBoolean(row["IsActive"]),
+
+                CanAddClient = row["CanAddClient"] != DBNull.Value
+                    && Convert.ToBoolean(row["CanAddClient"]),
+
+                CanManageUser = row["CanManageUser"] != DBNull.Value
+                    && Convert.ToBoolean(row["CanManageUser"]),
+
+                CanShowClient = row["CanShowClient"] != DBNull.Value
+                    && Convert.ToBoolean(row["CanShowClient"]),
+
+                CanUpdateClient = row["CanUpdateClient"] != DBNull.Value
+                    && Convert.ToBoolean(row["CanUpdateClient"]),
+
+                CanTransaction = row["CanTransaction"] != DBNull.Value
+                    && Convert.ToBoolean(row["CanTransaction"]),
+
+                CanFindDeleteClient = row["CanFindDeleteClient"] != DBNull.Value
+                    && Convert.ToBoolean(row["CanFindDeleteClient"])
+            };
+        }
 
         public static clsUser Authenticate(string username, string password)
         {
-            return clsUserData.AuthenticateUser(username, password);
+            DataTable result = clsUserData.AuthenticateUser(username, password);
+
+            if (result.Rows.Count == 0)
+                return null;
+
+            return FromDataRow(result.Rows[0]);
         }
 
-     
+        public static clsUser GetUserByID(int userID)
+        {
+            DataTable result = clsUserData.GetUserByID(userID);
+
+            if (result.Rows.Count == 0)
+                return null;
+
+            return FromDataRow(result.Rows[0]);
+        }
+
+
+
+
     }
 }

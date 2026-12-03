@@ -29,7 +29,8 @@ namespace BANK_WITH_C_
             public frmTransfer()
             {
                 InitializeComponent();
-            }
+            ApplyTransferDesign();
+        }
 
             private void LoadTransactionData(int transactionID)
             {
@@ -75,7 +76,7 @@ namespace BANK_WITH_C_
                         SetMyAccountInfoFromDatabase(fromAccount);
                     }
 
-                    txtAmount.Text = amount.ToString("F2");
+                txtTransferAmount.Text = amount.ToString("F2");
                     txtDescription.Text = description;
                     txtSearchAccount.Text = toAccount;
 
@@ -110,7 +111,7 @@ namespace BANK_WITH_C_
 
             private bool ValidateTransfer()
             {
-                if (string.IsNullOrEmpty(txtClientAccount.Text) || txtClientAccount.Text == "N/A")
+                if (string.IsNullOrEmpty(txtAccountClient.Text) || txtAccountClient.Text == "N/A")
                 {
                     MessageBox.Show("Please search and select a valid account to transfer TO", "Validation",
                                   MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -119,11 +120,11 @@ namespace BANK_WITH_C_
                 }
 
                 // Validate amount
-                if (!decimal.TryParse(txtAmount.Text, out decimal amount) || amount <= 0)
+                if (!decimal.TryParse(txtTransferAmount.Text, out decimal amount) || amount <= 0)
                 {
                     MessageBox.Show("Please enter a valid amount greater than zero", "Validation",
                                   MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtAmount.Focus();
+                txtTransferAmount.Focus();
                     return false;
                 }
 
@@ -140,12 +141,12 @@ namespace BANK_WITH_C_
                 {
                     MessageBox.Show($"Insufficient balance. Your balance: {myBalance:C2}, Transfer amount: {amount:C2}", "Validation",
                                   MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    txtAmount.Focus();
+                txtTransferAmount.Focus();
                     return false;
                 }
 
                 // Prevent transferring to own account
-                if (txtMyAccount.Text == txtClientAccount.Text)
+                if (txtMyAccount.Text == txtAccountClient.Text)
                 {
                     MessageBox.Show("Cannot transfer to your own account", "Validation",
                                   MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -160,7 +161,7 @@ namespace BANK_WITH_C_
                     return false;
                 }
 
-                if (!AccountExists(txtClientAccount.Text))
+                if (!AccountExists(txtAccountClient.Text))
                 {
                     MessageBox.Show("The recipient account does not exist in the database!", "Validation Error",
                                   MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -197,17 +198,17 @@ namespace BANK_WITH_C_
 
             private void ClearClientInfo()
             {
-                txtClientAccount.Text = "N/A";
-                txtClientBalance.Text = "$0.00";
+                txtAccountClient.Text = "N/A";
+            txtBalance.Text = "$0.00";
                 txtClientName.Text = "Not found";
             }
 
             private void UpdateTransferButtonState()
             {
-                btnTransfer.Enabled = !string.IsNullOrEmpty(txtClientAccount.Text) &&
-                         txtClientAccount.Text != "N/A" &&
-                         !string.IsNullOrEmpty(txtAmount.Text) &&
-                         decimal.TryParse(txtAmount.Text, out decimal amount) &&
+                btnTransfer.Enabled = !string.IsNullOrEmpty(txtAccountClient.Text) &&
+                         txtAccountClient.Text != "N/A" &&
+                         !string.IsNullOrEmpty(txtTransferAmount.Text) &&
+                         decimal.TryParse(txtTransferAmount.Text, out decimal amount) &&
                          amount > 0;
             }
 
@@ -236,9 +237,9 @@ namespace BANK_WITH_C_
 
                 try
                 {
-                    decimal amount = decimal.Parse(txtAmount.Text);
+                    decimal amount = decimal.Parse(txtTransferAmount.Text);
                     string description = txtDescription.Text.Trim();
-                    string toAccount = txtClientAccount.Text;
+                    string toAccount = txtAccountClient.Text;
                     string fromAccount = txtMyAccount.Text;
 
                     // Get the current user ID
@@ -344,8 +345,8 @@ namespace BANK_WITH_C_
                     if (accountData.Rows.Count > 0)
                     {
                         DataRow account = accountData.Rows[0];
-                        txtClientAccount.Text = account["AccountNumber"].ToString();
-                        txtClientBalance.Text = Convert.ToDecimal(account["AccountBalance"]).ToString("C2");
+                    txtAccountClient.Text = account["AccountNumber"].ToString();
+                    txtAccountClient.Text = Convert.ToDecimal(account["AccountBalance"]).ToString("C2");
                         txtClientName.Text = $"{account["FirstName"]} {account["LastName"]}";
 
                         lblStatus.Text = "Account found. Enter amount and click Transfer";
@@ -377,7 +378,7 @@ namespace BANK_WITH_C_
                 // Only pre-fill if values are provided
                 if (amount > 0)
                 {
-                    txtAmount.Text = amount.ToString("F2");
+                txtTransferAmount.Text = amount.ToString("F2");
                 }
 
                 if (!string.IsNullOrEmpty(description))
@@ -392,8 +393,159 @@ namespace BANK_WITH_C_
 
                 lblStatus.Text = "Transaction data loaded. Search for the account you want to transfer TO.";
             }
+
+
+        private readonly Color bgColor = Color.FromArgb(5, 15, 32);
+        private readonly Color fieldColor = Color.FromArgb(3, 20, 40);
+        private readonly Color neonBlue = Color.FromArgb(0, 100, 255);
+        private readonly Color neonCyan = Color.FromArgb(0, 220, 255);
+        private readonly Color whiteText = Color.FromArgb(235, 245, 255);
+        private readonly Color mutedText = Color.FromArgb(135, 175, 210);
+        private readonly Color dangerRed = Color.FromArgb(255, 45, 85);
+
+        private void ApplyTransferDesign()
+        {
+            BackColor = bgColor;
+            ForeColor = whiteText;
+            Font = new Font("Segoe UI", 10F);
+            DoubleBuffered = true;
+            StartPosition = FormStartPosition.CenterScreen;
+
+            // Search account
+            StyleTextBox(txtSearchAccount);
+
+            // From Account
+            StyleTextBox(txtMyName);
+            StyleTextBox(txtMyAccount);
+            StyleTextBox(txtMyBalance);
+            StyleTextBox(txtDescription);
+
+            // To Account
+            StyleTextBox(txtAccountClient);
+            StyleTextBox(txtClientName);
+            StyleTextBox(txtBalance);
+
+            // Transfer amount
+            StyleTextBox(txtTransferAmount);
+
+            // Read-only information fields
+            txtMyName.ReadOnly = true;
+            txtMyAccount.ReadOnly = true;
+            txtMyBalance.ReadOnly = true;
+            txtAccountClient.ReadOnly = true;
+            txtClientName.ReadOnly = true;
+            txtBalance.ReadOnly = true;
+
+            StylePrimaryButton(btnSearch);
+            StyleTransferButton(btnTransfer);
+            StyleDangerButton(btnCancel);
+        }
+
+        private void StyleTextBox(TextBox txt)
+        {
+            if (txt == null) return;
+
+            txt.BackColor = fieldColor;
+            txt.ForeColor = whiteText;
+            txt.BorderStyle = BorderStyle.FixedSingle;
+            txt.Font = new Font("Segoe UI", 11F);
+            txt.Height = 38;
+            txt.UseSystemPasswordChar = false;
+            txt.Margin = new Padding(3, 6, 3, 6);
+
+            txt.Enter += (s, e) =>
+            {
+                if (!txt.ReadOnly)
+                    txt.BackColor = Color.FromArgb(8, 35, 65);
+            };
+
+            txt.Leave += (s, e) =>
+            {
+                txt.BackColor = txt.ReadOnly
+                    ? Color.FromArgb(12, 35, 60)
+                    : fieldColor;
+            };
+
+            if (txt.ReadOnly)
+                txt.BackColor = Color.FromArgb(12, 35, 60);
+        }
+
+        private void StylePrimaryButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 2;
+            btn.FlatAppearance.BorderColor = neonCyan;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 75, 190);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(0, 40, 120);
+
+            btn.BackColor = Color.FromArgb(0, 55, 175);
+            btn.ForeColor = Color.White;
+            btn.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+            btn.Height = 46;
+
+            btn.MouseEnter += (s, e) =>
+                btn.FlatAppearance.BorderColor = Color.White;
+
+            btn.MouseLeave += (s, e) =>
+                btn.FlatAppearance.BorderColor = neonCyan;
+        }
+
+        private void StyleTransferButton(Button btn)
+        {
+            if (btn == null) return;
+
+            StylePrimaryButton(btn);
+
+            btn.BackColor = Color.FromArgb(0, 65, 190);
+            btn.ForeColor = Color.White;
+            btn.FlatAppearance.BorderColor = neonCyan;
+            btn.Height = 52;
+            btn.Width = 235;
+            btn.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 100, 230);
+        }
+
+        private void StyleDangerButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 2;
+            btn.FlatAppearance.BorderColor = dangerRed;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(100, 10, 35);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(65, 5, 20);
+
+            btn.BackColor = Color.FromArgb(40, 5, 22);
+            btn.ForeColor = Color.White;
+            btn.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+            btn.Height = 52;
+            btn.Width = 210;
+
+            btn.MouseEnter += (s, e) =>
+                btn.FlatAppearance.BorderColor = Color.FromArgb(255, 120, 140);
+
+            btn.MouseLeave += (s, e) =>
+                btn.FlatAppearance.BorderColor = dangerRed;
+        }
+
+        private void label10_Click(object sender, EventArgs e)
+        {
+
         }
     }
+}
 
 
 

@@ -16,6 +16,25 @@ namespace BANK_WITH_C_
         public frmUpdateClients()
         {
             InitializeComponent();
+            // TextBoxes
+            StyleTextBox(txteFirstName);
+            StyleTextBox(txteLastName);
+            StyleTextBox(txtAccountNumber);
+            StyleTextBox(txtPincode);
+            StyleTextBox(txtAccountsalary);
+            StyleTextBox(txtePhone);
+            StyleTextBox(txtSearchAccountNumber);
+
+            // ComboBox
+            StyleComboBox(cmbCustomer);
+
+            // DateTimePicker
+            StyleDateTimePicker(dtpDateOfBirth);
+
+            // Buttons
+            StylePrimaryButton(btnFind);
+            StylePrimaryButton(btnUpdate);
+            StyleDangerButton(btnClear);
         }
 
 
@@ -44,10 +63,10 @@ namespace BANK_WITH_C_
                 // Handle date of birth
                 if (customerRow["DateOfBirth"] != DBNull.Value)
                 {
-                    dtpeDateOfBirth.Value = Convert.ToDateTime(customerRow["DateOfBirth"]);
+                    dtpDateOfBirth.Value = Convert.ToDateTime(customerRow["DateOfBirth"]);
                 }
 
-                lblStatus.Text = $"Editing: {txteFirstName.Text} {txteLastName.Text}";
+               
             }
             catch (Exception ex)
             {
@@ -100,7 +119,7 @@ namespace BANK_WITH_C_
             txtPincode.Clear();
             txtePhone.Clear();
             txtAccountsalary.Text = "0.00";
-            dtpeDateOfBirth.Value = DateTime.Now.AddYears(-18);
+            dtpDateOfBirth.Value = DateTime.Now.AddYears(-18);
             _customerID = -1;
         }
 
@@ -144,7 +163,7 @@ namespace BANK_WITH_C_
             // Allow Enter key to trigger Find button
             if (e.KeyChar == (char)Keys.Enter)
             {
-                btnfind.PerformClick();
+                btnFind.PerformClick();
                 e.Handled = true;
             }
         }
@@ -152,8 +171,8 @@ namespace BANK_WITH_C_
         private void cmbSearchType_SelectedIndexChanged(object sender, EventArgs e)
         {
             // Clear search value when search type changes
-            txtCustomer.Clear();
-            txtCustomer.Focus();
+            txtSearchAccountNumber.Clear();
+            txtSearchAccountNumber.Focus();
         }
 
         private void btnUpdate_Click_1(object sender, EventArgs e)
@@ -178,7 +197,7 @@ namespace BANK_WITH_C_
                     FirstName: txteFirstName.Text,
                     LastName: txteLastName.Text,
                     Phone: txtePhone.Text,
-                    DateOfBirth: dtpeDateOfBirth.Value,
+                    DateOfBirth: dtpDateOfBirth.Value,
                     AccountStatus: "Active"
                 );
 
@@ -192,7 +211,7 @@ namespace BANK_WITH_C_
                                   MessageBoxButtons.OK, MessageBoxIcon.Information);
                     ClearCustomerFields();
                     btnUpdate.Enabled = false;
-                    lblStatus.Text = "Client updated successfully. Find another client.";
+         
                 }
                 else
                 {
@@ -212,7 +231,7 @@ namespace BANK_WITH_C_
             try
             {
 
-                dtpeDateOfBirth.Value = DateTime.Now.AddYears(-18);
+                dtpDateOfBirth.Value = DateTime.Now.AddYears(-18);
 
                 // Initialize combo box
                 cmbCustomer.Items.Add("Account Number");
@@ -220,9 +239,8 @@ namespace BANK_WITH_C_
                 cmbCustomer.Items.Add("Last Name");
                 cmbCustomer.SelectedIndex = 0;
 
-                btnfind.Enabled = true;
+                btnFind.Enabled = true;
                 btnUpdate.Enabled = false;
-                lblStatus.Text = "Enter search criteria and click Find";
             }
             catch (Exception ex)
             {
@@ -242,7 +260,7 @@ namespace BANK_WITH_C_
         {
             try
             {
-                string searchValue = txtCustomer.Text.Trim();
+                string searchValue = txtSearchAccountNumber.Text.Trim();
                 string searchType = cmbCustomer.SelectedItem.ToString();
 
                 if (string.IsNullOrEmpty(searchValue))
@@ -261,16 +279,7 @@ namespace BANK_WITH_C_
                     DisplayCustomer(customerData.Rows[0]);
                     btnUpdate.Enabled = true;
 
-                    if (customerData.Rows.Count > 1)
-                    {
-                        lblStatus.Text = $"Multiple customers found. Displaying first result: {txteFirstName.Text} {txteLastName.Text}";
-                        MessageBox.Show($"Multiple customers found with this {searchType.ToLower()}. Displaying the first result.",
-                                      "Multiple Results", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    }
-                    else
-                    {
-                        lblStatus.Text = "Customer found. Make changes and click Update.";
-                    }
+                  
                 }
                 else
                 {
@@ -297,6 +306,90 @@ namespace BANK_WITH_C_
         {
             ClearCustomerFields();
 
+        }
+        // ===== NEON BLUE THEME =====
+        private readonly Color fieldColor = Color.FromArgb(5, 22, 43);
+        private readonly Color neonBlue = Color.FromArgb(0, 195, 255);
+        private readonly Color brightBlue = Color.FromArgb(0, 100, 255);
+        private readonly Color whiteText = Color.FromArgb(235, 245, 255);
+        private readonly Color mutedText = Color.FromArgb(145, 175, 210);
+        private readonly Color dangerRed = Color.FromArgb(255, 45, 85);
+
+        // ===== TEXTBOX DESIGN =====
+        private void StyleTextBox(TextBox txt)
+        {
+            if (txt == null) return;
+
+            txt.BackColor = fieldColor;
+            txt.ForeColor = whiteText;
+            txt.BorderStyle = BorderStyle.FixedSingle;
+            txt.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            txt.Height = 34;
+        }
+
+        // ===== COMBOBOX DESIGN =====
+        private void StyleComboBox(ComboBox cmb)
+        {
+            if (cmb == null) return;
+
+            cmb.BackColor = fieldColor;
+            cmb.ForeColor = whiteText;
+            cmb.FlatStyle = FlatStyle.Flat;
+            cmb.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            cmb.DropDownStyle = ComboBoxStyle.DropDownList;
+        }
+
+        // ===== DATETIME PICKER DESIGN =====
+        private void StyleDateTimePicker(DateTimePicker dtp)
+        {
+            if (dtp == null) return;
+
+            dtp.Format = DateTimePickerFormat.Custom;
+            dtp.CustomFormat = "dd MMMM yyyy";
+            dtp.Font = new Font("Segoe UI", 10F, FontStyle.Regular);
+            dtp.CalendarForeColor = whiteText;
+            dtp.CalendarMonthBackground = fieldColor;
+            dtp.CalendarTitleBackColor = brightBlue;
+            dtp.CalendarTitleForeColor = Color.White;
+            dtp.CalendarTrailingForeColor = mutedText;
+        }
+
+        // ===== PRIMARY BUTTON: UPDATE / FIND =====
+        private void StylePrimaryButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = neonBlue;
+            btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(0, 75, 170);
+            btn.FlatAppearance.MouseDownBackColor = Color.FromArgb(0, 45, 110);
+
+            btn.BackColor = Color.FromArgb(0, 55, 150);
+            btn.ForeColor = Color.White;
+            btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        // ===== DANGER BUTTON: CLEAR / CANCEL =====
+        private void StyleDangerButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = dangerRed;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(100, 15, 40);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(65, 5, 25);
+
+            btn.BackColor = Color.FromArgb(45, 8, 27);
+            btn.ForeColor = Color.White;
+            btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
         }
     }
 

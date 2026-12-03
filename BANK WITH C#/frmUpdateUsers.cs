@@ -21,7 +21,9 @@ namespace BANK_WITH_C_
         {
             InitializeComponent();
             _userID = userID;
-           
+            ApplyAddUserDesign();
+
+
         }
 
         private void frmUpdateUsers_Load(object sender, EventArgs e)
@@ -31,7 +33,7 @@ namespace BANK_WITH_C_
         }
         private void LoadUserData(int userID)
         {
-            clsUser user = clsUserData.GetUserByID(userID);
+            clsUser user = clsUser.GetUserByID(userID);
             if (user != null)
             {
                 txtUsername.Text = user.Username;
@@ -173,7 +175,7 @@ namespace BANK_WITH_C_
                 chkUpdateClient.Checked = false;
                 chkTransaction.Checked = false;
                 chkFindDeleteClient.Checked = false;
-                lblCurrentUser.Text = "No user selected";
+                
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -208,9 +210,137 @@ namespace BANK_WITH_C_
                 this.Close();
             }
         }
+        private readonly Color bgColor = Color.FromArgb(5, 15, 32);
+        private readonly Color fieldColor = Color.FromArgb(3, 20, 40);
+        private readonly Color neonBlue = Color.FromArgb(0, 100, 255);
+        private readonly Color neonCyan = Color.FromArgb(0, 220, 255);
+        private readonly Color whiteText = Color.FromArgb(235, 245, 255);
+        private readonly Color dangerRed = Color.FromArgb(255, 45, 85);
 
-      
-        
+        private void ApplyAddUserDesign()
+        {
+            BackColor = bgColor;
+            ForeColor = whiteText;
+            Font = new Font("Segoe UI", 10F);
+            DoubleBuffered = true;
+            StartPosition = FormStartPosition.CenterScreen;
+
+            // Textboxes
+            StyleTextBox(txtUsername);
+            StyleTextBox(txtPassword);
+
+            // Permission checkboxes
+            StyleCheckBox(chkAddClient);
+            StyleCheckBox(chkManageUser);
+            StyleCheckBox(chkShowClient);
+            StyleCheckBox(chkUpdateClient);
+            StyleCheckBox(chkTransaction);
+            StyleCheckBox(chkFindDeleteClient);
+
+            // Buttons
+            StylePrimaryButton(btnSaveChanges);
+            StyleSecondaryButton(btnClear);
+            StyleDangerButton(btnCancel);
+
+        }
+        private void StyleTextBox(TextBox txt)
+        {
+            if (txt == null) return;
+
+            txt.BackColor = fieldColor;
+            txt.ForeColor = whiteText;
+            txt.BorderStyle = BorderStyle.FixedSingle;
+            txt.Font = new Font("Segoe UI", 12F);
+            txt.Height = 40;
+            txtPassword.UseSystemPasswordChar = true;
+
+            txt.Enter += (s, e) =>
+            {
+                txt.BackColor = Color.FromArgb(8, 35, 65);
+            };
+
+            txt.Leave += (s, e) =>
+            {
+                txt.BackColor = fieldColor;
+            };
+        }
+        private void StyleCheckBox(CheckBox chk)
+        {
+            if (chk == null) return;
+
+            chk.AutoSize = false;
+
+            chk.FlatStyle = FlatStyle.Flat;
+            chk.FlatAppearance.BorderSize = 1;
+            chk.FlatAppearance.BorderColor = neonCyan;
+            chk.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(8, 40, 75);
+            chk.Cursor = Cursors.Hand;
+            chk.Padding = new Padding(8, 0, 4, 0);
+
+        }
+        private void StylePrimaryButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 2;
+            btn.FlatAppearance.BorderColor = neonCyan;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 75, 190);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(0, 45, 120);
+
+            btn.BackColor = Color.FromArgb(0, 55, 175);
+            btn.ForeColor = Color.White;
+            
+           
+           
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        private void StyleSecondaryButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 2;
+            btn.FlatAppearance.BorderColor = neonCyan;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 55, 90);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(0, 35, 65);
+
+            btn.BackColor = fieldColor;
+            btn.ForeColor = neonCyan;
+
+          
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        private void StyleDangerButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 2;
+            btn.FlatAppearance.BorderColor = dangerRed;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(100, 10, 35);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(65, 5, 20);
+
+            btn.BackColor = Color.FromArgb(40, 5, 22);
+            btn.ForeColor = Color.White;
+
+            
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+
+
     }
 }
 

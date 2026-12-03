@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -21,7 +22,8 @@ namespace BANK_WITH_C_
         public FrmDeposit()
         {
             InitializeComponent();
-          
+            ApplyDepositControlsDesign();
+
         }
         public FrmDeposit(string accountNumber) : this()
         {
@@ -37,7 +39,7 @@ namespace BANK_WITH_C_
         
             private void frmDeposit_Load(object sender, EventArgs e)
             {
-                lblStatus.Text = "Enter account number and click Search";
+               
 
                 // If account number was provided, auto-search
                 if (!string.IsNullOrEmpty(_accountNumber))
@@ -53,12 +55,7 @@ namespace BANK_WITH_C_
                 {
                     string accountNumber = txtAccountNumber.Text.Trim();
 
-                    if (string.IsNullOrEmpty(accountNumber))
-                    {
-                        MessageBox.Show("Please enter an account number", "Search",
-                                      MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                    }
+                
 
                     // Search for customer account
                     DataTable accountData = clsCustomerData.FindCustomer(accountNumber, "AccountNumber");
@@ -208,5 +205,104 @@ namespace BANK_WITH_C_
                                    amount > 0 &&
                                    txtClientName.Text != "Not found";
             }
+        private readonly Color InputBackground = Color.FromArgb(8, 25, 46);
+        private readonly Color Cyan = Color.FromArgb(0, 195, 255);
+        private readonly Color WhiteText = Color.FromArgb(235, 245, 255);
+        private readonly Color Blue = Color.FromArgb(0, 105, 230);
+        private readonly Color Red = Color.FromArgb(210, 35, 65);
+
+        private void ApplyDepositControlsDesign()
+        {
+            // Text boxes only
+            StyleTextBox(txtAccountNumber);
+            StyleTextBox(txtClientName);
+            StyleTextBox(txtCurrentBalance);
+            StyleTextBox(txtAmount);
+            StyleTextBox(txtDescription);
+
+            // Buttons only
+            StyleSearchButton();
+            StylePrimaryButton(btnDeposit);
+            StyleCancelButton(btnCancel);
+            //combobox only
+            StyleClientComboBox();
+
+        }
+        private void StyleClientComboBox()
+        {
+            cmbClient.BackColor = Color.FromArgb(8, 25, 46);
+            cmbClient.ForeColor = Color.White;
+            cmbClient.Font = new Font("Segoe UI", 10F);
+            cmbClient.FlatStyle = FlatStyle.Flat;
+            cmbClient.DropDownStyle = ComboBoxStyle.DropDownList;
+        }
+        private void StyleTextBox(TextBox txt)
+        {
+            txt.BackColor = InputBackground;
+            txt.ForeColor = WhiteText;
+            txt.BorderStyle = BorderStyle.FixedSingle;
+            txt.Font = new Font("Segoe UI", 10F);
+        }
+
+        private void StylePrimaryButton(Button btn)
+        {
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = Cyan;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 80, 160);
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(0, 55, 120);
+
+            btn.BackColor = Blue;
+            btn.ForeColor = Color.White;
+            btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+
+        private void StyleCancelButton(Button btn)
+        {
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = Color.FromArgb(255, 65, 90);
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(75, 15, 30);
+
+            btn.BackColor = Color.FromArgb(35, 12, 28);
+            btn.ForeColor = Color.White;
+            btn.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+        }
+        private void StyleSearchButton()
+        {
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.FlatAppearance.BorderSize = 1;
+            btnSearch.FlatAppearance.BorderColor =
+                Color.FromArgb(0, 195, 255);
+
+            btnSearch.BackColor = Color.FromArgb(0, 105, 230);
+            btnSearch.ForeColor = Color.White;
+            btnSearch.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            btnSearch.Cursor = Cursors.Hand;
+            btnSearch.UseVisualStyleBackColor = false;
+
+            btnSearch.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 145, 245);
+
+            btnSearch.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(0, 75, 170);
+
+            btnSearch.MouseEnter += (s, e) =>
+            {
+                btnSearch.FlatAppearance.BorderSize = 2;
+            };
+
+            btnSearch.MouseLeave += (s, e) =>
+            {
+                btnSearch.FlatAppearance.BorderSize = 1;
+            };
+        }
     }
 }

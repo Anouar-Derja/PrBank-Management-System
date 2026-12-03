@@ -15,12 +15,32 @@ namespace BANK_WITH_C_
     public partial class frmManageUsers : Form
     {
             private DataTable _dtUsers;
+        private readonly Color bgColor = Color.FromArgb(5, 15, 32);
+        private readonly Color fieldColor = Color.FromArgb(3, 25, 48);
+        private readonly Color neonCyan = Color.FromArgb(0, 220, 255);
+        private readonly Color whiteText = Color.FromArgb(235, 245, 255);
+        private readonly Color dangerRed = Color.FromArgb(255, 45, 85);
+        private readonly Color mutedText =
+            Color.FromArgb(140, 175, 210);
+        private readonly Color neonBlue =
+              Color.FromArgb(0, 150, 255);
+        // ===== PREMIUM NEON THEME =====
 
-            public frmManageUsers()
+        private readonly Color successGreen =
+            Color.FromArgb(0, 230, 140);
+
+
+        public frmManageUsers()
             {
                 InitializeComponent();
-                dgvUser.ContextMenuStrip = cmsManageUsers;
-            }
+            // Do not use a context menu
+            dgvUser.ContextMenuStrip = null;
+
+            // Register events once
+            dgvUser.DataBindingComplete += DgvUsers_DataBindingComplete;
+            dgvUser.CellContentClick += DgvUser_CellContentClick;
+            ApplyManageUsersDesign();
+        }
 
             private void _RefreshUserList()
             {
@@ -30,69 +50,244 @@ namespace BANK_WITH_C_
 
             private void DgvUsers_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
             {
-                try
-                {
-                    // Check if we have enough columns
-                    if (dgvUser.Columns.Count >= 11) // Updated to check for 11 columns
-                    {
-                        dgvUser.Columns[0].HeaderText = "UserID";
-                        dgvUser.Columns[0].Width = 60;
-                        dgvUser.Columns[0].Visible = false;
+            if (dgvUser.Columns.Count == 0)
+                return;
 
-                        dgvUser.Columns[1].HeaderText = "Username";
-                        dgvUser.Columns[1].Width = 110;
+            // Configure existing database columns by name
+            SetColumn("UserID", "ID", 60);
+            SetColumn("Username", "Username", 150);
+            SetColumn("Password", "Password", 100, false);
+            SetColumn("CreatedAt", "Created Date", 150);
+            SetColumn("IsActive", "Status", 90);
 
-                        dgvUser.Columns[2].HeaderText = "Password";
-                        dgvUser.Columns[2].Width = 120;
-                        dgvUser.Columns[2].Visible = false; // Hide password for security
+            SetColumn("CanAddClient", "Add Client", 100);
+            SetColumn("CanManageUser", "Manage User", 110);
+            SetColumn("CanShowClient", "Show Client", 100);
+            SetColumn("CanUpdateClient", "Update Client", 110);
+            SetColumn("CanTransaction", "Transaction", 110);
+            SetColumn("CanFindDeleteClient", "Find/Delete Client", 140);
 
-                        dgvUser.Columns[3].HeaderText = "Created At";
-                        dgvUser.Columns[3].Width = 150;
+            // Add action buttons only once
+            AddActionButton(
+                "Edit",
+                "EDIT",
+                Color.FromArgb(0, 80, 190),
+                neonCyan);
 
-                        dgvUser.Columns[4].HeaderText = "Is Active";
-                        dgvUser.Columns[4].Width = 80;
+            AddActionButton(
+                "Delete",
+                "DELETE",
+                Color.FromArgb(55, 5, 22),
+                dangerRed);
+        }
 
-                        dgvUser.Columns[5].HeaderText = "Can Add Client";
-                        dgvUser.Columns[5].Width = 100;
+        private void SetColumn(
+            string columnName,
+            string header,
+            int width,
+            bool visible = true)
+        {
+            if (!dgvUser.Columns.Contains(columnName))
+                return;
 
-                        dgvUser.Columns[6].HeaderText = "Can Manage User";
-                        dgvUser.Columns[6].Width = 120;
+            DataGridViewColumn column =
+                dgvUser.Columns[columnName];
 
-                        dgvUser.Columns[7].HeaderText = "Can Show Client";
-                        dgvUser.Columns[7].Width = 110;
+            column.HeaderText = header;
+            column.Width = width;
+            column.Visible = visible;
+        }
 
-                        dgvUser.Columns[8].HeaderText = "Can Update Client";
-                        dgvUser.Columns[8].Width = 120;
+        // Add Edit/Delete buttons to the grid
+        private void AddActionButton(
+            string name,
+            string text,
+            Color backColor,
+            Color borderColor)
+        {
+            if (dgvUser.Columns.Contains(name))
+                return;
 
-                        dgvUser.Columns[9].HeaderText = "Can Transaction";
-                        dgvUser.Columns[9].Width = 110;
+            DataGridViewButtonColumn buttonColumn =
+                new DataGridViewButtonColumn();
 
-                        dgvUser.Columns[10].HeaderText = "Can Find/Delete Client";
-                        dgvUser.Columns[10].Width = 140;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error configuring grid columns: {ex.Message}");
-                }
-            }
+            buttonColumn.Name = name;
+            buttonColumn.HeaderText = name;
+            buttonColumn.Text = text;
+            buttonColumn.UseColumnTextForButtonValue = true;
+            buttonColumn.Width = 85;
+            buttonColumn.FlatStyle = FlatStyle.Flat;
 
-            private void frmManageUsers_Load_1(object sender, EventArgs e)
+            buttonColumn.DefaultCellStyle.BackColor = backColor;
+            buttonColumn.DefaultCellStyle.ForeColor = Color.White;
+            buttonColumn.DefaultCellStyle.SelectionBackColor = backColor;
+            buttonColumn.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            dgvUser.Columns.Add(buttonColumn);
+        }
+
+        // Handle Edit/Delete button clicks
+        private void DgvUser_CellContentClick(
+            object sender,
+            DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0)
+                return;
+
+            DataGridViewRow row = dgvUser.Rows[e.RowIndex];
+
+            if (row.Cells["UserID"].Value == null)
+                return;
+
+            int userID = Convert.ToInt32(
+                row.Cells["UserID"].Value);
+
+            if (dgvUser.Columns[e.ColumnIndex].Name == "Edit")
             {
-                dgvUser.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-                dgvUser.MultiSelect = false;
-                dgvUser.ContextMenuStrip = cmsManageUsers;
+                EditUser(userID);
+            }
+            else if (dgvUser.Columns[e.ColumnIndex].Name == "Delete")
+            {
+                DeleteUser(row, userID);
+            }
+        }
 
-                try
+        // Open the existing Update User form
+        private void EditUser(int userID)
+        {
+            using (frmUpdateUsers form = new frmUpdateUsers(userID))
+            {
+                form.ShowDialog();
+            }
+
+            RefreshUserList();
+        }
+
+        // Delete selected user
+        private void DeleteUser(DataGridViewRow row, int userID)
+        {
+            string username =
+                Convert.ToString(row.Cells["Username"].Value);
+
+            DialogResult result = MessageBox.Show(
+                $"Are you sure you want to delete user '{username}'?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                if (clsUserData.DeleteUser(userID))
                 {
-                    _RefreshUserList();
-                    dgvUser.DataBindingComplete += DgvUsers_DataBindingComplete;
+                    MessageBox.Show(
+                        "User deleted successfully.",
+                        "Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
+                    RefreshUserList();
                 }
-                catch (Exception ex)
+                else
                 {
-                    MessageBox.Show($"Error loading users: {ex.Message}");
+                    MessageBox.Show(
+                        "Failed to delete user.",
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
                 }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error deleting user: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // Premium grid styling
+        private void StyleUsersGrid()
+        {
+            dgvUser.BackgroundColor = bgColor;
+            dgvUser.BorderStyle = BorderStyle.None;
+            dgvUser.GridColor = Color.FromArgb(0, 75, 125);
+
+            dgvUser.EnableHeadersVisualStyles = false;
+
+            dgvUser.ColumnHeadersDefaultCellStyle.BackColor =
+                Color.FromArgb(5, 45, 80);
+
+            dgvUser.ColumnHeadersDefaultCellStyle.ForeColor =
+                whiteText;
+
+            dgvUser.ColumnHeadersDefaultCellStyle.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+
+            dgvUser.ColumnHeadersHeight = 40;
+
+            dgvUser.DefaultCellStyle.BackColor = fieldColor;
+            dgvUser.DefaultCellStyle.ForeColor = whiteText;
+
+            dgvUser.DefaultCellStyle.SelectionBackColor =
+                Color.FromArgb(0, 65, 105);
+
+            dgvUser.DefaultCellStyle.SelectionForeColor =
+                Color.White;
+
+            dgvUser.DefaultCellStyle.Font =
+                new Font("Segoe UI", 9.5F);
+
+            dgvUser.AlternatingRowsDefaultCellStyle.BackColor =
+                Color.FromArgb(7, 25, 45);
+
+            dgvUser.RowTemplate.Height = 42;
+
+            dgvUser.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.None;
+
+            dgvUser.AllowUserToResizeRows = false;
+            dgvUser.RowHeadersVisible = false;
+        }
+
+      
+
+
+        private void frmManageUsers_Load_1(object sender, EventArgs e)
+            {
+            dgvUser.SelectionMode =
+            DataGridViewSelectionMode.FullRowSelect;
+
+            dgvUser.MultiSelect = false;
+            dgvUser.ReadOnly = true;
+            dgvUser.AllowUserToAddRows = false;
+            dgvUser.AllowUserToDeleteRows = false;
+            dgvUser.RowHeadersVisible = false;
+            dgvUser.AutoGenerateColumns = true;
+
+            StyleUsersGrid();
+            RefreshUserList();
+           
+            }
+          private void RefreshUserList()
+        {
+            try
+            {
+                _dtUsers = clsUser.GetAllUsers();
+                dgvUser.DataSource = _dtUsers;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error loading users: " + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
 
             private void button2_Click_1(object sender, EventArgs e)
             {
@@ -141,15 +336,253 @@ namespace BANK_WITH_C_
                 }
             }
 
-            private void btnAdd_Click(object sender, EventArgs e)
+        private void btnAdd_Click(object sender, EventArgs e)
+        {
+            using (frmAddUser form = new frmAddUser())
             {
-                frmAddUser frmAddUser = new frmAddUser();
-                if (frmAddUser.ShowDialog() == DialogResult.OK)
+                if (form.ShowDialog() == DialogResult.OK)
                 {
-                    _RefreshUserList();
+                    RefreshUserList();
                 }
             }
-        
+        }
+        private void ApplyManageUsersDesign()
+        {
+            BackColor = bgColor;
+            ForeColor = whiteText;
+            Font = new Font("Segoe UI", 10F);
+            DoubleBuffered = true;
+
+            // Search textbox
+            StyleSearchTextBox(txtSearch);
+
+            // User filter
+            StyleComboBox(cmbUserFilter);
+
+            // Main buttons
+            StyleAddButton(btnAdd);
+            StyleRefreshButton(btnRefresh);
+            StyleExitButton(btnExit);
+
+          
+
+            // Optional pagination buttons
+            StylePageButton(btnFirstPage);
+            StylePageButton(btnPreviousPage);
+            StylePageButton(btnNextPage);
+            StylePageButton(btnLastPage);
+        }
+        private void StyleSearchTextBox(TextBox txt)
+        {
+            if (txt == null) return;
+
+            txt.BackColor = fieldColor;
+            txt.ForeColor = whiteText;
+            txt.BorderStyle = BorderStyle.FixedSingle;
+            txt.Font = new Font("Segoe UI", 12F);
+            txt.Height = 42;
+
+            txt.Margin = new Padding(4);
+            txt.Cursor = Cursors.IBeam;
+
+            txt.Enter -= SearchTextBox_Enter;
+            txt.Leave -= SearchTextBox_Leave;
+
+            txt.Enter += SearchTextBox_Enter;
+            txt.Leave += SearchTextBox_Leave;
+        }
+
+        private void SearchTextBox_Enter(object sender, EventArgs e)
+        {
+            TextBox txt = sender as TextBox;
+            if (txt != null)
+                txt.BackColor = Color.FromArgb(8, 38, 70);
+        }
+
+        private void SearchTextBox_Leave(object sender, EventArgs e)
+        {
+            TextBox txt = sender as TextBox;
+            if (txt != null)
+                txt.BackColor = fieldColor;
+        }
+
+        // ==========================================
+        // FILTER COMBOBOX
+        // ==========================================
+        private void StyleComboBox(ComboBox cmb)
+        {
+            if (cmb == null) return;
+
+            cmb.BackColor = fieldColor;
+            cmb.ForeColor = whiteText;
+            cmb.Font = new Font("Segoe UI", 11F);
+            cmb.FlatStyle = FlatStyle.Flat;
+
+            cmb.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmb.IntegralHeight = false;
+            cmb.DropDownHeight = 220;
+
+            cmb.DrawMode = DrawMode.OwnerDrawFixed;
+            cmb.ItemHeight = 30;
+
+            cmb.DrawItem -= ComboBox_DrawItem;
+            cmb.DrawItem += ComboBox_DrawItem;
+        }
+
+        private void ComboBox_DrawItem(
+            object sender, DrawItemEventArgs e)
+        {
+            ComboBox cmb = sender as ComboBox;
+
+            if (cmb == null || e.Index < 0)
+                return;
+
+            bool selected =
+                (e.State & DrawItemState.Selected) != 0;
+
+            Color itemColor = selected
+                ? Color.FromArgb(0, 65, 115)
+                : fieldColor;
+
+            using (SolidBrush brush = new SolidBrush(itemColor))
+            {
+                e.Graphics.FillRectangle(brush, e.Bounds);
+            }
+
+            TextRenderer.DrawText(
+                e.Graphics,
+                cmb.GetItemText(cmb.Items[e.Index]),
+                cmb.Font,
+                e.Bounds,
+                whiteText,
+                TextFormatFlags.Left |
+                TextFormatFlags.VerticalCenter |
+                TextFormatFlags.LeftAndRightPadding
+            );
+        }
+
+        // ==========================================
+        // REUSABLE BUTTON BASE
+        // ==========================================
+        private void StyleBaseButton(
+            Button btn,
+            Color backColor,
+            Color foreColor,
+            Color borderColor,
+            Color hoverColor)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.UseVisualStyleBackColor = false;
+
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = borderColor;
+            btn.FlatAppearance.MouseOverBackColor = hoverColor;
+            btn.FlatAppearance.MouseDownBackColor =
+                Color.FromArgb(0, 40, 90);
+
+            btn.BackColor = backColor;
+            btn.ForeColor = foreColor;
+            btn.Font = new Font(
+                "Segoe UI", 10F, FontStyle.Bold);
+
+            btn.Cursor = Cursors.Hand;
+            btn.TextAlign = ContentAlignment.MiddleCenter;
+
+            btn.MouseEnter -= Button_MouseEnter;
+            btn.MouseLeave -= Button_MouseLeave;
+
+            btn.MouseEnter += Button_MouseEnter;
+            btn.MouseLeave += Button_MouseLeave;
+
+            btn.Tag = borderColor;
+        }
+
+        private void Button_MouseEnter(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            if (btn != null)
+                btn.FlatAppearance.BorderColor = Color.White;
+        }
+
+        private void Button_MouseLeave(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            if (btn != null && btn.Tag is Color)
+                btn.FlatAppearance.BorderColor = (Color)btn.Tag;
+        }
+
+        // ==========================================
+        // ADD USER
+        // ==========================================
+        private void StyleAddButton(Button btn)
+        {
+            StyleBaseButton(
+                btn,
+                Color.FromArgb(0, 65, 190),
+                Color.White,
+                neonCyan,
+                Color.FromArgb(0, 90, 220));
+        }
+
+        // ==========================================
+        // REFRESH
+        // ==========================================
+        private void StyleRefreshButton(Button btn)
+        {
+            StyleBaseButton(
+                btn,
+                fieldColor,
+                neonCyan,
+                neonBlue,
+                Color.FromArgb(0, 50, 85));
+        }
+
+
+        // ==========================================
+        // EXIT / BACK
+        // ==========================================
+        private void StyleExitButton(Button btn)
+        {
+            StyleBaseButton(
+                btn,
+                fieldColor,
+                mutedText,
+                neonBlue,
+                Color.FromArgb(20, 40, 65));
+        }
+
+        // ==========================================
+        // PAGINATION
+        // ==========================================
+        private void StylePageButton(Button btn)
+        {
+            if (btn == null) return;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.UseVisualStyleBackColor = false;
+
+            btn.FlatAppearance.BorderSize = 1;
+            btn.FlatAppearance.BorderColor = neonBlue;
+            btn.FlatAppearance.MouseOverBackColor =
+                Color.FromArgb(0, 65, 125);
+
+            btn.BackColor = fieldColor;
+            btn.ForeColor = whiteText;
+
+            btn.Cursor = Cursors.Hand;
+            btn.TextAlign = ContentAlignment.MiddleCenter;
+        }
+        private void neonPanel4_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void pictureBox8_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 
