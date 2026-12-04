@@ -80,40 +80,6 @@ The project focuses on practical software engineering concepts: object-oriented 
 - Dashboard cards, navigation, and transaction views.
 - DataGridView styling for readable client and transaction data.
 
-## 🖥️ Application Preview
-
-The repository contains application images in the `Images/` directory.
-
-### Dashboard
-
-<p align="center">
-  <img src="Images/01_Dashboard.png" alt="Banking Management System dashboard" width="900"/>
-</p>
-
-### Client Management
-
-<p align="center">
-  <img src="Images/02_Show_Client.png" alt="Client management screen" width="49%"/>
-  <img src="Images/03_Find_Client.png" alt="Find client screen" width="49%"/>
-</p>
-
-<p align="center">
-  <img src="Images/04_Update_Client.png" alt="Update client screen" width="49%"/>
-  <img src="Images/05_Add_Client.png" alt="Add client screen" width="49%"/>
-</p>
-
-### User & Transaction Management
-
-<p align="center">
-  <img src="Images/06_Manage_Users.png" alt="Manage users screen" width="49%"/>
-  <img src="Images/07_Transactions.png" alt="Transactions screen" width="49%"/>
-</p>
-
-<p align="center">
-  <img src="Images/08_Deposit.png" alt="Deposit screen" width="49%"/>
-  <img src="Images/09_Withdraw.png" alt="Withdraw screen" width="49%"/>
-</p>
-
 ## 🏗️ Architecture
 
 The solution uses a **three-layer architecture** to separate user interface concerns, business rules, and database operations. A separate test project verifies selected business-layer behavior.
