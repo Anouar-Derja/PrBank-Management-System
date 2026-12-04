@@ -457,5 +457,32 @@ namespace BANK_WITH_C_
         {
             this.Close();
         }
+
+        private void btnResendOTP_Click(object sender, EventArgs e)
+        {
+            // Invalidate the previous OTP
+            bool invalidated = _userService.InvalidateUserOTPs(_userID);
+
+            if (!invalidated)
+            {
+                MessageBox.Show("Could not resend OTP. Please try again.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // Generate and save a new OTP
+            string newOTP = _userService.GenerateAndSaveOTP(_userID);
+
+            if (string.IsNullOrEmpty(newOTP))
+            {
+                MessageBox.Show("Failed to generate a new OTP.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // Demo: display the OTP
+            MessageBox.Show($"Your new OTP is: {newOTP}",
+                "OTP Resent", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

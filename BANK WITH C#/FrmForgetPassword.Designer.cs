@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmForgetPassword));
             this.neonPanel7 = new BANK_WITH_C_.NeonPanel();
+            this.btnExit = new System.Windows.Forms.Button();
             this.pnlResetPassword = new BANK_WITH_C_.NeonPanel();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -55,7 +56,6 @@
             this.lblStep2 = new System.Windows.Forms.Label();
             this.lblStep1 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.btnExit = new System.Windows.Forms.Button();
             this.neonPanel7.SuspendLayout();
             this.pnlResetPassword.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
@@ -89,6 +89,21 @@
             this.neonPanel7.Padding = new System.Windows.Forms.Padding(4);
             this.neonPanel7.Size = new System.Drawing.Size(765, 633);
             this.neonPanel7.TabIndex = 173;
+            // 
+            // btnExit
+            // 
+            this.btnExit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
+            this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnExit.Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExit.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
+            this.btnExit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnExit.Location = new System.Drawing.Point(638, 25);
+            this.btnExit.Name = "btnExit";
+            this.btnExit.Size = new System.Drawing.Size(61, 39);
+            this.btnExit.TabIndex = 214;
+            this.btnExit.Text = "Exit";
+            this.btnExit.UseVisualStyleBackColor = false;
+            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
             // pnlResetPassword
             // 
@@ -264,6 +279,7 @@
             this.btnResendOTP.TabIndex = 214;
             this.btnResendOTP.Text = "Resend OTP";
             this.btnResendOTP.UseVisualStyleBackColor = false;
+            this.btnResendOTP.Click += new System.EventHandler(this.btnResendOTP_Click);
             // 
             // btnVerifyOTP
             // 
@@ -422,21 +438,6 @@
             this.label4.Size = new System.Drawing.Size(314, 39);
             this.label4.TabIndex = 174;
             this.label4.Text = "RESET YOUR PASSWORD";
-            // 
-            // btnExit
-            // 
-            this.btnExit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(25)))), ((int)(((byte)(49)))));
-            this.btnExit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnExit.Font = new System.Drawing.Font("Impact", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExit.ForeColor = System.Drawing.SystemColors.GradientInactiveCaption;
-            this.btnExit.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnExit.Location = new System.Drawing.Point(638, 25);
-            this.btnExit.Name = "btnExit";
-            this.btnExit.Size = new System.Drawing.Size(61, 39);
-            this.btnExit.TabIndex = 214;
-            this.btnExit.Text = "Exit";
-            this.btnExit.UseVisualStyleBackColor = false;
-            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
             // 
             // FrmForgetPassword
             // 
